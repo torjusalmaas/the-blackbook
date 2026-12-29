@@ -45,7 +45,7 @@ $('out').onclick=()=>{localStorage.removeItem(K);location.replace(HERE)};
     if(h.get('state')!==s.state||!c||c.nonce!==await sha(s.nonce)||c.aud!==CLIENT_ID){$('msg').textContent='Svaret fra Google stemte ikke. Prøv igjen.';put({});return}
     line('Google','Svaret kom tilbake til riktig app');
     try{
-      const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key='+API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({postBody:new URLSearchParams({id_token:h.get('id_token'),providerId:'google.com',nonce:s.nonce}).toString(),requestUri:HERE,returnSecureToken:true})}),j=await r.json();
+      const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key='+API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({postBody:new URLSearchParams({id_token:h.get('id_token'),providerId:'google.com',nonce:s.nonce}).toString(),requestUri:'http://localhost',returnSecureToken:true})}),j=await r.json();
       if(!r.ok)throw Error(j.error?.message||r.status);
       put({ok:new Date().toLocaleString('no'),from:s.app});line('Firebase','Godtok innloggingen');$('msg').textContent='Det virker! Lukk appen helt og åpne den igjen, for å se at den husker deg.';
     }catch(e){put({});line('Firebase svarte',e.message);$('msg').textContent='Google virket, men Firebase godtok ikke svaret. Send meg et bilde av skjermen.'}
