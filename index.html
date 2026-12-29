@@ -303,13 +303,13 @@ html:not(.touch) .tch{display:none}
 /* Veldig smal skjerm: saldoen går foran andel riktige */
 @media(max-width:350px){.felt{margin-inline:8px;padding-inline:4px}h1{font-size:23px}#hands.many .lab{gap:2px 5px}#hands.many .lab b{font-size:12px}#hands.many .sum{padding-inline:6px;font-size:15px}[data-v=play] header{padding-inline:10px;column-gap:8px}[data-v=play] #nav{gap:0}[data-v=play] #gear{width:40px}[data-v=play] #stats{gap:2px 9px}[data-v=play] #stats b{font-size:16px}[data-v=play] #stats>span:nth-child(2):nth-last-child(2){display:none}}
 /* Sjetonger, bare når det spilles med Books. Én hånd: i en ring på filten til venstre for kortene. Delte hender: små, ved siden av summen */
-#hands{position:relative}.chips{--c:34px;position:absolute;left:calc(50% - min(154px,50vw - 36px));bottom:42px;width:var(--c);min-height:var(--c);display:flex;flex-direction:column-reverse;gap:12px;pointer-events:none}
+#hands{position:relative}.chips{--c:34px;position:absolute;left:calc(50% - min(154px,50vw - 36px));bottom:42px;width:var(--c);min-height:var(--c);display:flex;flex-direction:column-reverse;gap:8px;pointer-events:none}
 .chips::before{content:"";position:absolute;left:-11px;bottom:-11px;width:calc(var(--c) + 22px);height:calc(var(--c) + 22px);box-sizing:border-box;border:1.5px solid #e2c88a99;border-radius:50%}
 .many .chips{--c:24px;position:static;width:auto;flex-direction:row;gap:3px}.many .chips::before{content:none}#hands.many:has(>:nth-child(4)) .chips{--c:20px;gap:2px}
-.stk{position:relative;display:block;width:var(--c);height:calc(var(--c)*(1 + var(--s,.15)*(var(--n) - 1)));flex:none}.many .stk{--s:.12;height:calc(var(--c) + 2px)}.many .stk+.stk{margin-left:calc(var(--c)*-.4)}
+.stk{--s:var(--z);position:relative;display:block;width:var(--c);height:calc(var(--c)*(1 + var(--s)*(var(--n) - 1)));flex:none}.many .stk{--s:.12;height:calc(var(--c) + 2px)}.many .stk+.stk{margin-left:calc(var(--c)*-.4)}
 /* Lange hender på smale skjermer: sjetongene stikker fram under kortene, ikke over dem */
 #hands:not(.many) .cards{position:relative;z-index:1}
-.stk i{--k:#1d1815;--e:#efe2c8;position:absolute;left:0;bottom:calc(var(--i)*var(--c)*var(--s,.15));width:100%;height:var(--c);border-radius:50%;color:var(--e);display:grid;place-items:center;
+.stk i{--k:#1d1815;--e:#efe2c8;position:absolute;left:0;bottom:calc(var(--i)*var(--c)*var(--s));width:100%;height:var(--c);border-radius:50%;color:var(--e);display:grid;place-items:center;
  background:radial-gradient(circle,var(--k) 0 41%,var(--e) 43% 46%,var(--k) 48% 54%,#0000 56%),repeating-conic-gradient(from -11deg,var(--e) 0 22deg,var(--k) 22deg 60deg);box-shadow:0 0 0 .5px #0008,0 calc(var(--c)*.05) 0 #0009,0 calc(var(--c)*.1) calc(var(--c)*.18) #0007}
 .stk .k1{--k:#efe3ca;--e:#6b4a30}.stk .k2{--k:#a5303a}.stk .k3{--k:#2c5687}.stk .k5{--k:#cf9a3c;--e:#2b1a10}
 .stk svg{width:42%;height:42%;display:block}#fx{position:absolute;inset:0;z-index:3;pointer-events:none}#fx .stk{position:absolute}
@@ -328,7 +328,7 @@ html:not(.touch) .tch{display:none}
 [data-v=play] header{padding-block:2px;min-height:48px}#play{min-height:calc(var(--H) - 48px)}
 #table{--R:.4;display:grid;grid-template:1fr auto/1fr 1fr;align-items:center;padding:4px 44px;--w:clamp(44px,calc((var(--H) - 240px - env(safe-area-inset-bottom,0px))/1.82),92px)}
 #table:has(.many){--R:.4;grid-template-columns:1fr 2.2fr;--w:var(--t);--t:clamp(34px,calc((var(--H) - 262px - env(safe-area-inset-bottom,0px))/1.82),60px)}#table:has(.many>:nth-child(3)){grid-template-columns:1fr 3fr;padding-left:6px}#hands.many:has(>:nth-child(n+3)){gap:4px;--F:9;--w:min(clamp(36px,5.2vw,44px),calc((var(--H) - 268px)/1.82))}#hands.many:has(>:nth-child(n+3)) .hand{padding-inline:4px;border-width:2px}#hands.many:has(>:nth-child(n+3)) .lab{min-height:30px;font-size:15px}
-#hands.many .hand{flex:0 1 auto}.arc{display:none}#msg{grid-area:2/1/3/-1}#table>:has(>#dealer){display:flex;flex-direction:column-reverse}#dl{margin:5px 0 0}#dealer{margin-top:calc(6px + var(--w)*var(--R))}#hands{grid-area:1/2}
+#hands:not(.many) .chips{--c:26px;gap:6px}#hands.many .hand{flex:0 1 auto}.arc{display:none}#msg{grid-area:2/1/3/-1}#table>:has(>#dealer){display:flex;flex-direction:column-reverse}#dl{margin:5px 0 0}#dealer{margin-top:calc(6px + var(--w)*var(--R))}#hands{grid-area:1/2}
 .bets{flex:2 1 300px}#bar button.go{flex:1 1 24%}
 #bar .keys{--fifth:calc((100% - 32px)/5);height:52px}#bar .keys button,#bar .keys :is([data-a=T],[data-a=S]){top:0;width:var(--fifth);height:52px;font-size:17px;transition:left var(--t),width var(--t),top var(--t),opacity .2s}
 #bar .keys [data-a=S]{left:calc(var(--fifth) + 8px)}#bar .keys [data-a=D]{left:calc(2*var(--fifth) + 16px)}#bar .keys [data-a=P]{left:calc(3*var(--fifth) + 24px)}#bar .keys [data-a=G]{left:calc(4*var(--fifth) + 32px)}
@@ -491,8 +491,8 @@ const suit=(c,k)=>`<svg class="${k}" viewBox="0 0 100 100" aria-hidden="true"><u
 const ix=c=>`<span class="ix"><span class="rank ${c.r===10?'t':''}">${face(c.r)}</span>${suit(c,'')}</span>`;
 const cardH=(c,cls='',j=0,m=1)=>`<div class="card ${c.s%2?'red':''} ${cls}"${j?` style="--j:${j};--m:${m}"`:''} role="img" aria-label="${face(c.r)} of ${['spades','hearts','clubs','diamonds'][c.s]}">${ix(c)}${suit(c,'pip')}</div>`;
 $('shoe').innerHTML=`<div class="card back">${BACK}</div>`;
-// Sjetonger: hver verdi har sin farge, den største ligger øverst, så fargen viser omtrent hvor mye som er satset. 100 lys, 500 rød, 1,000 blå, 2,500 svart, 5,000 gull
-const CHIP=[[5000,'k5'],[2500,'k4'],[1000,'k3'],[500,'k2'],[100,'k1']],stk=(x,m=8)=>{const o=[];for(const [v,k] of CHIP)while(x>=v&&o.length<m){o.push(k);x-=v}if(!o.length)o.push('k1');o.reverse();return `<span class="stk" style="--n:${o.length}">${o.map((k,i,a)=>`<i class="${k}" style="--i:${i}">${i===a.length-1?'<svg aria-hidden="true"><use href="#bk"/></svg>':''}</i>`).join('')}</span>`};
+// Sjetonger: hver verdi har sin farge, de dyreste ligger nederst, som på et casino. 100 lys, 500 rød, 1,000 blå, 2,500 svart, 5,000 gull
+const CHIP=[[5000,'k5'],[2500,'k4'],[1000,'k3'],[500,'k2'],[100,'k1']],stk=(x,m=8)=>{const o=[];for(const [v,k] of CHIP)while(x>=v&&o.length<m){o.push(k);x-=v}if(!o.length)o.push('k1');return `<span class="stk" style="--n:${o.length};--z:${Math.min(.19,.8/o.length).toFixed(3)}">${o.map((k,i,a)=>`<i class="${k}" style="--i:${i}">${i===a.length-1?'<svg aria-hidden="true"><use href="#bk"/></svg>':''}</i>`).join('')}</span>`};
 const chips=h=>{const n=G.hands.length>1?4:8;return G.money&&!G.drill?`<span class="chips" aria-hidden="true">${G.phase==='done'?'':G.phase==='bet'?stk(betNow()):stk(G.bet,n)+(h.bet>G.bet?stk(G.bet,n):'')}</span>`:''};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Den siste stabelen til en hånd skyves inn fra spillerens side
@@ -504,7 +504,7 @@ const placed=()=>[...$('hands').children].map(h=>[...h.querySelectorAll('.stk')]
 // Oppgjøret. Seier: gevinsten kommer fra dealeren, og alt glir til spilleren. Tap: innsatsen glir til dealeren. Er ferdig før fasiten kommer opp
 function settle(at){
   const F=$('fx'),T=$('table').getBoundingClientRect(),D=$('dealer').getBoundingClientRect();if(!F.animate||calm())return;
-  const put=(html,r,frames,duration,delay=0)=>{F.insertAdjacentHTML('beforeend',html);const e=F.lastElementChild;e.style.cssText=`--c:${r.width}px;left:${r.x-T.x-$('table').clientLeft}px;top:0`;e.style.top=r.bottom-e.offsetHeight-T.y-$('table').clientTop+'px';const a=e.animate(frames,{duration,delay,fill:'both',easing:'ease-in-out'});a.onfinish=a.oncancel=()=>e.remove()};
+  const put=(html,r,frames,duration,delay=0)=>{F.insertAdjacentHTML('beforeend',html);const e=F.lastElementChild;e.style.cssText+=`;--c:${r.width}px;left:${r.x-T.x-$('table').clientLeft}px;top:0`;e.style.top=r.bottom-e.offsetHeight-T.y-$('table').clientTop+'px';const a=e.animate(frames,{duration,delay,fill:'both',easing:'ease-in-out'});a.onfinish=a.oncancel=()=>e.remove()};
   G.hands.forEach((h,i)=>{const L=at[i]||[];if(!L.length)return;
     const me=r=>`translate(${(T.x+T.width/2-r.x-r.width/2)*.25}px,${T.bottom-r.bottom+8}px)`,you=r=>`translate(${D.x+D.width/2-r.x-r.width/2}px,${D.y+D.height/2-r.y-r.height/2}px)`,z='translate(0,0)',up=r=>[{transform:z,opacity:1},{opacity:1,offset:.7},{transform:you(r),opacity:0}],down=r=>[{transform:z,opacity:1},{opacity:1,offset:.6},{transform:me(r),opacity:0}];
     if(h.sur){put(stk(G.bet/2),L[0],up(L[0]),480,160);put(stk(G.bet/2),L[0],down(L[0]),480,160);return}
