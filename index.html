@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="The BlackBook">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -35,14 +35,17 @@ button,select{font:600 16px Figtree,system-ui,sans-serif;min-height:48px;border-
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Bare i nettappen: hold klar av hakket og hjørnene på iPhone */
-:root{--H:calc(100dvh - env(safe-area-inset-top,0px))}
+:root{--T:env(safe-area-inset-top,0px);--H:calc(100dvh - var(--T))}
 html{overscroll-behavior-y:none}
-body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+body{padding:var(--T) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #bar{padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
 @media(max-width:959px){[data-v=home]:not([data-p]){min-height:100dvh}[data-v=play] #fb{padding-right:env(safe-area-inset-right,0px)}}
 #mvt{width:100%;height:120px;margin:12px 0;padding:10px;border:1px solid var(--rail);border-radius:10px;background:#fff;color:var(--ink);font:16px/1.3 ui-monospace,monospace;resize:none}
 #mvs{min-height:24px;margin:8px 0 0;font-weight:600}
 .mvb{display:flex;flex-wrap:wrap;gap:8px}.mvb button{flex:1 1 40%}
+/* Fast felt øverst: uten det legger iOS 26+ et uklart slør over toppen. Ikke bruk pointer-events:none eller gjennomsiktighet her */
+#cap{display:none}
+@media(display-mode:standalone) and (orientation:portrait){:root{--T:max(env(safe-area-inset-top,0px),12px)}#cap{display:block;position:fixed;top:0;left:0;right:0;height:var(--T);background:var(--deep);z-index:50}}
 </style><script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.bj1).cfg.theme||'green'}catch(e){}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d92b26"/><stop offset="1" stop-color="#94120f"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2c25"/><stop offset="1" stop-color="#120b08"/></linearGradient>
 <symbol id="s0" viewBox="0 0 100 100"><path fill="url(#gb)" d="M50 5C35 30 8 42 8 64c0 14 11 22 22 22 7 0 13-3 16-8-1 8-4 13-10 17h28c-6-4-9-9-10-17 3 5 9 8 16 8 11 0 22-8 22-22C92 42 65 30 50 5z"/></symbol>
@@ -162,7 +165,7 @@ dialog h2{margin:0;font-size:28px}dialog p{margin:4px 0 14px}.pick{display:grid;
 @media(min-width:960px){.felt{border-width:14px;border-radius:26px 26px 110px 110px;padding-block:36px 44px}.pan{margin-inline:0}}
 select{background:var(--pale);color:var(--ink);padding:0 10px}
 </style>
-<header><button id="pback" hidden aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl" tabindex="-1">The BlackBook</h1><div id="stats" aria-live="off"></div><div id="nav"><button id="modeb" aria-expanded="false" aria-controls="modes">Modes</button><button id="gear" aria-label="Speed, total and end game" aria-expanded="false" aria-controls="quick" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button><button id="tohome" hidden>Home</button></div>
+<div id="cap"></div><header><button id="pback" hidden aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl" tabindex="-1">The BlackBook</h1><div id="stats" aria-live="off"></div><div id="nav"><button id="modeb" aria-expanded="false" aria-controls="modes">Modes</button><button id="gear" aria-label="Speed, total and end game" aria-expanded="false" aria-controls="quick" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button><button id="tohome" hidden>Home</button></div>
 <div id="modes" hidden>
 <section class="pan duo" id="campm"><div><h2>Campaign</h2><p>Start with <span class="amt"><svg class="bki" aria-hidden="true"><use href="#bk"/></svg>100,000<span class="sr"> Books</span></span> and play until you are broke. No feedback until the end.</p><p class="note" id="cat"></p></div><div class="acts" id="caa"></div></section>
 <section class="pan duo"><div><h2>Drills</h2><p>Practise your mistakes, or 20 hands of one type.</p></div><button class="alt" id="dp">Choose</button></section>
