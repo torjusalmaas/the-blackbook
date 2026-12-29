@@ -1227,24 +1227,27 @@ function film(){
   // Tre lag: boka bak, startsiden (body), omslaget foran
   const u=document.createElement('div');u.id='opu';u.style.setProperty('--y',o.style.getPropertyValue('--y'));u.setAttribute('aria-hidden','true');u.append(...o.children);const bo=u.querySelector('.obo'),top=document.createElement('div');top.className='obo';top.append(u.querySelector('.oc'));
   // Der kortene skal lande, målt før startsiden krympes
-  const h_=h,goal=[...document.querySelectorAll('#fan .card')].map(c=>{const r=c.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(c).transform);return{w:c.offsetWidth,x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(m.b,m.a)*180/Math.PI}});
+  const goal=[...document.querySelectorAll('#fan .card')].map(c=>{const r=c.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(c).transform);return{w:c.offsetWidth,x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(m.b,m.a)*180/Math.PI}});
   const mv=opBook(bo,x,y,w,H);opBook(top,x,y,w,H);o.append(top);R.append(u);R.style.background='var(--deep)';o.style.background='none';
   b.style.minHeight=H+'px';b.style.transformOrigin=`${W/2}px ${H/2}px`;b.style.opacity=0;
   // Hele startsiden får plass på boksiden. Boka og startsiden forstørres i samme takt, så det er som å gå inn i boka mens den åpnes
-  const k=.93*Math.min(w/W,h/H),B=b.offsetHeight,zoom=e=>opAn(e,[{scale:'1'},{scale:String(1/k)}],950,1050,'cubic-bezier(.6,0,.25,1)');
+  const k=.93*Math.min(w/W,h/H),B=b.offsetHeight,zoom=e=>opAn(e,[{scale:'1'},{scale:String(1/k)}],1180,1080,'cubic-bezier(.6,0,.25,1)');
   bo.querySelector('.oe').insertAdjacentHTML('afterend','<div class="osp"></div>');b.style.clipPath=`inset(0px 0px ${Math.max(0,B-H)}px 0px)`;
   opAn(u.querySelector('.obf'),[{opacity:1},{opacity:0}],250,300);opAn(bo,mv,250,480);opAn(top,mv,250,480);
-  opAn(top.firstChild,[{transform:'none'},{transform:'rotateY(-100deg)'}],740,780,'cubic-bezier(.45,.05,.55,1)');
+  opAn(top.firstChild,[{transform:'none'},{transform:'rotateY(-100deg)'}],1010,760,'cubic-bezier(.45,.05,.55,1)');
   opAn(b,[{opacity:0},{opacity:1}],690,1);zoom(bo);zoom(top);
-  for(const e of bo.querySelectorAll('.ob,.oe'))opAn(e,[{opacity:1},{opacity:0}],780,420,'ease'); // bokkanten toner ut, så siden går rett over i spillet
-  opAn(b,[{transform:`scale(${k})`},{transform:'scale(1)'}],950,1050,'cubic-bezier(.6,0,.25,1)');
+  for(const e of bo.querySelectorAll('.ob,.oe'))opAn(e,[{opacity:1},{opacity:0}],1060,420,'ease'); // bokkanten toner ut, så siden går rett over i spillet
+  opAn(b,[{transform:`scale(${k})`},{transform:'scale(1)'}],1180,1080,'cubic-bezier(.6,0,.25,1)');
   // Kortene løftes av omslaget idet det åpnes, og blir til kortene på startsiden
   if(goal.length===2&&goal[0].w){$('fan').style.visibility='hidden';
-    [[66.73,92.58,-11,{r:1,s:0}],[114.53,92.36,9,{r:13,s:1}]].forEach(([cx,cy,a,c],i)=>{const g=goal[i],im=top.querySelectorAll('.ock')[i],f=document.createElement('div'),h=g.w*1.42;
-      f.className='ofy';f.style.cssText=`--w:${g.w}px;left:${g.x-g.w/2}px;top:${g.y-h/2}px`;f.innerHTML=cardH(c);const p=im.cloneNode();p.className='';f.append(p);o.append(f);
+    // Ventestedet må gå klar av omslaget, som svinger opp mot venstre
+    const cw=w*63.84/164,up=H>W,vw=up?Math.min(cw,(y-34)/1.6):cw,vx=up?W/2:x+w+Math.min((W-x-w)/2,w*.72),vy=up?(y-12)/2:H/2;
+    [[66.73,92.58,-11,{r:1,s:0}],[114.53,92.36,9,{r:13,s:1}]].forEach(([cx,cy,a,c],i)=>{const g=goal[i],im=top.querySelectorAll('.ock')[i],f=document.createElement('div'),gh=g.w*1.42;
+      f.className='ofy';f.style.cssText=`--w:${g.w}px;left:${g.x-g.w/2}px;top:${g.y-gh/2}px`;f.innerHTML=cardH(c);const p=im.cloneNode();p.className='';f.append(p);o.append(f);
       opAn(im,[{opacity:1},{opacity:0}],735,1);opAn(f,[{opacity:0},{opacity:1}],734,1);opAn(f.firstChild,[{opacity:0},{opacity:1}],735,200,'ease');opAn(p,[{opacity:1},{opacity:0}],935,350,'ease');
-      opAn(f,[{transform:`translate(${x+w*cx/164-g.x}px,${y+h_*cy/184-g.y}px) rotate(${a}deg) scale(${w*63.84/164/g.w})`},{transform:`translate(0px,0px) rotate(${g.a}deg) scale(1)`}],735,1265,'cubic-bezier(.6,0,.25,1)')})}
-  o.onclick=closeOp;opLater(closeOp,2030);
+      const at=(X,Y,r,W1)=>({transform:`translate(${X-g.x}px,${Y-g.y}px) rotate(${r}deg) scale(${W1/g.w})`}),q=vw/cw;
+      opAn(f,[{...at(x+w*cx/164,y+h*cy/184,a,cw),easing:'cubic-bezier(.45,0,.2,1)'},{...at(vx+w*(cx-90.63)/164*q,vy+h*(cy-92.47)/184*q,a,vw),offset:.29},{...at(vx+w*(cx-90.63)/164*q,vy+h*(cy-92.47)/184*q,a,vw),offset:.46,easing:'cubic-bezier(.45,0,.2,1)'},at(g.x,g.y,g.a,g.w)],735,1545,'linear')})}
+  o.onclick=closeOp;opLater(closeOp,2300);
 }
 const introEnd=()=>{seenIntro(true);const o=$('op');if(!o)return;o.style.pointerEvents='none';document.body.inert=false;opAn(o,[{opacity:1},{opacity:0}],0,300,'ease');opLater(closeOp,300)};
 function intro(){
