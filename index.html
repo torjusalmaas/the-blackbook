@@ -769,7 +769,7 @@ function slide(){
   const x=o.animate([{opacity:1},{opacity:1,offset:h},{opacity:0,offset:h},{opacity:0}],t);x.onfinish=x.oncancel=()=>o.remove();
 }
 async function deal(to){(to==='d'?G.dealer:G.hands[to].c).push(take());draw(to);slide();sound(move());await wait(cfg.speed)}
-const left=()=>Object.keys(miss).length;
+const left=()=>Object.values(miss).filter(due).length;
 const nextTxt=()=>G.cat?(G.sess.n<DN?'Next hand':'See result'):G.drill?(left()?'Next spot':'Done'):A()?'Next hand':'See summary';
 // Kortene glir rolig av bordet før neste hånd
 async function clear(){
@@ -780,7 +780,7 @@ async function clear(){
   await new Promise(r=>setTimeout(r,d+cs.length*28));T.classList.remove('clr');
   if(e!==ep)return false;busy=false;return view==='play';
 }
-const next=async()=>{if(busy)return;if(G&&G.phase==='done'&&(G.cat?G.sess.n<DN:G.drill?left():A())&&!await clear())return;if(G&&G.cat){if(G.sess.n<DN)drill(G.cat);else{const c=G.cat,x=G.sess;G=null;show('home');result(c,x)}}else if(G&&G.drill){if(left())drill();else show('home')}else if(A())newHand(true);else show('sum')};
+const next=async()=>{if(busy)return;if(G&&G.phase==='done'&&(G.cat?G.sess.n<DN:G.drill?left():A())&&!await clear())return;if(G&&G.cat){if(G.sess.n<DN)drill(G.cat);else{const c=G.cat,x=G.sess;G=null;show('home');result(c,x)}}else if(G&&G.drill){if(left())drill();else{G=null;show('home')}}else if(A())newHand(true);else show('sum')};
 // Åtte ferdig stokkede kortstokker
 function shuffled(){
   const deck=[];for(let i=0;i<416;i++)deck.push({r:i%13+1,s:(i/13|0)%4});
@@ -835,7 +835,7 @@ function tally(e){
 // Spillet er ferdig: gjør det klart for oppsummeringen. Kartet og Trouble Hands får feilene fra Campaign først nå
 function over(m,now=Date.now()){
   last=slot(m);lt=now;
-  if(m==='camp'){camp=null;ct=now;for(const k in last.a||{})ans[k]=lastK(ans[k],last.a[k]);delete last.a;for(const k in last.c||{}){const c=cells[k]=cells[k]||[0,0];c[0]+=last.c[k][0];c[1]+=last.c[k][1]}last.log.forEach(l=>{if(!l.q&&!l.lim)miss[spot(l).id+'|'+l.up]={p:l.p,d:l.d,up:l.up,s:0}});
+  if(m==='camp'){camp=null;ct=now;for(const k in last.a||{})ans[k]=lastK(ans[k],last.a[k]);delete last.a;for(const k in last.c||{}){const c=cells[k]=cells[k]||[0,0];c[0]+=last.c[k][0];c[1]+=last.c[k][1]}last.log.forEach(l=>{if(!l.q&&!l.lim)miss[spot(l).id+'|'+l.up]={p:l.p,d:l.d,up:l.up,s:0,n:day(),t:now}});
     last.nb=best.n?{n:last.n>best.n,peak:last.peak>best.peak}:{};best={n:Math.max(best.n,last.n),peak:Math.max(best.peak,last.peak||START)}}
   else run=null;
   hist.push({t:now,ok:last.ok,dec:last.dec,loss:last.loss,...(m==='run'?{}:{[m]:1})});hist=hist.slice(-20);
@@ -944,7 +944,10 @@ function careful(){
   `<details><summary>How this works</summary><p>Too careful is standing, hitting or surrendering when a bolder play is better. Too bold is the opposite, such as hitting when you should stand. It counts your last ${WIN} plays. Mistakes that cost almost nothing are left out.</p></details>`;
 }
 // Lagret oversikt: cells = [antall, riktige] per rute i tabellen, miss = situasjoner som skal øves på
-const NEED=3;
+// Hver gang svaret er rett, går det lengre før situasjonen kommer igjen, til slutt et år (GAPS, i dager). Feil starter på nytt. Dagene nevnes aldri i spillet (Torjus). miss[k]: s = antall dager med rett, n = dagen den skal øves igjen, t = sist endret
+const GAPS=[1,7,21,60,150,365];
+// Dagen skifter klokka 05, så en sen kveld regnes som én dag. Uten n er den lagret før dette fantes: øves nå, fra start
+const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4-18e6)/864e5),due=m=>!(m.n>day());
 const EDGE=[-.004,-.006]; // snittet per hånd med feilfritt spill, dealeren står/trekker på myk 17: regnet ut for alle starthender og kontrollert med 3 millioner simulerte hender
 const SWING=1.14; // standardavvik per hånd, fra den samme simuleringen
 function luck(r){
@@ -959,8 +962,8 @@ function rec(l,drill){
   note(ans,l,x.c);
   if(x.c){const c=cells[x.c+'|'+l.up]=cells[x.c+'|'+l.up]||[0,0];c[0]++;if(ok)c[1]++}
   if(l.q)return k; // øvingen og kartet gjelder selve hånden
-  if(!ok)miss[k]={p:l.p,d:l.d,up:l.up,s:0};
-  else if(drill&&miss[k]&&++miss[k].s>=NEED)delete miss[k];
+  if(!ok)miss[k]={p:l.p,d:l.d,up:l.up,s:0,n:day(),t:Date.now()};
+  else if(drill&&miss[k]&&due(miss[k])){const m=miss[k];m.s=(m.n==null?0:m.s)+1;m.n=day()+GAPS[Math.min(m.s,GAPS.length)-1];m.t=Date.now()}
   return k;
 }
 const rnd=n=>Math.random()*n|0;
@@ -1008,7 +1011,7 @@ function result(c,x){
 }
 function drill(cat=''){
   if(active!=='drill'||!G||(G.cat||'')!==cat){switchTo('drill');G=null;prev=''}
-  const sess=G&&G.drill?G.sess:{n:0,ok:0,dec:0},ks=Object.keys(miss),pool=ks.filter(k=>k!==prev);let p,d,up;
+  const sess=G&&G.drill?G.sess:{n:0,ok:0,dec:0},ks=Object.keys(miss),pool=ks.filter(k=>k!==prev&&due(miss[k]));let p,d,up;
   if(cat){
     if(!sess.bag){sess.bag=spots(cat);sess.again=[]}
     const i=sess.again.findIndex(x=>x.at<=sess.n);
@@ -1039,8 +1042,8 @@ async function drilled(){
   // Det første valget er det som øves på. Resten av hånden teller med i treffprosenten, kartet og Trouble Hands
   const ks=G.log.map(l=>rec({...l,up:pt(G.dealer[0]),h17:G.h17},!G.cat)),k=ks[0],l=G.log[0],ok=l.a===l.b,all=G.log.every(l=>l.a===l.b),S=G.sess;prev=k;
   S.dec=(S.dec??S.n)+G.log.length;S.ok+=G.log.filter(l=>l.a===l.b).length;S.n++;if(!ok&&G.cat)S.again.push({p:l.p,up:pt(G.dealer[0]),at:S.n+3});save();
-  if(PG===3)map();stats();draw();shine();bar();G.note=!ok?(G.cat&&S.n+3>=DN?'':'This one will be back.'):!all?'':G.cat?'':miss[k]?`${miss[k].s} of ${NEED} in a row.`:!left()?'No mistakes left.':'';feedback();
-  msg(!ok?(G.cat&&S.n+3>=DN?'Wrong play':'Wrong play. This one will be back'):!all?'Right first play, but wrong later':G.cat?'Well played':miss[k]?`Well played, ${miss[k].s} of ${NEED} in a row`:!left()?'Well played. No mistakes left':'Well played');
+  if(PG===3)map();stats();draw();shine();bar();G.note=!ok?(G.cat&&S.n+3>=DN?'':'This one will be back.'):!all?'':G.cat||left()?'':'That was all for now.';feedback();
+  msg(!ok?(G.cat&&S.n+3>=DN?'Wrong play':'Wrong play. This one will be back'):!all?'Right first play, but wrong later':G.cat||left()?'Well played':'Well played. That was all for now');
   await toFb();
 }
 // På mobil: bla ned til svaret når noe var feil, etter en pause så resultatet på bordet rekker å bli sett
@@ -1343,7 +1346,7 @@ function merge(R){ // R = lagret tilstand fra databasen
     M.st={};for(const k in DEF.st)M.st[k]=(R.st[k]||0)+((L.st[k]||0)-(B.st[k]||0));
     M.ans={...R.ans};for(const k in L.ans)M.ans[k]=lastK(R.ans[k],L.ans[k]);
     M.cells={...R.cells};for(const k in L.cells){const l=L.cells[k],b=B.cells[k]||[0,0],c=R.cells[k]||[0,0];M.cells[k]=[c[0]+l[0]-b[0],c[1]+l[1]-b[1]]}
-    M.miss={...R.miss};for(const k of new Set([...Object.keys(L.miss),...Object.keys(B.miss)]))if(!same(L.miss[k],B.miss[k])){if(L.miss[k])M.miss[k]=L.miss[k];else delete M.miss[k]}
+    M.miss={...R.miss};for(const k of new Set([...Object.keys(L.miss),...Object.keys(B.miss)]))if(!same(L.miss[k],B.miss[k])){if(same(R.miss[k],B.miss[k])||!R.miss[k]||L.miss[k]&&(L.miss[k].t||0)>=(R.miss[k].t||0)){if(L.miss[k])M.miss[k]=L.miss[k];else delete M.miss[k]}}
     M.hist=[...new Map([...R.hist,...L.hist].map(h=>[h.t,h])).values()].sort((x,y)=>x.t-y.t).slice(-20);
   }
   return clone(M);
@@ -1432,8 +1435,8 @@ function film(){
   // Der kortene skal lande, målt før startsiden krympes
   const goal=[...document.querySelectorAll('#fan .card')].map(c=>{const r=c.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(c).transform);return{w:c.offsetWidth,x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(m.b,m.a)*180/Math.PI}});
   // Tidene i ms: boka kommer fram, kortene rister og flyr, kameraet går inn i boka (zoom), omslaget åpnes rundt ryggen på veien, og kortene kastes inn på siden (luft = tiden i lufta, ro = tiden fra de treffer til de ligger stille)
-  // Boka og logoen under står midt på skjermen som én gruppe: cy er midten av den lukkede boka. Første bilde er boka alene midt på (som i ikonet), så glir den opp
-  const small=W<360||H<600,nw=small?185:Math.min(W*.6,250),nh=nw*.28,gap=h*.04+Math.min(30,Math.max(14,H*.032)),cy=H/2+Y0-(gap+nh)/2;
+  // Boka og logoen under er ikke én gruppe: boka står helt midt på skjermen, som i ikonet (cy er midten), og logoen står under
+  const small=W<360||H<600,nw=small?185:Math.min(W*.6,250),nh=nw*.28,gap=h*.04+Math.min(30,Math.max(14,H*.032)),cy=H/2+Y0;
   const T={book:[200,400],name:[360,1980],shake:1060,fly:[1810,1880],ut:490,kast:[2700,3070],luft:270,ro:270,zoom:[1880,900],open:[2080,740],end:3630};
   // D er permen i spillet (#bcov): hele skjermen på telefon, midt på bordet på Mac. B er den lukkede boka i full størrelse: samme form som ikonet, ryggen mot venstre kant av D og stor nok til å dekke D. Den er nedskalert til den er åpnet, så ryggen til slutt ligger nøyaktig over margen på første side
   const br=$('bcov')?.getBoundingClientRect(),D=br?.width?{x:br.left,y:br.top,w:br.width,h:br.height}:{x:0,y:0,w:W,h:H},ox=D.x+D.w/2,oy=D.y+D.h/2,table=D.w<W-1||D.h<H-1;
