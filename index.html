@@ -198,7 +198,7 @@ select{background:var(--pale);color:var(--ink);padding:0 10px}
 <section id="sum2" hidden></section>
 <div id="play" hidden>
 <section id="table" aria-label="Table">
- <div id="shoe" aria-hidden="true"></div>
+ <div id="shoe" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div>
  <div><div class="lab" id="dl"></div><div class="cards" id="dealer"></div></div>
  <svg class="arc" viewBox="0 0 460 98" preserveAspectRatio="xMidYMin slice" role="img" aria-labelledby="arct"><title id="arct">Blackjack pays 3 to 2</title><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="446" y2="0"><stop offset="0" style="stop-color:var(--arc)" stop-opacity="0"/><stop offset=".18" style="stop-color:var(--arc)" stop-opacity=".6"/><stop offset=".82" style="stop-color:var(--arc)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--arc)" stop-opacity="0"/></linearGradient><path id="a" d="M15 32.2A900 900 0 0 0 445 32.2"/><path id="a2" d="M60 65.8A924 924 0 0 0 400 65.8"/></defs>
  <path class="ln" d="M18 3.8A872 872 0 0 0 442 3.8"/><path class="ln d" d="M18 71.7A938 938 0 0 0 442 71.7"/><path class="ln m" d="M18 47A914 914 0 0 0 442 47"/>
@@ -302,6 +302,17 @@ html:not(.touch) .tch{display:none}
 @media(max-width:389px){#hands.many .lab{gap:2px 5px;font-size:14px}[data-v=play] header{padding-inline:10px;column-gap:8px}[data-v=play] #nav{gap:0}[data-v=play] #gear{width:40px}[data-v=play] #stats{gap:2px 9px;flex-wrap:nowrap}[data-v=play] #stats b{font-size:16px}}
 /* Veldig smal skjerm: saldoen går foran andel riktige */
 @media(max-width:350px){.felt{margin-inline:8px;padding-inline:4px}h1{font-size:23px}#hands.many .lab{gap:2px 5px}#hands.many .lab b{font-size:12px}#hands.many .sum{padding-inline:6px;font-size:15px}[data-v=play] header{padding-inline:10px;column-gap:8px}[data-v=play] #nav{gap:0}[data-v=play] #gear{width:40px}[data-v=play] #stats{gap:2px 9px}[data-v=play] #stats b{font-size:16px}[data-v=play] #stats>span:nth-child(2):nth-last-child(2){display:none}}
+/* Sjetonger, bare når det spilles med Books. Én hånd: i en ring på filten til venstre for kortene. Delte hender: små, ved siden av summen */
+#hands{position:relative}.chips{--c:34px;position:absolute;left:calc(50% - min(154px,50vw - 36px));bottom:42px;width:var(--c);min-height:var(--c);display:flex;flex-direction:column-reverse;gap:12px;pointer-events:none}
+.chips::before{content:"";position:absolute;left:-11px;bottom:-11px;width:calc(var(--c) + 22px);height:calc(var(--c) + 22px);box-sizing:border-box;border:1.5px solid #e2c88a99;border-radius:50%}
+.many .chips{--c:24px;position:static;width:auto;flex-direction:row;gap:3px}.many .chips::before{content:none}#hands.many:has(>:nth-child(4)) .chips{--c:20px;gap:2px}
+.stk{position:relative;display:block;width:var(--c);height:calc(var(--c)*(1 + var(--s,.15)*(var(--n) - 1)));flex:none}.many .stk{--s:.12;height:calc(var(--c) + 2px)}.many .stk+.stk{margin-left:calc(var(--c)*-.4)}
+/* Lange hender på smale skjermer: sjetongene stikker fram under kortene, ikke over dem */
+#hands:not(.many) .cards{position:relative;z-index:1}
+.stk i{--k:#1d1815;--e:#efe2c8;position:absolute;left:0;bottom:calc(var(--i)*var(--c)*var(--s,.15));width:100%;height:var(--c);border-radius:50%;color:var(--e);display:grid;place-items:center;
+ background:radial-gradient(circle,var(--k) 0 41%,var(--e) 43% 46%,var(--k) 48% 54%,#0000 56%),repeating-conic-gradient(from -11deg,var(--e) 0 22deg,var(--k) 22deg 60deg);box-shadow:0 0 0 .5px #0008,0 calc(var(--c)*.05) 0 #0009,0 calc(var(--c)*.1) calc(var(--c)*.18) #0007}
+.stk .k1{--k:#efe3ca;--e:#6b4a30}.stk .k2{--k:#a5303a}.stk .k3{--k:#2c5687}.stk .k5{--k:#cf9a3c;--e:#2b1a10}
+.stk svg{width:42%;height:42%;display:block}#fx{position:absolute;inset:0;z-index:3;pointer-events:none}#fx .stk{position:absolute}
 /* Rolig avslutning: svakt lys bak en hånd som vinner. Ved blackjack går det også et skinn over kortene, og teksten på filten lyser opp */
 .win .cards{position:relative;isolation:isolate}.win .cards::before{content:"";position:absolute;z-index:-1;inset:-26px calc(50% - var(--w)*1.9);background:radial-gradient(closest-side,#f3d797b8,#f3d79740 55%,#f3d79700);opacity:0;pointer-events:none;animation:glow 1.1s ease-out}.many .win .cards::before{inset:-14px calc(50% - var(--w)*1.05)}
 .bj .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,#e2b45a00 38%,#e2b45a80 50%,#e2b45a00 62%) 130% 0/300% 100% no-repeat;opacity:0;pointer-events:none;animation:sheen .9s .1s ease-in-out}.bj .card+.card::after{animation-delay:.24s}
@@ -480,20 +491,42 @@ const suit=(c,k)=>`<svg class="${k}" viewBox="0 0 100 100" aria-hidden="true"><u
 const ix=c=>`<span class="ix"><span class="rank ${c.r===10?'t':''}">${face(c.r)}</span>${suit(c,'')}</span>`;
 const cardH=(c,cls='',j=0,m=1)=>`<div class="card ${c.s%2?'red':''} ${cls}"${j?` style="--j:${j};--m:${m}"`:''} role="img" aria-label="${face(c.r)} of ${['spades','hearts','clubs','diamonds'][c.s]}">${ix(c)}${suit(c,'pip')}</div>`;
 $('shoe').innerHTML=`<div class="card back">${BACK}</div>`;
+// Sjetonger: hver verdi har sin farge, den største ligger øverst, så fargen viser omtrent hvor mye som er satset. 100 lys, 500 rød, 1,000 blå, 2,500 svart, 5,000 gull
+const CHIP=[[5000,'k5'],[2500,'k4'],[1000,'k3'],[500,'k2'],[100,'k1']],stk=(x,m=8)=>{const o=[];for(const [v,k] of CHIP)while(x>=v&&o.length<m){o.push(k);x-=v}if(!o.length)o.push('k1');o.reverse();return `<span class="stk" style="--n:${o.length}">${o.map((k,i,a)=>`<i class="${k}" style="--i:${i}">${i===a.length-1?'<svg aria-hidden="true"><use href="#bk"/></svg>':''}</i>`).join('')}</span>`};
+const chips=h=>{const n=G.hands.length>1?4:8;return G.money&&!G.drill?`<span class="chips" aria-hidden="true">${G.phase==='done'?'':G.phase==='bet'?stk(betNow()):stk(G.bet,n)+(h.bet>G.bet?stk(G.bet,n):'')}</span>`:''};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Den siste stabelen til en hånd skyves inn fra spillerens side
+function chipIn(i,ms=240){
+  const e=[...($('hands').children[i]?.querySelectorAll('.stk')||[])].pop();if(!e||!e.animate||calm())return;
+  e.animate([{transform:'translate(0,56px)',opacity:0},{transform:'none',opacity:1}],{duration:ms,easing:'cubic-bezier(.3,.7,.2,1)'});
+}
+const placed=()=>[...$('hands').children].map(h=>[...h.querySelectorAll('.stk')].map(e=>e.getBoundingClientRect()));
+// Oppgjøret. Seier: gevinsten kommer fra dealeren, og alt glir til spilleren. Tap: innsatsen glir til dealeren. Er ferdig før fasiten kommer opp
+function settle(at){
+  const F=$('fx'),T=$('table').getBoundingClientRect(),D=$('dealer').getBoundingClientRect();if(!F.animate||calm())return;
+  const put=(html,r,frames,duration,delay=0)=>{F.insertAdjacentHTML('beforeend',html);const e=F.lastElementChild;e.style.cssText=`--c:${r.width}px;left:${r.x-T.x-$('table').clientLeft}px;top:0`;e.style.top=r.bottom-e.offsetHeight-T.y-$('table').clientTop+'px';const a=e.animate(frames,{duration,delay,fill:'both',easing:'ease-in-out'});a.onfinish=a.oncancel=()=>e.remove()};
+  G.hands.forEach((h,i)=>{const L=at[i]||[];if(!L.length)return;
+    const me=r=>`translate(${(T.x+T.width/2-r.x-r.width/2)*.25}px,${T.bottom-r.bottom+8}px)`,you=r=>`translate(${D.x+D.width/2-r.x-r.width/2}px,${D.y+D.height/2-r.y-r.height/2}px)`,z='translate(0,0)',up=r=>[{transform:z,opacity:1},{opacity:1,offset:.7},{transform:you(r),opacity:0}],down=r=>[{transform:z,opacity:1},{opacity:1,offset:.6},{transform:me(r),opacity:0}];
+    if(h.sur){put(stk(G.bet/2),L[0],up(L[0]),480,160);put(stk(G.bet/2),L[0],down(L[0]),480,160);return}
+    for(const r of L)put(stk(G.bet),r,h.x<0?up(r):down(r),h.x<0?480:360,h.x>0?540:160);
+    if(h.x>0){const r=L[0],w=r.width,n={x:r.x+w*1.06,y:r.y,width:w,height:r.height,bottom:r.bottom};put(stk(h.x),n,[{transform:you(n),opacity:0},{opacity:1,offset:.15},{transform:z,opacity:1,offset:.44,easing:'linear'},{transform:z,opacity:1,offset:.6},{opacity:1,offset:.85},{transform:me(n),opacity:0}],900)}
+  });
+}
 // Etter siste tegning av hånden: lys på hendene som vant
 function shine(){
   G.hands.forEach((h,i)=>{if(!(h.x>0))return;const e=$('hands').children[i];e.classList.add('win');if(h.nat){e.classList.add('bj');$('table').classList.add('bjt')}});
 }
 let lit=0;
 function draw(fresh){
-  $('table').classList.remove('bjt');
+  $('table').classList.remove('bjt');if(G.phase!=='done')$('fx').textContent='';
   const on=G.phase==='play'&&G.hands.length>1?G.cur:-1,sw=on>=0&&on!==lit?lit:-1;lit=on;
   const over=G.phase==='done';
   $('dealer').className='cards'+(G.dealer.length>5?' long':'');
   $('dealer').innerHTML=G.dealer.map((c,i)=>i===1&&G.hole?`<div class="card back ${fresh==='d'?'new':''}" role="img" aria-label="Hidden card">${BACK}</div>`:cardH(c,fresh==='d'&&i===G.dealer.length-1?'new':'')).join('');
   $('dl').innerHTML=G.dealer.length&&!G.hole&&(over||cfg.sum)?sumH(G.dealer,'Dealer has'):'';
   $('hands').className=G.hands.length>1?'many':'';
-  $('hands').innerHTML=G.hands.map((h,i)=>`<div class="hand ${i===on?'on'+(sw>=0?' sw':''):i===sw?'was':''}"><div class="cards ${h.c.length>5?'long':''}">${h.c.map((c,j,{length:n})=>{const side=j===2&&h.bet>G.bet;return cardH(c,(fresh===i&&j===n-1?'new':'')+(side?' side':''),j,h.bet>G.bet?1:n-1)}).join('')}</div><div class="lab">${(over||cfg.sum)&&h.c.length?sumH(h.c,'You have'):''}${h.res?` <b>${h.res}</b>`:h.bet>G.bet?' <span>Doubled</span>':''}</div></div>`).join('');
+  $('hands').innerHTML=G.hands.map((h,i)=>`<div class="hand ${i===on?'on'+(sw>=0?' sw':''):i===sw?'was':''}"><div class="cards ${h.c.length>5?'long':''}">${h.c.map((c,j,{length:n})=>{const side=j===2&&h.bet>G.bet;return cardH(c,(fresh===i&&j===n-1?'new':'')+(side?' side':''),j,h.bet>G.bet?1:n-1)}).join('')}</div><div class="lab">${(over||cfg.sum)&&h.c.length?sumH(h.c,'You have'):''}${chips(h)}${h.res?` <b>${h.res}</b>`:h.bet>G.bet?' <span>Doubled</span>':''}</div></div>`).join('');
+  if(G.phase==='bet')$('hands').innerHTML=`<div class="hand"><div class="cards"></div><div class="lab"></div>${chips({})}</div>`;
 }
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–',cnt=(n,a,b)=>n+' '+(n===1?a:b),dec3=x=>x.toFixed(3),loss3=x=>x>0&&x<.001?'less than 0.001':dec3(x);
 function stats(){if(view==='play'&&G&&G.drill)$('stats').innerHTML=[G.cat?['Hand',Math.min(DN,G.sess.n+(G.phase==='done'?0:1))+' of '+DN]:['Left',left()],['Correct',G.sess.ok+' of '+(G.sess.dec??G.sess.n)]].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join('');else $('stats').innerHTML=view!=='play'||!A()&&!last?'':(r=>[['Hand',(h=>r.camp?h.toLocaleString('en-GB'):Math.min(lenOf(r),h)+' of '+lenOf(r))(r.n+(G&&G.phase!=='done'?1:0))],...(mute()?[]:[['Correct',pct(r.ok,r.dec)]]),...(cash()?[['Bankroll',bk(bal(r))]]:[])].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join(''))(A()||last)}
@@ -501,7 +534,7 @@ const msg=t=>$('msg').innerHTML=t;
 // Innsatsen: skrives rett inn, eller endres i små og store hopp. Hele tiere, så halv utbetaling alltid går opp
 function betUI(){
   const f=$('bet'),fill=()=>{const v=betNow();f.value=v.toLocaleString('en-GB');for(const b of $('bar').querySelectorAll('[data-b]'))b.disabled=+b.dataset.b<0?v<=MINB:v>=cap()},
-    note=t=>{$('bn').textContent=t;$('bn').hidden=!t},put=v=>{cfg.bet=Math.max(MINB,Math.min(cap(),v));save();fill()};
+    note=t=>{$('bn').textContent=t;$('bn').hidden=!t},put=v=>{cfg.bet=Math.max(MINB,Math.min(cap(),v));save();fill();if(G.phase==='bet')draw()};
   fill();
   for(const b of $('bar').querySelectorAll('[data-b]'))b.onclick=()=>{note('');put(betNow()+ +b.dataset.b)};
   f.onfocus=()=>f.select();f.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();f.blur()}};
@@ -592,7 +625,7 @@ const nextTxt=()=>G.cat?(G.sess.n<DN?'Next hand':'See result'):G.drill?(left()?'
 async function clear(){
   const cs=[...$('dealer').children,...$('hands').querySelectorAll('.card')],T=$('table'),b=T.getBoundingClientRect(),d=Math.max(280,Math.min(460,cfg.speed*.35)),e=ep;
   if(!cs.length||!cs[0].animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return true;
-  busy=true;T.classList.add('clr');$('fb').style.transform='';sheet=0;
+  busy=true;$('fx').textContent='';T.classList.add('clr');$('fb').style.transform='';sheet=0;
   cs.forEach((c,i)=>{const a=c.getBoundingClientRect(),q=c.classList.contains('side')?90:0,k=a.width/(q?c.offsetHeight:c.offsetWidth)||1;c.animate([{transform:`translate(0,0) rotate(${q}deg)`},{transform:`translate(${(b.left-a.right-30)/k}px,${(b.top+70-a.top)*.45/k}px) rotate(${q-14}deg)`}],{duration:d,delay:i*28,easing:'cubic-bezier(.5,0,.75,.5)',fill:'forwards'})});
   await new Promise(r=>setTimeout(r,d+cs.length*28));T.classList.remove('clr');
   if(e!==ep)return false;busy=false;return view==='play';
@@ -608,7 +641,7 @@ async function newHand(set){
   if(busy||!A())return;if(cash()&&!set)return table();busy=true;
   const deck=shuffled();
   G={deck,dealer:[],hands:[{c:[],bet:betNow(),depth:0}],bet:betNow(),cur:0,log:[],phase:'deal',h17:cfg.h17,hole:true,money:cash()};stats();
-  $('fb').hidden=true;bar();draw();lay();msg('Dealing');
+  $('fb').hidden=true;bar();const laid=$('hands').querySelector('.stk');draw();lay();msg('Dealing');if(!laid)chipIn(0);
   await wait(set?250:400);await deal(0);await deal('d');await deal(0);await deal('d');
   if(cfg.ins&&G.dealer[0].r===1&&!(G.money&&!isBJ(G.hands[0].c)&&free()<G.bet/2)){G.q=isBJ(G.hands[0].c)?'E':'F';G.phase='play';return ask()}
   await peek();
@@ -629,9 +662,9 @@ async function act(a){
   bar(a==='T');msg('You chose to '+VERB[a]);
   if(a==='S')h.done=1;
   if(a==='G'){h.done=1;h.sur=1}
-  if(a==='D'){h.bet*=2;h.done=1;await deal(G.cur)}
+  if(a==='D'){h.bet*=2;h.done=1;const d=deal(G.cur);chipIn(G.cur);await d}
   if(a==='T'){await deal(G.cur);if(tot(h.c).v>=21)h.done=1}
-  if(a==='P'){const d=h.depth+1,ace=h.c[0].r===1;h.depth=d;h.ace=ace;G.hands.splice(G.cur+1,0,{c:[h.c.pop()],bet:G.bet,depth:d,ace});draw();await wait(cfg.speed/2)}
+  if(a==='P'){const d=h.depth+1,ace=h.c[0].r===1;h.depth=d;h.ace=ace;G.hands.splice(G.cur+1,0,{c:[h.c.pop()],bet:G.bet,depth:d,ace});draw();chipIn(G.cur+1,Math.min(240,cfg.speed/2));await wait(cfg.speed/2)}
   await advance();
 }
 async function advance(){
@@ -681,7 +714,7 @@ async function finish(){
     else if(v<d)x=-h.bet,t='Lost';else x=0,t='Push';
     h.res=t+(x&&G.money?' '+bkn(x):'');h.x=x;h.nat=nat&&!dbj?1:0;net+=x}
   const hn=net,side=G.ins==='F'?(dbj?G.bet:-G.bet/2):0;net+=side; // forsikringen gjøres opp for seg
-  G.net=net;G.phase='done';busy=false;if(G.drill)return drilled();
+  const at=placed();G.net=net;G.phase='done';busy=false;if(G.drill)return drilled();
   const won=G.money?net:0;
   const run_=A(),C=active==='camp',now=Date.now();
   for(const r of [st,run_]){r.net+=won;for(const l of G.log){r.dec++;if(l.a===l.b)r.ok++;r.loss+=l.o[l.b]-l.o[l.a]}}
@@ -694,7 +727,7 @@ async function finish(){
   const broke=G.money&&bal(run_)<MINB;if(broke)run_.broke=1;
   if(run_.n>=lenOf(run_)||broke)over(active,now);
   save();
-  if($('map').open)map();stats();draw();shine();bar();msg((!G.log.length&&dbj&&!nat&&!C?'The dealer had blackjack. ':'')+(!G.log.length||C?'':G.log.every(l=>l.a===l.b)?'Well played. ':'Wrong play. ')+(G.hands[0].sur?'You surrendered':!hn?'Push':(hn>0?'You won':'You lost')+(G.money?' '+bk(Math.abs(hn)):''))+(!side?'':G.money?`. Insurance ${bkn(side)}`:side>0?'. Insurance won':'. Insurance lost')+(broke?'. You are out of Books':''));G.note=[!side?'':G.money?`Insurance ${bkn(side)}.`:side>0?'Insurance won.':'Insurance lost.',broke?'You are out of Books.':''].filter(Boolean).join(' ');feedback();
+  if($('map').open)map();stats();draw();shine();settle(at);bar();msg((!G.log.length&&dbj&&!nat&&!C?'The dealer had blackjack. ':'')+(!G.log.length||C?'':G.log.every(l=>l.a===l.b)?'Well played. ':'Wrong play. ')+(G.hands[0].sur?'You surrendered':!hn?'Push':(hn>0?'You won':'You lost')+(G.money?' '+bk(Math.abs(hn)):''))+(!side?'':G.money?`. Insurance ${bkn(side)}`:side>0?'. Insurance won':'. Insurance lost')+(broke?'. You are out of Books':''));G.note=[!side?'':G.money?`Insurance ${bkn(side)}.`:side>0?'Insurance won.':'Insurance lost.',broke?'You are out of Books.':''].filter(Boolean).join(' ');feedback();
   await toFb();
 }
 // Valgene i rekkefølge, nummerert når det er flere enn ett. Etter en splitt står selve splitten først og resten under hver hånd
