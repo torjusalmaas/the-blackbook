@@ -302,6 +302,11 @@ html:not(.touch) .tch{display:none}
 @media(max-width:389px){#hands.many .lab{gap:2px 5px;font-size:14px}[data-v=play] header{padding-inline:10px;column-gap:8px}[data-v=play] #nav{gap:0}[data-v=play] #gear{width:40px}[data-v=play] #stats{gap:2px 9px;flex-wrap:nowrap}[data-v=play] #stats b{font-size:16px}}
 /* Veldig smal skjerm: saldoen går foran andel riktige */
 @media(max-width:350px){.felt{margin-inline:8px;padding-inline:4px}h1{font-size:23px}#hands.many .lab{gap:2px 5px}#hands.many .lab b{font-size:12px}#hands.many .sum{padding-inline:6px;font-size:15px}[data-v=play] header{padding-inline:10px;column-gap:8px}[data-v=play] #nav{gap:0}[data-v=play] #gear{width:40px}[data-v=play] #stats{gap:2px 9px}[data-v=play] #stats b{font-size:16px}[data-v=play] #stats>span:nth-child(2):nth-last-child(2){display:none}}
+/* Rolig avslutning: svakt lys bak en hånd som vinner. Ved blackjack går det også et skinn over kortene, og teksten på filten lyser opp */
+.win .cards{position:relative;isolation:isolate}.win .cards::before{content:"";position:absolute;z-index:-1;inset:-26px calc(50% - var(--w)*1.9);background:radial-gradient(closest-side,#f3d797b8,#f3d79740 55%,#f3d79700);opacity:0;pointer-events:none;animation:glow 1.1s ease-out}.many .win .cards::before{inset:-14px calc(50% - var(--w)*1.05)}
+.bj .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,#e2b45a00 38%,#e2b45a80 50%,#e2b45a00 62%) 130% 0/300% 100% no-repeat;opacity:0;pointer-events:none;animation:sheen .9s .1s ease-in-out}.bj .card+.card::after{animation-delay:.24s}
+.bjt .arc text{animation:gleam 1.1s ease-out}
+@keyframes glow{35%{opacity:1}}@keyframes sheen{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}@keyframes gleam{35%{fill:#fff3d6}}
 /* Bred skjerm: alle delte hender på én rad, og fasiten ruller for seg selv så siden ligger i ro. Lave vinduer får mindre kort, så hånden aldri havner bak knappene */
 @media(min-width:960px){#hands.many{flex-wrap:nowrap;--w:min(56px,var(--v,56px))}#hands.many .hand{flex:0 1 auto;min-width:0}#hands.many:has(>:nth-child(3)){gap:4px;--w:min(clamp(42px,4.2vw,50px),var(--v,50px))}[data-v=play] main{padding-bottom:0}[data-v=play] #fb{max-height:calc(var(--H) - 84px);overflow:auto;overscroll-behavior:contain}}
 @media(min-width:960px) and (max-height:863px){.arc{width:min(100%,400px)}#table{min-height:0;--v:clamp(46px,calc((var(--H) - 546px)/3.44),92px);--w:var(--v)}}
@@ -475,8 +480,13 @@ const suit=(c,k)=>`<svg class="${k}" viewBox="0 0 100 100" aria-hidden="true"><u
 const ix=c=>`<span class="ix"><span class="rank ${c.r===10?'t':''}">${face(c.r)}</span>${suit(c,'')}</span>`;
 const cardH=(c,cls='',j=0,m=1)=>`<div class="card ${c.s%2?'red':''} ${cls}"${j?` style="--j:${j};--m:${m}"`:''} role="img" aria-label="${face(c.r)} of ${['spades','hearts','clubs','diamonds'][c.s]}">${ix(c)}${suit(c,'pip')}</div>`;
 $('shoe').innerHTML=`<div class="card back">${BACK}</div>`;
+// Etter siste tegning av hånden: lys på hendene som vant
+function shine(){
+  G.hands.forEach((h,i)=>{if(!(h.x>0))return;const e=$('hands').children[i];e.classList.add('win');if(h.nat){e.classList.add('bj');$('table').classList.add('bjt')}});
+}
 let lit=0;
 function draw(fresh){
+  $('table').classList.remove('bjt');
   const on=G.phase==='play'&&G.hands.length>1?G.cur:-1,sw=on>=0&&on!==lit?lit:-1;lit=on;
   const over=G.phase==='done';
   $('dealer').className='cards'+(G.dealer.length>5?' long':'');
@@ -669,7 +679,7 @@ async function finish(){
     else if(dbj&&!nat)x=-h.bet,t='Lost';
     else if(d>21||v>d)x=h.bet,t='Won';
     else if(v<d)x=-h.bet,t='Lost';else x=0,t='Push';
-    h.res=t+(x&&G.money?' '+bkn(x):'');net+=x}
+    h.res=t+(x&&G.money?' '+bkn(x):'');h.x=x;h.nat=nat&&!dbj?1:0;net+=x}
   const hn=net,side=G.ins==='F'?(dbj?G.bet:-G.bet/2):0;net+=side; // forsikringen gjøres opp for seg
   G.net=net;G.phase='done';busy=false;if(G.drill)return drilled();
   const won=G.money?net:0;
@@ -684,7 +694,7 @@ async function finish(){
   const broke=G.money&&bal(run_)<MINB;if(broke)run_.broke=1;
   if(run_.n>=lenOf(run_)||broke)over(active,now);
   save();
-  if($('map').open)map();stats();draw();bar();msg((!G.log.length&&dbj&&!nat&&!C?'The dealer had blackjack. ':'')+(!G.log.length||C?'':G.log.every(l=>l.a===l.b)?'Well played. ':'Wrong play. ')+(G.hands[0].sur?'You surrendered':!hn?'Push':(hn>0?'You won':'You lost')+(G.money?' '+bk(Math.abs(hn)):''))+(!side?'':G.money?`. Insurance ${bkn(side)}`:side>0?'. Insurance won':'. Insurance lost')+(broke?'. You are out of Books':''));G.note=[!side?'':G.money?`Insurance ${bkn(side)}.`:side>0?'Insurance won.':'Insurance lost.',broke?'You are out of Books.':''].filter(Boolean).join(' ');feedback();
+  if($('map').open)map();stats();draw();shine();bar();msg((!G.log.length&&dbj&&!nat&&!C?'The dealer had blackjack. ':'')+(!G.log.length||C?'':G.log.every(l=>l.a===l.b)?'Well played. ':'Wrong play. ')+(G.hands[0].sur?'You surrendered':!hn?'Push':(hn>0?'You won':'You lost')+(G.money?' '+bk(Math.abs(hn)):''))+(!side?'':G.money?`. Insurance ${bkn(side)}`:side>0?'. Insurance won':'. Insurance lost')+(broke?'. You are out of Books':''));G.note=[!side?'':G.money?`Insurance ${bkn(side)}.`:side>0?'Insurance won.':'Insurance lost.',broke?'You are out of Books.':''].filter(Boolean).join(' ');feedback();
   await toFb();
 }
 // Valgene i rekkefølge, nummerert når det er flere enn ett. Etter en splitt står selve splitten først og resten under hver hånd
@@ -802,7 +812,7 @@ async function drilled(){
   // Det første valget er det som øves på. Resten av hånden teller med i treffprosenten, kartet og Trouble Hands
   const ks=G.log.map(l=>rec({...l,up:pt(G.dealer[0]),h17:G.h17},!G.cat)),k=ks[0],l=G.log[0],ok=l.a===l.b,all=G.log.every(l=>l.a===l.b),S=G.sess;prev=k;
   S.dec=(S.dec??S.n)+G.log.length;S.ok+=G.log.filter(l=>l.a===l.b).length;S.n++;if(!ok&&G.cat)S.again.push({p:l.p,up:pt(G.dealer[0]),at:S.n+3});save();
-  if($('map').open)map();stats();draw();bar();G.note=!ok?(G.cat&&S.n+3>=DN?'':'This one will be back.'):!all?'':G.cat?'':miss[k]?`${miss[k].s} of ${NEED} in a row.`:!left()?'No mistakes left.':'';feedback();
+  if($('map').open)map();stats();draw();shine();bar();G.note=!ok?(G.cat&&S.n+3>=DN?'':'This one will be back.'):!all?'':G.cat?'':miss[k]?`${miss[k].s} of ${NEED} in a row.`:!left()?'No mistakes left.':'';feedback();
   msg(!ok?(G.cat&&S.n+3>=DN?'Wrong play':'Wrong play. This one will be back'):!all?'Right first play, but wrong later':G.cat?'Well played':miss[k]?`Well played, ${miss[k].s} of ${NEED} in a row`:!left()?'Well played. No mistakes left':'Well played');
   await toFb();
 }
