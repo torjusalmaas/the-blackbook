@@ -221,12 +221,15 @@ dialog h2{margin:0;font-size:28px}dialog p{margin:4px 0 14px}.pick{display:grid;
 @media(min-width:960px){.felt{border-width:14px;border-radius:26px 26px 110px 110px;padding-block:36px 44px}.pan{margin-inline:0}}
 select{background:var(--pale);color:var(--ink);padding:0 10px}
 </style>
-<div id="cap"></div><header><button id="pback" hidden aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl" tabindex="-1">The BlackBook</h1><div id="stats" aria-live="off"></div><div id="nav"><button id="modeb" aria-expanded="false" aria-controls="modes">Modes</button><button id="gear" aria-label="Speed, total and end game" aria-expanded="false" aria-controls="quick" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button><button id="tohome" hidden>Home</button></div>
+<style>.zo,[data-zen] #qend,[data-zen] #stats{display:none!important}[data-zen] .zo{display:flex!important}
+[data-zen] header{justify-content:flex-end}[data-zen] h1{display:none}@media(min-width:960px){[data-zen] main{grid-template-columns:minmax(0,760px)!important;justify-content:center}}[data-zen] #nav{opacity:.6;transition:opacity .3s}[data-zen] #nav:is(:hover,:focus-within,:has([aria-expanded=true])){opacity:1}
+[data-zen] #table{touch-action:manipulation}[data-zen] #msg{transition:opacity .3s}[data-zen] #msg.quiet{opacity:0}</style><div id="cap"></div><header><button id="pback" hidden aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl" tabindex="-1">The BlackBook</h1><div id="stats" aria-live="off"></div><div id="nav"><button id="modeb" aria-expanded="false" aria-controls="modes">Modes</button><button id="gear" aria-label="Speed, total and end game" aria-expanded="false" aria-controls="quick" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button><button id="tohome" hidden>Home</button></div>
 <div id="modes" hidden>
+<section class="pan duo" id="zenm"><div><h2>Zen</h2><p>Just play, for as long as you like. No feedback, no Books, and nothing counts.</p></div><button class="alt" id="zb">Start</button></section>
 <section class="pan duo" id="campm"><div><h2>Campaign</h2><p>Start with <span class="amt"><svg class="bki" aria-hidden="true"><use href="#bk"/></svg>100,000<span class="sr"> Books</span></span> and play until you are broke. No feedback until the end.</p><p class="note" id="cat"></p></div><div class="acts" id="caa"></div></section>
 <section class="pan duo"><div><h2>Drills</h2><p>Practise your mistakes, or 20 hands of one type.</p></div><button class="alt" id="dp">Choose</button></section>
 </div>
-<div id="quick" hidden><div class="set"><label for="qspeed">Speed</label><select id="qspeed"><option value="2400">Very slow</option><option value="1600">Slow</option><option value="900">Medium</option><option value="350">Fast</option></select></div><div class="set"><label for="qsum">Show total during play</label><input type="checkbox" role="switch" id="qsum"></div><div class="set tch"><label for="qges">Hand gestures</label><input type="checkbox" role="switch" id="qges"></div><div class="set tch gon sub" hidden><label for="qgh">Show gestures during play</label><input type="checkbox" role="switch" id="qgh"></div><button id="qend"></button></div></header>
+<div id="quick" hidden><div class="set"><label for="qspeed">Speed</label><select id="qspeed"><option value="2400">Very slow</option><option value="1600">Slow</option><option value="900">Medium</option><option value="350">Fast</option></select></div><div class="set"><label for="qsum">Show total during play</label><input type="checkbox" role="switch" id="qsum"></div><div class="set tch"><label for="qges">Hand gestures</label><input type="checkbox" role="switch" id="qges"></div><div class="set tch gon sub" hidden><label for="qgh">Show gestures during play</label><input type="checkbox" role="switch" id="qgh"></div><div class="set zo"><label for="qauto">Deal next hand by itself</label><input type="checkbox" role="switch" id="qauto"></div><button id="qend"></button></div></header>
 <dialog id="dlg" aria-labelledby="dlh"></dialog>
 <main><div id="left">
 <section id="home"><div class="felt"><div class="fan" id="fan"></div><h2 tabindex="-1" id="hl"></h2>
@@ -513,9 +516,10 @@ let base=null,pend=null,rst=0,rt=0; // synkronisering: sist kjente felles tilsta
 const DEF={st:{...st},cfg:{...cfg},run:null,last:null,camp:null,best:{n:0,peak:0},hist:[],cells:{},miss:{},rst:0,rt:0,lt:0,ct:0},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8); // pågående spill, siste ferdige spill, tidligere spill
 try{const s=JSON.parse(localStorage.getItem('bj1')||'{}');Object.assign(st,s.st);Object.assign(cfg,s.cfg);run=s.run||null;last=s.last||null;hist=s.hist||[];cells=s.cells||null;miss=s.miss||{};base=s.base||null;pend=s.pend||null;hs=s.hs||[];rst=s.rst||0;rt=s.rt||0;lt=s.lt||0;camp=s.camp||null;ct=s.ct||0;best=s.best||best;kept0=s.kept||{};if(run&&!run.id)run.id=uid()}catch(e){}
 const clone=x=>JSON.parse(JSON.stringify(x)),state=()=>clone({st,cfg,run,last,camp,best,hist,cells,miss,rst,rt,lt,ct});
-const slot=m=>m==='camp'?camp:run,mute=()=>active==='camp'; // mute: ingen fasit underveis
+const ZEN={id:'zen',n:0,net:0},zen=()=>active==='zen'; // Zen: bare kortene. Ingenting telles, lagres eller vurderes
+const slot=m=>m==='camp'?camp:m==='zen'?ZEN:run,mute=()=>active==='camp'||zen(); // mute: ingen fasit underveis
 // Books: hvert spill starter med START, og saldoen er START pluss resultatet i spillet
-const START=1e5,MINB=100,MAXB=1e4,cash=()=>active==='camp'||cfg.money,bal=r=>START+(r?r.net:0),cap=()=>Math.min(MAXB,Math.floor(bal(A())/10)*10);
+const START=1e5,MINB=100,MAXB=1e4,cash=()=>active==='camp'||cfg.money&&!zen(),bal=r=>START+(r?r.net:0),cap=()=>Math.min(MAXB,Math.floor(bal(A())/10)*10);
 const betNow=()=>Math.min(cfg.bet>=MINB?cfg.bet:1000,cap()),free=()=>bal(A())-G.hands.reduce((x,h)=>x+h.bet,0)-(G.ins==='F'?G.bet/2:0);
 const short=()=>G.money&&!G.q&&free()<G.bet; // for lite igjen til å doble eller splitte
 const A=()=>slot(active); // spillet som er i gang på bordet
@@ -584,7 +588,7 @@ function draw(fresh){
 }
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–',cnt=(n,a,b)=>n+' '+(n===1?a:b),dec3=x=>x.toFixed(3),loss3=x=>x>0&&x<.001?'less than 0.001':dec3(x);
 function stats(){if(view==='play'&&G&&G.drill)$('stats').innerHTML=[G.cat?['Hand',Math.min(DN,G.sess.n+(G.phase==='done'?0:1))+' of '+DN]:['Left',left()],['Correct',G.sess.ok+' of '+(G.sess.dec??G.sess.n)]].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join('');else $('stats').innerHTML=view!=='play'||!A()&&!last?'':(r=>[['Hand',(h=>r.camp?h.toLocaleString('en-GB'):Math.min(lenOf(r),h)+' of '+lenOf(r))(r.n+(G&&G.phase!=='done'?1:0))],...(mute()?[]:[['Correct',pct(r.ok,r.dec)]]),...(cash()?[['Bankroll',bk(bal(r))]]:[])].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join(''))(A()||last)}
-const msg=t=>$('msg').innerHTML=t;
+const msg=t=>{$('msg').innerHTML=t;$('msg').classList.toggle('quiet',zen()&&!/checks for|can’t/i.test(t))}; // i Zen er teksten usynlig, men leses fortsatt av skjermlesere
 // Innsatsen: skrives rett inn, eller endres i små og store hopp. Hele tiere, så halv utbetaling alltid går opp
 function betUI(){
   const f=$('bet'),fill=()=>{const v=betNow();f.value=v.toLocaleString('en-GB');for(const b of $('bar').querySelectorAll('[data-b]'))b.disabled=+b.dataset.b<0?v<=MINB:v>=cap()},
@@ -699,7 +703,7 @@ async function newHand(set){
   G={deck,dealer:[],hands:[{c:[],bet,depth:0}],bet,cur:0,log:[],phase:'deal',h17:old?old.h17:cfg.h17,hole:true,money:old?old.money:cash()};stats();keep({deck:deck.slice(-90),bet,h17:G.h17,money:G.money});
   $('fb').hidden=true;bar();const laid=$('hands').querySelector('.chips .stk');draw();lay();msg('');if(!laid)chipIn(0);
   await wait(set?250:400);await deal(0);await deal('d');await deal(0);await deal('d');
-  if(cfg.ins&&G.dealer[0].r===1&&!(G.money&&!isBJ(G.hands[0].c)&&free()<G.bet/2)){G.q=isBJ(G.hands[0].c)?'E':'F';G.phase='play';return ask()}
+  if(cfg.ins&&!zen()&&G.dealer[0].r===1&&!(G.money&&!isBJ(G.hands[0].c)&&free()<G.bet/2)){G.q=isBJ(G.hands[0].c)?'E':'F';G.phase='play';return ask()}
   await peek();
 }
 async function peek(){
@@ -770,7 +774,7 @@ async function finish(){
     else if(v<d)x=-h.bet,t='Lost';else x=0,t='Push';
     h.res=t+(x&&G.money?' '+bkn(x):'');h.x=x;h.nat=nat&&!dbj?1:0;net+=x}
   const hn=net,side=G.ins==='F'?(dbj?G.bet:-G.bet/2):0;net+=side; // forsikringen gjøres opp for seg
-  G.net=net;G.phase='done';busy=false;if(G.drill)return drilled();
+  G.net=net;G.phase='done';busy=false;if(G.drill)return drilled();if(zen())return zenDone(net);
   const won=G.money?net:0;
   const run_=A(),C=active==='camp',now=Date.now();
   for(const r of [st,run_]){r.net+=won;for(const l of G.log){r.dec++;if(l.a===l.b)r.ok++;r.loss+=l.o[l.b]-l.o[l.a]}}
@@ -897,6 +901,17 @@ function drill(cat=''){
   G={drill:1,cat,sess,deck,dealer:[D,hole],hands:[{c,bet:cfg.bet,depth:d}],bet:cfg.bet,cur:0,log:[],phase:'play',h17:cfg.h17,hole:true,money:false};
   show('play');ask();msg(d?'After a split: your play?':'Your play?');
 }
+async function zenDone(x){
+  kept.zen=null;persist();$('zb').textContent='Start';G.t=performance.now();draw();shine();bar();msg(x>0?'You won':x<0?'You lost':'Push');await zenNext();
+}
+// Neste hånd av seg selv, hvis det er valgt. Venter mens menyen er åpen eller siden ikke er synlig
+async function zenNext(){
+  const g=G,ok=()=>cfg.zauto&&zen()&&view==='play'&&G===g&&g.phase==='done'&&!busy;if(!ok()||g.au)return;g.au=1;
+  const ro=ms=>new Promise(r=>setTimeout(r,ms));await ro(900+cfg.speed*.6);while(ok()&&(document.hidden||!$('quick').hidden))await ro(400);g.au=0;if(ok())next();
+}
+function startZen(){resume('zen');if(G&&G.phase==='done')zenNext()}
+// Når hånden er ferdig, gir et trykk på bordet neste. Trykket som avsluttet hånden eller lukket menyen, teller ikke
+$('table').addEventListener('click',()=>{if(zen()&&view==='play'&&!busy&&G&&G.phase==='done'&&performance.now()-Math.max(G.t||0,shut)>450)next()});
 async function drilled(){
   // Det første valget er det som øves på. Resten av hånden teller med i treffprosenten, kartet og Trouble Hands
   const ks=G.log.map(l=>rec({...l,up:pt(G.dealer[0]),h17:G.h17},!G.cat)),k=ks[0],l=G.log[0],ok=l.a===l.b,all=G.log.every(l=>l.a===l.b),S=G.sess;prev=k;
@@ -997,7 +1012,7 @@ function home(){
   $('cat').innerHTML=(camp?`You are at hand ${(camp.n+1).toLocaleString('en-GB')} with ${bk(bal(camp))}. `:'')+(best.n?`Record: ${cnt(best.n,'hand','hands')}, ${bk(best.peak)} at the most.`:'');$('cat').hidden=!$('cat').textContent;
   $('caa').innerHTML=loading&&!camp?'<button class="alt" disabled>Start</button>':camp?'<button class="alt" id="cc">Continue</button><button class="alt" id="ce">End</button>':'<button class="alt" id="cg">Start</button>';
   if($('cc'))$('cc').onclick=()=>resume('camp');if($('ce'))sure('ce',camp.n,()=>endGame('camp'),'Tap again to end');if($('cg'))$('cg').onclick=()=>newGame('camp');
-  recent();
+  $('zb').textContent=kept.zen?'Continue':'Start';recent();
 }
 function switchTo(m){
   if(active===m)return;
@@ -1029,7 +1044,7 @@ function summary(){
   $('again').onclick=()=>{const m=r.camp?'camp':'run';if(slot(m))show('home');else newGame(m)};if($('sd'))$('sd').onclick=()=>drill();$('sh').onclick=()=>show('home');
 }
 function show(v){
-  page('');document.activeElement?.blur();view=v;$('home').hidden=v!=='home';$('sum2').hidden=v!=='sum';$('play').hidden=v!=='play';$('tohome').hidden=v==='home';document.body.dataset.v=v;$('modeb').hidden=v!=='home';$('modes').hidden=true;$('modeb').setAttribute('aria-expanded',false);$('gear').hidden=v!=='play';$('quick').hidden=true;$('gear').setAttribute('aria-expanded',false);{const m=v==='play'&&innerWidth<960,d=v==='play'&&G&&G.drill;$('tohome').textContent=d?(m?'Quit':'Quit practice'):'Home'}
+  page('');document.activeElement?.blur();view=v;$('home').hidden=v!=='home';$('sum2').hidden=v!=='sum';$('play').hidden=v!=='play';$('tohome').hidden=v==='home';document.body.dataset.v=v;document.body.toggleAttribute('data-zen',v==='play'&&zen());$('modeb').hidden=v!=='home';$('modes').hidden=true;$('modeb').setAttribute('aria-expanded',false);$('gear').hidden=v!=='play';$('quick').hidden=true;$('gear').setAttribute('aria-expanded',false);{const m=v==='play'&&innerWidth<960,d=v==='play'&&G&&G.drill;$('tohome').textContent=d?(m?'Quit':'Quit practice'):'Home'}
   $('fb').hidden=v!=='play'||mute()||!G||G.phase!=='done';lay();
   if(v==='home')home();if(v==='sum'){summary();recent()}stats();scrollTo(0,0);
   if(v!=='play')$(v==='sum'?'sum2':'home').querySelector('h2').focus({preventScroll:true});
@@ -1041,7 +1056,7 @@ function newGame(m){
 }
 function money(on){cfg.money=on;save();$('cash').checked=on;stats();if(view==='sum')summary();if(G&&G.phase==='done')bar()}
 $('len').onchange=e=>{cfg.hands=+e.target.value;$('hl').textContent=`Play ${lenC()} hands`;save()};
-$('cash').onchange=e=>money(e.target.checked);$('dp').onclick=pick;$('tohome').onclick=()=>show('home');
+$('cash').onchange=e=>money(e.target.checked);$('dp').onclick=pick;$('tohome').onclick=()=>show('home');$('zb').onclick=startZen;$('qauto').onchange=e=>{cfg.zauto=e.target.checked;save();if(G&&zen())zenNext()};
 const ROWS=[['Hard total',[17,16,15,14,13,12,11,10,9,8].map(t=>[t,t>11?[10,t-10]:[2,t-2],'H'+t])],['Soft hand',[9,8,7,6,5,4,3,2].map(x=>['A,'+x,[1,x],'S'+x])],['Pair',[1,10,9,8,7,6,5,4,3,2].map(x=>[F(x)+','+F(x),[x,x],'P'+x])]];
 const grid=td=>ROWS.map(([n,rs])=>`<table><thead><tr><th scope="col">${n}</th>${UPS.map(u=>`<th scope="col">${F(u)}</th>`).join('')}</tr></thead><tbody>${rs.map(([l,c,id])=>`<tr><th scope="row">${l}</th>${UPS.map(u=>{const o=solve(u,cfg.h17,c);if(n!=='Pair')delete o.P;const b=bestOf(o);return td(b,b==='D'&&o.S>o.T?'Ds':b,id+'|'+u,(n==='Hard total'?'Hard ':n==='Soft hand'?'':'Pair ')+l+' vs '+F(u))}).join('')}</tr>`).join('')}</tbody></table>`).join('');
 // Under tabellen: 16 mot 10, der kortene avgjør
@@ -1082,7 +1097,7 @@ $('chart').ontoggle=()=>{if($('chart').open)chart()};
 const THEMES={green:'Classic Green',petrol:'Petrol',burgundy:'Burgundy',espresso:'Espresso'};
 $('look').insertAdjacentHTML('beforeend',Object.keys(THEMES).map(k=>`<label><input type="radio" name="theme" value="${k}"><i data-theme="${k}"></i><span>${THEMES[k]}</span></label>`).join(''));
 $('look').onchange=e=>{cfg.theme=e.target.value;controls();save()};
-const controls=()=>{const th=THEMES[cfg.theme]?cfg.theme:'green';document.documentElement.dataset.look=document.documentElement.dataset.theme=th;$('look').querySelector(`[value=${th}]`).checked=true;$('rl').textContent=cfg.h17?'DEALER HITS SOFT 17':'DEALER STANDS ON ALL 17s';$('speed').value=cfg.speed;$('h17').value=cfg.h17;$('sum').checked=cfg.sum;$('ins').checked=cfg.ins;$('snd').checked=cfg.snd;$('qspeed').value=cfg.speed;$('qsum').checked=cfg.sum;$('ges').checked=$('qges').checked=!!cfg.ges;$('gshow').checked=$('qgh').checked=!!cfg.gh;for(const x of document.querySelectorAll('.gon'))x.hidden=!ges()};controls();
+const controls=()=>{const th=THEMES[cfg.theme]?cfg.theme:'green';document.documentElement.dataset.look=document.documentElement.dataset.theme=th;$('look').querySelector(`[value=${th}]`).checked=true;$('rl').textContent=cfg.h17?'DEALER HITS SOFT 17':'DEALER STANDS ON ALL 17s';$('speed').value=cfg.speed;$('h17').value=cfg.h17;$('sum').checked=cfg.sum;$('ins').checked=cfg.ins;$('snd').checked=cfg.snd;$('qspeed').value=cfg.speed;$('qsum').checked=cfg.sum;$('qauto').checked=!!cfg.zauto;$('ges').checked=$('qges').checked=!!cfg.ges;$('gshow').checked=$('qgh').checked=!!cfg.gh;for(const x of document.querySelectorAll('.gon'))x.hidden=!ges()};controls();
 $('speed').onchange=$('qspeed').onchange=e=>{cfg.speed=+e.target.value;controls();save()};
 const quick=on=>{if(on){delete $('qend').dataset.sure;$('qend').textContent='End '+({camp:'Campaign',drill:G?.cat?'drill':'practice'}[active]||'game');sure('qend',true,()=>endGame(active),'Tap again to end')}$('quick').hidden=!on;$('gear').setAttribute('aria-expanded',on)};
 $('gear').onclick=()=>quick($('quick').hidden);
