@@ -165,7 +165,7 @@ main{display:grid;gap:16px;max-width:1240px;margin:auto;padding-bottom:24px}
 .hand.on.sw .cards{animation:lit .3s ease-out}.hand.was .cards{animation:lit .3s ease-out reverse}@keyframes lit{from{filter:brightness(.66)}to{filter:none}}
 .hand .lab b{color:var(--gold)}
 #msg{text-align:center;font-weight:700;font-size:18px;min-height:27px;margin:0}
-#bar{position:sticky;bottom:0;z-index:5;background:var(--deep);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px}
+#bar{position:sticky;bottom:0;z-index:5;background:var(--deep);padding:10px calc(12px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:8px}
 #bar button{flex:1 1 28%;background:var(--pale);color:var(--ink)}
 #bar button.go{background:var(--gold);flex-grow:3}
 #bar button:disabled{opacity:.32;cursor:default}
@@ -226,6 +226,15 @@ dialog h2{margin:0;font-size:28px}dialog p{margin:4px 0 14px}.pick{display:grid;
 @media(min-width:960px){.felt{border-width:14px;border-radius:26px 26px 110px 110px;padding-block:36px 44px}.pan{margin-inline:0}}
 select{background:var(--pale);color:var(--ink);padding:0 10px}
 </style>
+<style>/* Careful or bold, og prikkene for de siste svarene */
+#lean{--lo:#7fb2d8;--hi:#d98a4f}#lean p{margin:0}#lean .lh{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:2px}#lean h4{margin:14px 0 2px;font-size:15px}
+.lo{background:var(--lo)}.hi{background:var(--hi)}.lb{display:flex;gap:2px;height:16px;margin:12px 0 6px}.lb i{display:block}.lb i:first-child{border-radius:4px 0 0 4px}.lb i:last-child{border-radius:0 4px 4px 0}.lb i:only-child{border-radius:4px}
+.ll{display:flex;justify-content:space-between;gap:12px;font-size:14px}:is(.ll,#lean li) i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#lean ul{list-style:none;margin:0;padding:0}#lean li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;padding:8px 0;border-top:1px solid var(--rail)}#lean li:first-child{border:0}#lean li b{white-space:nowrap;font-variant-numeric:tabular-nums}#lean small{display:block;font-size:14px;color:#ddccb2}
+#lean details{margin-top:8px;padding:0;border-top:1px solid var(--rail)}#lean details p{padding-bottom:12px;font-size:15px}
+.dots{display:inline-flex;gap:4px;vertical-align:-1px;margin-left:8px}/* #mi får klassen .stk når den står fast, og den brukes også av sjetongene (.stk i) */
+#mi .dots i{position:static;display:block;width:11px;height:11px;border-radius:50%;background:#93c4a4;box-shadow:none}#mi .dots .x{background:none;box-shadow:inset 0 0 0 2.5px #f0a08f}
+</style>
 <style>.zo,[data-zen] #qend,[data-zen] #stats{display:none!important}[data-zen] .zo{display:flex!important}
 [data-zen] header{justify-content:flex-end}[data-zen] h1{display:none}@media(min-width:960px){[data-zen] main{grid-template-columns:minmax(0,760px)!important;justify-content:center}}[data-zen] #nav{opacity:.6;transition:opacity .3s}[data-zen] #nav:is(:hover,:focus-within,:has([aria-expanded=true])){opacity:1}
 [data-zen] #table{touch-action:manipulation}[data-zen] #msg{transition:opacity .3s}[data-zen] #msg.quiet{opacity:0}</style><div id="cap"></div><header><div id="stats" aria-live="off"></div><div id="nav"><button id="gear" aria-label="Speed, total and end game" aria-expanded="false" aria-controls="quick" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button><button id="tohome" hidden>Home</button></div>
@@ -246,6 +255,7 @@ select{background:var(--pale);color:var(--ink);padding:0 10px}
 <section class="bp" aria-label="Stats"><div class="bin"><h2 class="bh" tabindex="-1">Stats</h2><div id="map">
  <button id="lastg" hidden></button>
  <section id="hist" hidden><h3>Previous games</h3><div id="hrows"></div></section>
+ <section id="lean"></section>
  <section><h3>Accuracy map</h3><p id="mi" role="status"></p><div id="mtab"></div></section>
 </div></div><div class="bsh" aria-hidden="true"></div></section>
 <section class="bp" aria-label="Settings"><div class="bin"><h2 class="bh" tabindex="-1">Settings</h2><div id="sets">
@@ -446,17 +456,17 @@ body:not([data-v=play])>:is(header,main){display:none}body:not([data-v=play]){mi
 #book .felt{background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0}
 #home{height:100%}#home .felt{height:100%;display:flex;flex-direction:column;justify-content:center;gap:2.6cqh;--w:min(29cqw,19cqh,140px)}
 #home .fan{padding:0 0 1cqh}#home .felt h2{font-size:clamp(32px,10cqw,44px);margin:0}#home #len{margin:0 auto;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
-#sum2{gap:20px}#sum2 .pan{margin-inline:0;--wood:#3b2417;--rail:#54351f}
+#sum2{gap:20px}#sum2 .nums{max-width:620px}#sum2 .nums b:has(.amt){font-size:clamp(21px,6.6vw,26px);line-height:37px}@media(min-width:600px){#sum2 .nums>div{flex-basis:110px}#sum2 .nums b:has(.amt){font-size:22px}}#sum2 .pan{margin-inline:0;--wood:#3b2417;--rail:#54351f}
 .bp:not(:first-child) .pan{background:none;color:inherit;margin:0;padding:0;--soft:#ddccb2}
 :is(#zenm,#campm){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-bottom:20px!important}:is(#zenm,#campm)>div:first-child{display:contents}:is(#zenm,#campm) h2{font-size:24px;margin:0}:is(#zenm,#campm) p{grid-column:1/-1}:is(#zenm,#campm) .note{margin:0}#campm .acts{grid-area:1/2;flex-wrap:nowrap;gap:8px}:is(#zb,#campm .acts button){min-height:44px;padding:0 16px}:is(#zb,#campm .acts button:first-child){background:var(--gold);color:var(--ink)}#zb{grid-area:1/2}
 .bp .pan>h2{font-size:24px;margin-bottom:8px}
 #dlist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 0;border-radius:0;border-top:1px solid var(--rail);background:none;color:inherit;text-align:left;white-space:nowrap}#dlist small{white-space:normal;font-size:14px;font-weight:400;color:#ddccb2;text-align:right}#dlist button:disabled{opacity:.62;cursor:default}#dlist button:focus-visible{outline-offset:-3px}
-#mi{background:var(--c3)}
+#mi{background:none}#mi.stk{background:color-mix(in oklab,var(--c) 88%,#fff);box-shadow:0 -30px 0 color-mix(in oklab,var(--c) 88%,#fff),0 1px 0 var(--rail)}
 :is(#sets,#chart,#map) .note{color:#ddccb2}
 /* Bred skjerm: boka ligger midt på bordet */
 @media(min-width:700px) and (min-height:501px){body:not([data-v=play]),#mo .mb{background:radial-gradient(ellipse 85% 75% at 50% 38%,var(--f2),var(--f3))}#book{margin:auto;width:min(600px,100%);height:min(var(--H) - 40px,880px)}#bcov{inset:0;border-radius:6px 22px 22px 6px;box-shadow:0 18px 44px #0009}:root{--mw:24px}.bin{padding:26px 28px 30px 48px}}
 /* Mobil på siden */
-@media(min-width:560px) and (max-width:959px) and (max-height:500px){#home .felt{display:grid;grid-template-columns:2fr 3fr;align-content:center;align-items:center;gap:10px;--w:min(18cqw,38cqh)}#home .fan{grid-row:1/4}
+@media(min-width:560px) and (max-width:959px) and (max-height:500px){#home .felt{display:grid;grid-template-columns:2fr 3fr;align-content:center;align-items:center;gap:10px;--w:min(18cqw,38cqh)}#home .fan{grid-row:1/4}#sum2{gap:8px}#sum2 .nums{gap:8px}#sum2 .nums>div{flex-basis:100px}#sum2 .nums b:has(.amt){font-size:22px}
 #tabs{height:46px}#tabs button{height:46px;padding-bottom:6px}#tabs button::before{inset:0 0 6px}#tabs [aria-current]::before{inset:0 0 1px}#pgs{bottom:calc(46px + var(--sb))}#bstk{bottom:calc(46px + var(--sb))}}
 /* Margen (nr. 2): ryggen på boka. --gl er bredden. Den samme ryggen tegnes på det lukkede omslaget (.osn) og inni boka, så de faller nøyaktig sammen */
 :root{--gl:min(4%,24px);--mg:linear-gradient(90deg,#0000004d,#0000001a 5px,#0000 12px);--cov:#1d1715;--rygg:linear-gradient(#ffffff17,#0000 3px,#0000 calc(100% - 7px),#00000080),linear-gradient(90deg,#17110f,#2a2220 22% 48%,#1d1715 60%,#0a0807 0 90%,#4b4540 0)}
@@ -467,7 +477,7 @@ body:not([data-v=play])>:is(header,main){display:none}body:not([data-v=play]){mi
 /* Det lukkede omslaget: ryggen dekker enden av sidene, og omslaget er hengslet i den */
 .obo .osn{inset:0 auto -4% 0;width:var(--gl);border-radius:1px 0 0 1px;background:var(--rygg)}
 .obo .oc{clip-path:inset(0 0 0 calc(var(--gl) - .3px));transform-origin:var(--gl) 50%}.obo .oe{left:var(--gl);border-radius:0 7% 7% 0/0 6% 6% 0}.obo .ob{left:0;border-radius:1px 7% 7% 1px/1px 6% 6% 1px}
-@media(max-width:350px){#tabs button{font-size:12.5px}}
+@media(max-width:350px){#tabs button{font-size:12.5px}#sum2 .nums{gap:14px 8px}#sum2 .nums>div{flex-basis:112px}#sum2 .nums b:has(.amt){font-size:21px}.obo .opg{gap:5px}.opg td{height:23px}}
 @media(min-width:700px) and (min-height:501px){.bin{padding:26px 28px 30px 32px}#bcov{border-radius:3px 22px 22px 3px}#bstk::before{border-radius:3px 0 0 3px}}
 @media(min-width:560px) and (max-width:959px) and (max-height:500px){#bstk::before{bottom:calc(-1*(46px + var(--sb)))}}
 /* Bunnen: permen slutter over bokmerkene, og de henger ut under. --th er høyden de henger */
@@ -588,14 +598,14 @@ const num=(x,d=3)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d),BK='<svg class=
 const bk=(x,sg='')=>`<data class="amt" value="${x}">${sg?`<span class="sg">${sg}</span>`:''}${BK}${typeof x==='number'?x.toLocaleString('en-GB'):x}<span class="sr"> Books</span></data>`,bkn=x=>bk(Math.abs(x),x>0?'+':x<0?'−':'');
 const LENS=[10,25,50],lenC=()=>LENS.includes(cfg.hands)?cfg.hands:10; // valgt lengde. Het cfg.len da valgene var 20, 50 og 100; påbegynte spill har sin egen i run.len
 let st={hands:0,dec:0,ok:0,net:0,loss:0},cfg={speed:1600,h17:0,sum:false,bet:1000,money:false,hands:10,ins:false,snd:false,theme:'green',ges:false,gh:false};
-let run=null,last=null,hist=[],view='home',cells=null,miss={},lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}; // camp: pågående Campaign; best: rekordene der; stash: hånden som venter i det andre spillet
+let run=null,last=null,hist=[],view='home',cells=null,miss={},ans={},lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}; // camp: pågående Campaign; best: rekordene der; stash: hånden som venter i det andre spillet
 let kept0={};let hs=[]; // de siste kjente utgavene av det lagrede, {w,s}, nyeste sist
 const know=(w,s)=>{hs=[...hs.filter(x=>x.w!==w),{w,s:clone(s)}].slice(-5)};
 let doc=null,syncing=false,again=false,seen='',loading=false,retry=0;
 let base=null,pend=null,rst=0,rt=0; // synkronisering: sist kjente felles tilstand, skriving underveis, tid for siste nullstilling og siste endring av spillet
-const DEF={st:{...st},cfg:{...cfg},run:null,last:null,camp:null,best:{n:0,peak:0},hist:[],cells:{},miss:{},rst:0,rt:0,lt:0,ct:0},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8); // pågående spill, siste ferdige spill, tidligere spill
-try{const s=JSON.parse(localStorage.getItem('bj1')||'{}');Object.assign(st,s.st);Object.assign(cfg,s.cfg);run=s.run||null;last=s.last||null;hist=s.hist||[];cells=s.cells||null;miss=s.miss||{};base=s.base||null;pend=s.pend||null;hs=s.hs||[];rst=s.rst||0;rt=s.rt||0;lt=s.lt||0;camp=s.camp||null;ct=s.ct||0;best=s.best||best;kept0=s.kept||{};if(run&&!run.id)run.id=uid()}catch(e){}
-const clone=x=>JSON.parse(JSON.stringify(x)),state=()=>clone({st,cfg,run,last,camp,best,hist,cells,miss,rst,rt,lt,ct});
+const DEF={st:{...st},cfg:{...cfg},run:null,last:null,camp:null,best:{n:0,peak:0},hist:[],cells:{},miss:{},ans:{},rst:0,rt:0,lt:0,ct:0},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8); // pågående spill, siste ferdige spill, tidligere spill
+try{const s=JSON.parse(localStorage.getItem('bj1')||'{}');Object.assign(st,s.st);Object.assign(cfg,s.cfg);run=s.run||null;last=s.last||null;hist=s.hist||[];cells=s.cells||null;miss=s.miss||{};ans=s.ans||{};base=s.base||null;pend=s.pend||null;hs=s.hs||[];rst=s.rst||0;rt=s.rt||0;lt=s.lt||0;camp=s.camp||null;ct=s.ct||0;best=s.best||best;kept0=s.kept||{};if(run&&!run.id)run.id=uid()}catch(e){}
+const clone=x=>JSON.parse(JSON.stringify(x)),state=()=>clone({st,cfg,run,last,camp,best,hist,cells,miss,ans,rst,rt,lt,ct});
 const ZEN={id:'zen',n:0,net:0},zen=()=>active==='zen'; // Zen: bare kortene. Ingenting telles, lagres eller vurderes
 const slot=m=>m==='camp'?camp:m==='zen'?ZEN:run,mute=()=>active==='camp'||zen(); // mute: ingen fasit underveis
 // Books: hvert spill starter med START, og saldoen er START pluss resultatet i spillet
@@ -819,13 +829,13 @@ async function advance(){
 // Campaign kan vare i tusenvis av hender, så der lagres feilene samlet og resten bare som antall
 function tally(e){
   const x=spot(e),ok=e.a===e.b,add=(o,k)=>{const c=o[k]=o[k]||[0,0];c[0]++;if(ok)c[1]++};
-  add(camp.k=camp.k||{},x.k);if(x.c&&!e.lim)add(camp.c=camp.c||{},x.c+'|'+e.up);if(ok)return;
+  add(camp.k=camp.k||{},x.k);note(camp.a=camp.a||{},e,x.c);if(x.c&&!e.lim)add(camp.c=camp.c||{},x.c+'|'+e.up);if(ok)return;
   const id=l=>[l.q,l.lim,l.p,l.up,l.h17,l.d,l.a,l.b].join('|'),f=camp.log.find(l=>id(l)===id(e));if(f){f.k=(f.k||1)+1;f.c+=e.c}else camp.log.push(e);
 }
 // Spillet er ferdig: gjør det klart for oppsummeringen. Kartet og Trouble Hands får feilene fra Campaign først nå
 function over(m,now=Date.now()){
   last=slot(m);lt=now;
-  if(m==='camp'){camp=null;ct=now;for(const k in last.c||{}){const c=cells[k]=cells[k]||[0,0];c[0]+=last.c[k][0];c[1]+=last.c[k][1]}last.log.forEach(l=>{if(!l.q&&!l.lim)miss[spot(l).id+'|'+l.up]={p:l.p,d:l.d,up:l.up,s:0}});
+  if(m==='camp'){camp=null;ct=now;for(const k in last.a||{})ans[k]=lastK(ans[k],last.a[k]);delete last.a;for(const k in last.c||{}){const c=cells[k]=cells[k]||[0,0];c[0]+=last.c[k][0];c[1]+=last.c[k][1]}last.log.forEach(l=>{if(!l.q&&!l.lim)miss[spot(l).id+'|'+l.up]={p:l.p,d:l.d,up:l.up,s:0}});
     last.nb=best.n?{n:last.n>best.n,peak:last.peak>best.peak}:{};best={n:Math.max(best.n,last.n),peak:Math.max(best.peak,last.peak||START)}}
   else run=null;
   hist.push({t:now,ok:last.ok,dec:last.dec,loss:last.loss,...(m==='run'?{}:{[m]:1})});hist=hist.slice(-20);
@@ -900,6 +910,39 @@ function spot(l){
   return{k:soft?'Soft hands':'Hard hands',id:(soft?'Myk ':'Hard ')+v+['',' etter splitt',' med tre kort eller flere'][i], // id er lagret tekst, ikke oversett
     c:soft?(v>12&&v<21?'S'+(v-11):''):v>7&&v<18?'H'+v:'',n:(soft?'Soft ':'Hard ')+v+x};
 }
+// --- For forsiktig eller for dristig, og kartet over de siste svarene.
+// ans: de siste KEEP svarene per rute, eldst først: 8 tegn tid (base 36), valgt spill, riktig spill, og c hvis feilen nesten ikke kostet noe
+const KEEP=8,WIN=300,BOLD={G:0,S:1,T:2,D:3,P:3}; // WIN: så mange av de siste valgene teller her. BOLD: hvor mye man satser på hånden
+const lastK=(...a)=>[...new Set(a.flatMap(x=>x||[]))].sort().slice(-KEEP);
+function note(o,l,c,t=Date.now()){
+  if(l.q||l.lim)return;
+  const s=l.p.reduce((x,y)=>x+y,0),v=val(s,l.p.includes(1)),k=(c||(v!==s?'S'+(v-11):'H'+v))+'|'+l.up,a=o[k]||[],cost=l.c??l.o[l.b]-l.o[l.a];
+  while(a.some(x=>x.startsWith(t.toString(36))))t++;
+  o[k]=lastK(a,[t.toString(36)+l.a+l.b+(l.a!==l.b&&cost<.01?'c':'')]);
+}
+// Kartet: de siste svarene i ruten. Mangler det noen fordi de er eldre enn denne lagringen, fylles det opp med andelen fra før
+function recentQ(id){
+  const a=ans[id]||[],n=a.length,r=a.filter(x=>x[8]===x[9]).length,c=cells[id]||[n,r],old=c[0]-n,k=Math.max(0,Math.min(KEEP-n,old));
+  return n+k?{n,r,k,a,all:c,q:(r+(k?k*Math.min(1,Math.max(0,(c[1]-r)/old)):0))/(n+k)}:null;
+}
+const spotN=k=>{const [c,u]=k.split('|'),n=+c.slice(1),t=c[0]==='P'?F(n)+','+F(n):c[0]==='H'?'hard '+n:n>1&&n<10?'A,'+n:'soft '+(n+11);return t+' vs '+F(+u)};
+function leaning(){
+  const all=Object.entries(ans).flatMap(([k,a])=>a.map(s=>({k,s}))).sort((x,y)=>x.s<y.s?-1:1).slice(-WIN),n=all.length,W=all.filter(({s})=>s[8]!==s[9]&&s[10]!=='c').map(({k,s})=>({k,a:s[8],b:s[9],w:Math.sign(BOLD[s[8]]-BOLD[s[9]])})).filter(x=>x.w);
+  const lo=W.filter(x=>x.w<0).length,hi=W.length-lo,m=lo+hi,top=Math.max(lo,hi);
+  // Hvor lett ville en slik skjevhet oppstå tilfeldig? Tosidig fortegnstest
+  let p=0,b=1;for(let i=0;i<=m;i++){if(i>=top)p+=b;b=b*(m-i)/(i+1)}p=Math.min(1,2*p/2**m);
+  const g={};for(const x of W){const o=g[x.a+x.b]=g[x.a+x.b]||{a:x.a,b:x.b,w:x.w,n:0,k:{}};o.n++;o.k[x.k]=(o.k[x.k]||0)+1}
+  return{n,m,lo,hi,lean:m>=6&&p<.1?(lo>hi?-1:1):0,strong:top/m>=.85,groups:Object.values(g).sort((x,y)=>y.n-x.n)};
+}
+function careful(){
+  const x=leaning(),side=x.lean<0?'careful':'bold',n=x.lean<0?x.lo:x.hi,few=x.m<6;
+  const head=x.lean?`${x.strong?'Too':'A little too'} ${side}`:few?(x.n<100?'Not enough hands yet':x.m?'Very few mistakes':'No mistakes lately'):'No clear pattern';
+  const text=x.lean?`${n} of your last ${x.m} mistakes were too ${side}.`:few?(x.n<100?'Play some more to see whether you hold back or take too many chances.':x.m?'Too few to say whether you are careful or bold.':'You are neither too careful nor too bold.'):'You are too careful about as often as you are too bold.';
+  $('lean').innerHTML=`<h3>Careful or bold</h3><p class="lh">${head}</p><p>${text}</p>`+(!x.m?'':`<div class="lb" aria-hidden="true">${x.lo?`<i class="lo" style="flex:${x.lo}"></i>`:''}${x.hi?`<i class="hi" style="flex:${x.hi}"></i>`:''}</div>
+  <div class="ll"><span><i class="lo"></i>Too careful <b>${x.lo}</b></span><span><i class="hi"></i>Too bold <b>${x.hi}</b></span></div>
+  <h4>Most common mistakes</h4><ul>${x.groups.slice(0,3).map(g=>`<li><i class="${g.w<0?'lo':'hi'}"></i><span>${NAME[g.a]} instead of ${VERB[g.b]}<small>${(k=>k.slice(0,3).join(' · ')+(k.length>3?` and ${k.length-3} more`:''))(Object.keys(g.k).sort((a,b)=>g.k[b]-g.k[a]).map(spotN))}</small></span><b>${cnt(g.n,'time','times')}</b></li>`).join('')}</ul>`)+
+  `<details><summary>How this works</summary><p>Too careful is standing, hitting or surrendering when a bolder play is better. Too bold is the opposite, such as hitting when you should stand. It counts your last ${WIN} plays. Mistakes that cost almost nothing are left out.</p></details>`;
+}
 // Lagret oversikt: cells = [antall, riktige] per rute i tabellen, miss = situasjoner som skal øves på
 const NEED=3;
 const EDGE=[-.004,-.006]; // snittet per hånd med feilfritt spill, dealeren står/trekker på myk 17: regnet ut for alle starthender og kontrollert med 3 millioner simulerte hender
@@ -913,6 +956,7 @@ function luck(r){
 }
 function rec(l,drill){
   const x=spot(l),k=x.id+'|'+l.up,ok=l.a===l.b;if(l.lim)return k; // rett valg var ikke mulig med Books som var igjen
+  note(ans,l,x.c);
   if(x.c){const c=cells[x.c+'|'+l.up]=cells[x.c+'|'+l.up]||[0,0];c[0]++;if(ok)c[1]++}
   if(l.q)return k; // øvingen og kartet gjelder selve hånden
   if(!ok)miss[k]={p:l.p,d:l.d,up:l.up,s:0};
@@ -1158,12 +1202,14 @@ function chart(){
 }
 function map(){
   recent();
-  const v=Object.values(cells),low=v.filter(c=>c[1]/c[0]<.5).length;
-  $('mi').textContent=v.length?`You have tried ${v.length} of 280 squares. ${low?`In ${low} of them you are wrong more often than right.`:'You have at least half right in all of them.'} Tap a square for the numbers.`:'The map fills in as you play.';
-  $('mtab').innerHTML=grid((b,t,id,n)=>{const c=cells[id],q=c?c[1]/c[0]:0,x=`${n}: ${c?`${c[1]} of ${c[0]} correct`:'not tried yet'}. The right play is to ${VERB[b]}.`;return `<td class="${!c?'c0':q<.5?'c1':q<.9?'c2':'c3'}" title="${x}" data-x="${x}">${CH[t]}</td>`})+
-  `<div class="key">${[['c0','Not tried'],['c1','Under 50% correct'],['c2','50–89%'],['c3','90% or more']].map(k=>`<span><span class="${k[0]}">&nbsp;</span>${k[1]}</span>`).join('')}</div><p style="margin-top:0;font-size:14px">The letter is the right play with two cards. All games and practice count.</p>`;
+  careful();
+  const Q={},ids=[];grid((b,t,id)=>{ids.push(id);return ''});for(const id of ids){const x=recentQ(id);if(x)Q[id]=x}
+  const v=Object.values(Q),low=v.filter(x=>x.q<.5).length;
+  $('mi').textContent=v.length?`You have tried ${v.length} of 280 squares. ${low?`In ${low} of them you have been wrong more often than right lately.`:'Lately you have at least half right in all of them.'} Tap a square for the numbers.`:'The map fills in as you play.';
+  $('mtab').innerHTML=grid((b,t,id,n)=>{const c=Q[id],x=`${n}: ${!c?'not tried yet':c.k||c.n<KEEP?`${c.all[1]} of ${c.all[0]} correct`:`${c.r} of your last ${KEEP} correct`}. The right play is to ${VERB[b]}.`;return `<td class="${!c?'c0':c.q<.5?'c1':c.q<.9?'c2':'c3'}" title="${x}" data-x="${x}" data-d="${c?c.a.map(y=>y[8]===y[9]?1:0).join(''):''}">${CH[t]}</td>`})+
+  `<div class="key">${[['c0','Not tried'],['c1','Under 50% correct'],['c2','50–89%'],['c3','90% or more']].map(k=>`<span><span class="${k[0]}">&nbsp;</span>${k[1]}</span>`).join('')}</div><p style="margin-top:0;font-size:14px">The colours follow your last ${KEEP} answers in each square, so they change as you improve. The letter is the right play with two cards. All games and practice count.</p>`;
 }
-$('mtab').onclick=e=>{const t=e.target.closest('td');if(!t)return;$('mtab').querySelector('.sel')?.classList.remove('sel');t.classList.add('sel');$('mi').textContent=t.dataset.x};
+$('mtab').onclick=e=>{const t=e.target.closest('td');if(!t)return;$('mtab').querySelector('.sel')?.classList.remove('sel');t.classList.add('sel');$('mi').textContent=t.dataset.x;if(t.dataset.d)$('mi').insertAdjacentHTML('beforeend',`<span class="dots" role="img" aria-label="Latest answers, oldest first: ${[...t.dataset.d].map(x=>+x?'right':'wrong').join(', ')}">${[...t.dataset.d].map(x=>`<i${+x?'':' class="x"'}></i>`).join('')}</span>`)};
 // --- Boka: startsiden, Modes, Strategy, Stats og Settings er sider i samme bok, med faner nederst. Under spill er boka borte.
 // PG er siden som er oppe. Bare den, og siden under mens det blas, er synlig
 let PG=0,bid=0;const KEYS=['','modes','chart','map','sets'],BP=[...$('pgs').children],TB=[...$('tabs').children];
@@ -1182,6 +1228,7 @@ function turn(n){
   const o=PG;fill(n);mark(n);n>o?glide(o,n,0,1,rest):glide(n,o,1,0,rest);
 }
 const page=id=>turn(Math.max(0,KEYS.indexOf(id)));
+{const b=BP[3].firstElementChild,m=$('mi');b.addEventListener('scroll',()=>m.classList.toggle('stk',m.getBoundingClientRect().top<=b.getBoundingClientRect().top+parseFloat(getComputedStyle(b).paddingTop)+1),{passive:true})} // teksten over kartet får bunn når den står fast øverst
 // Overgangen mellom boka og bordet: bokrammen glir over og blir til bordkanten, siden blir til filten, og kortene på første side legger seg i bunken.
 // Tilbake til boka går det samme baklengs. t er 0 ved boka og 1 ved bordet. Tallene i GO styrer rekkefølgen
 const GO={ms:720,frame:[0,.8],page:[0,.3],wood:[.12,.6],around:[.42,.82],table:[.82,1],cards:[0,.84]};
@@ -1273,7 +1320,7 @@ $('sum').onchange=$('qsum').onchange=e=>{cfg.sum=e.target.checked;controls();sav
 $('snd').onchange=e=>{cfg.snd=e.target.checked;save();wake();if(cfg.snd&&ready)ready.then(()=>sound())};
 $('ins').onchange=e=>{cfg.ins=e.target.checked;save()};
 const arm=(t='Reset')=>{delete $('reset').dataset.sure;$('reset').textContent=t;sure('reset',true,wipe,'Tap again')};
-const wipe=()=>{rst=lt=Date.now();st={hands:0,dec:0,ok:0,net:0,loss:0};hist=[];cells={};miss={};if(run||view==='home')last=null;if(PG===3)map();save();stats();if(view==='home')home();arm('Done')};arm();
+const wipe=()=>{rst=lt=Date.now();st={hands:0,dec:0,ok:0,net:0,loss:0};hist=[];cells={};miss={};ans={};if(run||view==='home')last=null;if(PG===3)map();save();stats();if(view==='home')home();arm('Done')};arm();
 addEventListener('keydown',e=>{if(view!=='play'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest('select,input,button,summary'))return;
   const k=e.key.toUpperCase();if(G?.q){if('IFJN'.includes(k))act(k==='N'?k:'J')}else if((KEY[k]||k)in NAME)act(KEY[k]||k);else if(e.key==='Enter'&&(G?.phase==='done'||G?.phase==='bet'))next()});
 if(!cells){cells={};for(const l of [...(last?.log||[]),...(run?.log||[])])rec(l)} // hent inn valg fra spill lagret før kartet fantes
@@ -1291,9 +1338,10 @@ function merge(R){ // R = lagret tilstand fra databasen
     const lc=!same(L[k],B[k]),rc=!same(R[k],B[k]);
     if(rc&&(!lc||R[t]>L[t])){M[k]=R[k];M[t]=R[t]}
   }
-  if(R.rst>L.rst)for(const k of ['st','hist','cells','miss','rst'])M[k]=R[k];
+  if(R.rst>L.rst)for(const k of ['st','hist','cells','miss','ans','rst'])M[k]=R[k];
   else if(R.rst===L.rst){
     M.st={};for(const k in DEF.st)M.st[k]=(R.st[k]||0)+((L.st[k]||0)-(B.st[k]||0));
+    M.ans={...R.ans};for(const k in L.ans)M.ans[k]=lastK(R.ans[k],L.ans[k]);
     M.cells={...R.cells};for(const k in L.cells){const l=L.cells[k],b=B.cells[k]||[0,0],c=R.cells[k]||[0,0];M.cells[k]=[c[0]+l[0]-b[0],c[1]+l[1]-b[1]]}
     M.miss={...R.miss};for(const k of new Set([...Object.keys(L.miss),...Object.keys(B.miss)]))if(!same(L.miss[k],B.miss[k])){if(L.miss[k])M.miss[k]=L.miss[k];else delete M.miss[k]}
     M.hist=[...new Map([...R.hist,...L.hist].map(h=>[h.t,h])).values()].sort((x,y)=>x.t-y.t).slice(-20);
@@ -1302,7 +1350,7 @@ function merge(R){ // R = lagret tilstand fra databasen
 }
 function apply(M){
   const ids={run:run?.id,camp:camp?.id},ch=!same(state(),M);
-  ({st,cfg,run,last,camp,best,hist,cells,miss,rst,rt,lt,ct}=M);
+  ({st,cfg,run,last,camp,best,hist,cells,miss,ans,rst,rt,lt,ct}=M);
   if(!ch)return;
   for(const m of ['run','camp'])if(ids[m]!==slot(m)?.id){stash[m]=null;if(active===m){ep++;busy=false;G=null;if(view==='play')show('home')}}
   controls();if(document.body.classList.contains('ges')!==ges()&&!busy)bar();$('cash').checked=cfg.money;
@@ -1345,7 +1393,7 @@ async function connect(){
 }
 function start(d){boot(d);opening(d,connect())}
 function boot(d){
-  if(d&&d.v===2){if(d.run||d.last){run=d.run;last=d.last}if(d.cells){cells=d.cells;miss=d.miss}if('base'in d){({st,cfg,hist,base,pend,hs=[],rst,rt,lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}}=d);if(active==='ex'){active='run';d.G=null}if(d.G?.drill)active='drill';controls();money(cfg.money)}
+  if(d&&d.v===2){if(d.run||d.last){run=d.run;last=d.last}if(d.cells){cells=d.cells;miss=d.miss}if('base'in d){({st,cfg,hist,base,pend,hs=[],ans={},rst,rt,lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}}=d);if(active==='ex'){active='run';d.G=null}if(d.G?.drill)active='drill';controls();money(cfg.money)}
     if(d.view==='play'&&(d.G||A())){G=d.G;show('play');if(!G)pickUp();else back();return}
     if(d.view==='sum'&&last)return show('sum')}
   show('home')}
