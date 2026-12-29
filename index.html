@@ -51,7 +51,7 @@ button,select{font:600 16px Figtree,system-ui,sans-serif;min-height:48px;border-
 html{overscroll-behavior-y:none}
 body{padding:var(--T) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #bar{padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
-@media(max-width:959px){[data-v=home]:not([data-p]){min-height:100dvh}[data-v=play] #fb{padding-right:env(safe-area-inset-right,0px)}}
+@media(max-width:959px){body[data-v=home]:not([data-p]){min-height:100dvh}[data-v=play] #fb{padding-right:env(safe-area-inset-right,0px)}}
 #mvt{width:100%;height:120px;margin:12px 0;padding:10px;border:1px solid var(--rail);border-radius:10px;background:#fff;color:var(--ink);font:16px/1.3 ui-monospace,monospace;resize:none}
 #mvs{min-height:24px;margin:8px 0 0;font-weight:600}
 .mvb{display:flex;flex-wrap:wrap;gap:8px}.mvb button{flex:1 1 40%}
@@ -68,6 +68,7 @@ body{padding:var(--T) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,
 .obo{position:absolute;perspective:1400px;left:calc(50% - 50.840px);top:calc(50% - 57.040px + var(--y,0px));width:101.680px;height:114.080px;transform:translate(-2.300px,-3.700px) rotate(-4deg)}
 .obo>*{position:absolute;inset:0;border-radius:4px 7% 7% 4px/4px 6% 6% 4px}
 .obo .ob{inset:2.5% -3% -4% 1%;background:#0b0807;box-shadow:0 14px 26px #0008}.obo .oe{inset:1.500% -2% -2% 2%;background:#ead9b9}
+.obo .osp{inset:2.8%;background:var(--deep);box-shadow:0 0 0 1px #0004}
 .oc{transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.oc img{display:block;width:100%;height:100%}
 .obo .opg{inset:2px 1px 1px 2px;background:linear-gradient(90deg,#dccbab,#f6eddb 8%,#fbf5e8);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:8px 12px 8px 20px;text-align:center;transform-origin:0 50%;transition:transform .8s cubic-bezier(.45,.05,.3,1),visibility 0s .5s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .opg.tn{transform:rotateY(-105deg);visibility:hidden}
@@ -1224,12 +1225,14 @@ function film(){
   const u=document.createElement('div');u.id='opu';u.style.setProperty('--y',o.style.getPropertyValue('--y'));u.setAttribute('aria-hidden','true');u.append(...o.children);const bo=u.querySelector('.obo'),top=document.createElement('div');top.className='obo';top.append(u.querySelector('.oc'));
   const mv=opBook(bo,x,y,w,H);opBook(top,x,y,w,H);o.append(top);R.append(u);R.style.background='var(--deep)';o.style.background='none';
   b.style.minHeight=H+'px';b.style.transformOrigin=`${W/2}px ${H/2}px`;b.style.opacity=0;
-  const k=Math.max(w/W,h/H),B=b.offsetHeight,cx=(W-w/k)/2,cy=(H-h/k)/2,r=.06*w/k;
+  // Hele startsiden får plass på boksiden. Boka og startsiden forstørres i samme takt, så det er som å gå inn i boka mens den åpnes
+  const k=.93*Math.min(w/W,h/H),B=b.offsetHeight,zoom=e=>opAn(e,[{scale:'1'},{scale:String(1/k)}],950,1050,'cubic-bezier(.6,0,.25,1)');
+  bo.querySelector('.oe').insertAdjacentHTML('afterend','<div class="osp"></div>');b.style.clipPath=`inset(0px 0px ${Math.max(0,B-H)}px 0px)`;
   opAn(u.querySelector('.obf'),[{opacity:1},{opacity:0}],250,300);opAn(bo,mv,250,480);opAn(top,mv,250,480);
-  opAn(top.firstChild,[{transform:'none'},{transform:'rotateY(-100deg)'}],720,650,'cubic-bezier(.5,.1,.6,1)');
-  opAn(b,[{opacity:0},{opacity:1}],700,1);
-  opAn(b,[{transform:`scale(${k})`,clipPath:`inset(${cy}px ${cx}px ${B-H+cy}px ${cx}px round 4px ${r}px ${r}px 4px)`},{transform:'none',clipPath:`inset(0px 0px ${Math.max(0,B-H)}px 0px round 0px 0px 0px 0px)`}],1050,600);
-  o.onclick=closeOp;opLater(closeOp,1680);
+  opAn(top.firstChild,[{transform:'none'},{transform:'rotateY(-100deg)'}],700,800,'cubic-bezier(.45,.05,.55,1)');
+  opAn(b,[{opacity:0},{opacity:1}],690,1);zoom(bo);zoom(top);
+  opAn(b,[{transform:`scale(${k})`},{transform:'scale(1)'}],950,1050,'cubic-bezier(.6,0,.25,1)');
+  o.onclick=closeOp;opLater(closeOp,2030);
 }
 const introEnd=()=>{seenIntro(true);const o=$('op');if(!o)return;o.style.pointerEvents='none';document.body.inert=false;opAn(o,[{opacity:1},{opacity:0}],0,300,'ease');opLater(closeOp,300)};
 function intro(){
