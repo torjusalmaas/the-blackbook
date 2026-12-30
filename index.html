@@ -1927,7 +1927,7 @@ function film(fra=0){
   const n=opn;new ResizeObserver((_,q)=>{if(n!==opn||!o.isConnected)return q.disconnect();if(o.clientHeight===H&&o.clientWidth===cw0)return;
     q.disconnect();opn++;opClean();o.innerHTML=OPS;o.style.background='';film(performance.now()-start)}).observe(o);
 }
-const introEnd=()=>{seenIntro(true);const o=$('op');if(!o)return;o.style.pointerEvents='none';document.body.inert=false;opAn(o,[{opacity:1},{opacity:0}],0,300,'ease');opLater(closeOp,300)};
+const introEnd=()=>{seenIntro(true);const o=$('op');if(!o)return;if(PG){mark(0);rest()}o.style.pointerEvents='none';document.body.inert=false;opAn(o,[{opacity:1},{opacity:0}],0,300,'ease');opLater(closeOp,300)};
 function intro(){
   const o=$('op'),W=innerWidth,H=o.clientHeight,land=W>H&&H<500,sb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
   const w=land?(H-56)/1.122:Math.min(W*.74,H*.5/1.122,420),h=w*1.122,x=land?Math.max(24,W/2-w-16):(W-w)/2,y=land?(H-h)/2:Math.max(34,(H-h)/2-H*.06),fw=land?W-24:Math.min(W-24,560);
@@ -1959,7 +1959,7 @@ async function introDone(){
   stats();draw();shine();bar();msg('18 beats 17. You win.');G.note='After every hand, you see which play was best.';feedback();await toFb();
 }
 // Tilbake til boka. Lå det en øvelse på bordet, venter den fortsatt
-function introLeave(){ep++;busy=false;G=paused;paused=null;aim=from?from.p:0;show('home')}
+function introLeave(){ep++;busy=false;G=paused;paused=null;show('home')}
 // Innstillingssiden ligger over det tomme bordet. Etter den blir bordet til boka på samme måte som etter et spill, og esset og kongen flyr til forsiden
 function introNext(){seenIntro(true);newOp();G.dealer=[];G.hands=[];sheet=0;$('fb').hidden=true;$('bar').innerHTML='';msg('');draw();lay();$('stats').innerHTML='';$('tohome').hidden=true;choose()}
 function introHome(){
