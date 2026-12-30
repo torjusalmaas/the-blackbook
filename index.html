@@ -1407,7 +1407,7 @@ const seenIntro=on=>{try{if(on)localStorage.setItem('bbintro','1');return !!loca
 const known=()=>!!(st.hands||hist.length||run||camp||last||best.n);
 function closeOp(){
   opn++;$('op')?.remove();$('opu')?.remove();const b=document.body;
-  for(const k of['transform','transformOrigin','clipPath','opacity','minHeight'])b.style[k]='';b.getAnimations().forEach(a=>a.id==='op'&&a.cancel());
+  for(const k of['transform','transformOrigin','clipPath','opacity','minHeight'])b.style[k]='';for(const e of[b,$('tabs')])e.getAnimations().forEach(a=>a.id==='op'&&a.cancel());
   b.inert=false;$('fan').style.visibility='';document.documentElement.style.background='';document.dispatchEvent(new Event('opened'));
 }
 const opLater=(f,ms)=>{const n=opn;setTimeout(()=>{if(n===opn)f()},calm()?0:ms)};
@@ -1434,27 +1434,30 @@ function film(){
   const u=document.createElement('div');u.id='opu';u.style.setProperty('--y',o.style.getPropertyValue('--y'));u.setAttribute('aria-hidden','true');u.append(...o.children);const bo=u.querySelector('.obo'),top=document.createElement('div');top.className='obo';top.append(u.querySelector('.oc'),u.querySelector('.osn'));
   // Der kortene skal lande, målt før startsiden krympes
   const goal=[...document.querySelectorAll('#fan .card')].map(c=>{const r=c.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(c).transform);return{w:c.offsetWidth,x:r.left+r.width/2,y:r.top+r.height/2,a:Math.atan2(m.b,m.a)*180/Math.PI}});
-  // Tidene i ms: boka kommer fram, kortene rister og flyr, kameraet går inn i boka (zoom), omslaget åpnes rundt ryggen på veien, og kortene kastes inn på siden (luft = tiden i lufta, ro = tiden fra de treffer til de ligger stille)
+  // Tidene i ms: boka kommer fram, kortene rister og flyr, kameraet går inn i boka (zoom), omslaget åpnes rundt ryggen på veien, siden vokser opp og ned til den fyller permen (voks), bokmerkene glir ut under boka (merker), og helt til slutt kastes kortene inn på siden (luft = tiden i lufta, ro = tiden fra de treffer til de ligger stille)
   // Boka og logoen under er ikke én gruppe: boka står helt midt på skjermen, som i ikonet (cy er midten), og logoen står under
   const small=W<360||H<600,nw=small?185:Math.min(W*.6,250),nh=nw*.28,gap=h*.04+Math.min(30,Math.max(14,H*.032)),cy=H/2+Y0;
-  const T={book:[200,400],name:[360,1980],shake:1060,fly:[1810,1880],ut:490,kast:[2700,3070],luft:270,ro:270,zoom:[1880,900],open:[2080,740],end:3630};
-  // D er permen i spillet (#bcov): hele skjermen på telefon, midt på bordet på Mac. B er den lukkede boka i full størrelse: samme form som ikonet, ryggen mot venstre kant av D og stor nok til å dekke D. Den er nedskalert til den er åpnet, så ryggen til slutt ligger nøyaktig over margen på første side
+  const T={book:[200,400],name:[360,1980],shake:1060,fly:[1810,1880],ut:490,kast:[2990,3360],luft:270,ro:270,zoom:[1880,900],open:[2080,740],voks:[2330,520],merker:[2680,290],end:3920};
+  // D er permen i spillet (#bcov): hele skjermen på telefon, midt på bordet på Mac. B er den lukkede boka i full størrelse: samme form som ikonet, like bred som D og midt på den. Da går zoomen rett inn mot midten, og ryggen ender nøyaktig over margen på første side. Der D er høyere enn B, vokser siden opp og ned når omslaget er på vei bort, uten at noe strekkes
   const br=$('bcov')?.getBoundingClientRect(),D=br?.width?{x:br.left,y:br.top,w:br.width,h:br.height}:{x:0,y:0,w:W,h:H},ox=D.x+D.w/2,oy=D.y+D.h/2,table=D.w<W-1||D.h<H-1;
-  const bw=Math.max(D.w,D.h/1.122),bh=bw*1.122,bx=D.x+bw/2,by=oy,bl=D.x,bt=oy-bh/2,gl=Math.min(D.w*.04,24),Z=T.zoom[0]+T.zoom[1];
+  const bw=D.w,bh=bw*1.122,bx=D.x+bw/2,by=oy,bl=D.x,bt=oy-bh/2,gl=Math.min(D.w*.04,24),Z=T.zoom[0]+T.zoom[1];
   const pose=(k,x,y,r)=>({transform:`translate(${x-bx}px,${y-by}px) rotate(${r}deg) scale(${k})`}),at=t=>t/T.end,E1='cubic-bezier(.45,.05,.2,1)',E2='cubic-bezier(.5,0,.3,1)',E3='cubic-bezier(.5,.05,.3,1)';
   const icon=pose(opB()/bw,W/2,H/2+Y0,-4),shut=pose(w/bw,W/2,cy,0),full=pose(1,bx,by,0),move=[icon,{...icon,offset:at(T.book[0]),easing:E1},{...shut,offset:at(T.book[0]+T.book[1])},{...shut,offset:at(T.zoom[0]),easing:E3},{...full,offset:at(Z)},full];
   for(const e of[bo,top]){Object.assign(e.style,{left:bl+'px',top:bt+'px',width:bw+'px',height:bh+'px',transform:'none',perspective:2.4*Math.max(D.w,D.h)+'px',perspectiveOrigin:`${ox-bl}px 50%`});e.style.setProperty('--gl','4%');opAn(e,move,0,T.end,'linear')}
   o.append(top);R.append(u);R.style.background='var(--deep)';o.style.background='none';
-  const B=Math.max(b.offsetHeight,H),cut=(r,m=0)=>`inset(${D.y-m}px ${W-D.x-D.w-m}px ${B-D.y-D.h-m}px ${D.x-m}px round ${D.w*.067*r}px / ${D.h*.06*r}px)`;
+  const B=Math.max(b.offsetHeight,H),pg=$('pgs').getBoundingClientRect(),kt=br?.width?[Math.max(0,pg.top-D.y),Math.max(0,D.y+D.h-pg.bottom)]:[0,0],cut=(r,m=0,v=0,k=0)=>`inset(${D.y-m+v+k*kt[0]}px ${W-D.x-D.w-m}px ${B-D.y-D.h-m+v+k*kt[1]}px ${D.x-m}px round ${D.w*.067*r}px)`,smal=Math.max(0,(D.h-bh)/2);
   // Bordet rundt boka på Mac tones fram bak den, så ingenting hopper når åpningen er over
   if(table){const t=document.createElement('div');t.style.cssText='position:absolute;inset:0;background:'+getComputedStyle(b).background;u.querySelector('.obf').after(t);opAn(t,[{opacity:0},{opacity:1}],T.zoom[0],600,'ease')}
   b.style.minHeight=H+'px';b.style.transformOrigin=`${bx}px ${by}px`;bo.querySelector('.ob').style.boxShadow=`0 ${bw*.021}px ${bw*.055}px #0008`;b.style.opacity=0;
-  opAn(b,[{opacity:0},{opacity:1}],T.open[0]-20,1);opAn(b,[shut,full],...T.zoom,E3);opAn(b,[{clipPath:cut(1)},{clipPath:cut(table?.5:0)}],...T.open,E2);
-  if(table)opAn(b,[{clipPath:cut(.5)},{clipPath:cut(.5,Math.max(W,H))}],Math.max(Z,T.open[0]+T.open[1]),T.end-Math.max(Z,T.open[0]+T.open[1])-60).effect.updateTiming({fill:'forwards'});
+  opAn(b,[{opacity:0},{opacity:1}],T.open[0]-20,1);opAn(b,[shut,full],...T.zoom,E3);opAn(b,[{clipPath:cut(1,0,smal,1)},{clipPath:cut(.5,0,0,1)}],...T.voks,E2);
+  // Permen (pl) vokser sammen med siden, så den har kant rundt hele veien
+  const pl=document.createElement('div'),cs=getComputedStyle($('bcov'));pl.style.cssText=`position:absolute;left:${D.x}px;width:${D.w}px;background:var(--cov);border-radius:${cs.borderRadius};box-shadow:${cs.boxShadow}`;bo.after(pl);
+  opAn(pl,[{opacity:0},{opacity:1}],T.open[0]-20,1);opAn(pl,[shut,full],...T.zoom,E3);opAn(pl,[{top:D.y+smal+'px',height:D.h-2*smal+'px'},{top:D.y+'px',height:D.h+'px'}],...T.voks,E2);
+  opAn(b,[{clipPath:cut(.5,0,0,1)},{clipPath:cut(.5,Math.max(W,H))}],T.voks[0]+T.voks[1],60).effect.updateTiming({fill:'forwards'});
+  opAn($('tabs'),[{transform:'translateY(-100%)'},{transform:'none'}],...T.merker,'cubic-bezier(.2,.7,.3,1)');
   
-  opAn(top.lastChild,[{width:bw*.04+'px',clipPath:'inset(0)'},{clipPath:'inset(0)',offset:.7},{width:gl+'px',clipPath:`inset(${D.y-bt}px 0 ${bt+bh*1.02-D.y-D.h}px 0)`}],...T.zoom,E3);opAn(top.lastChild,[{opacity:1},{opacity:0}],Z-120,120,'linear');
+  opAn(top.lastChild,[{width:bw*.04+'px',clipPath:'inset(0)'},{clipPath:'inset(0)',offset:.7},{width:gl+'px',clipPath:`inset(${Math.max(0,D.y-bt)}px 0 ${Math.max(0,bt+bh*1.02-D.y-D.h)}px 0)`}],...T.zoom,E3);opAn(top.lastChild,[{opacity:1},{opacity:0}],T.voks[0],120,'linear');
   top.firstChild.style.transformOrigin=gl+'px 50%';opAn(top.firstChild,[{clipPath:`inset(0 0 0 ${bw*.04-.3}px)`},{clipPath:`inset(0 0 0 ${gl-.3}px)`}],...T.zoom,E3);
-  if(bw>D.w*1.2&&H>W)opAn(top.firstChild,[{right:'0%'},{right:'14%'}],T.open[0],420,'ease-in-out'); // på en lang skjerm trekkes omslaget bitte litt i høyden mens det svinger, så siden kommer fram tidligere
   opAn(top.firstChild,[{transform:'none'},{transform:'rotateY(-100deg)'}],...T.open,'cubic-bezier(.4,.1,.55,1)');
   for(const e of bo.querySelectorAll('.ob,.oe'))opAn(e,[{opacity:1},{opacity:0}],T.open[0],140,'ease'); // bokkanten toner ut, så siden går rett over i spillet
   // Logoen til studioet under den lukkede boka: tones inn når boka kommer fram, og er borte før omslaget når det
