@@ -261,7 +261,8 @@ select{background:var(--pale);color:var(--ink);padding:0 10px}
 [data-seg="0"] #pgs .bin>#campm{flex:1 0 auto;margin-bottom:0!important;grid-template-rows:auto auto auto 1fr}
 #pgs #campm .note{grid-row:3;margin-top:4px;font-weight:700}#campm dl{grid-area:4/1/auto/-1;display:flex;flex-direction:column;margin:8px 0 0}#campm dl div{flex:1 0 auto;max-height:64px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #ffffff1f;padding:6px 0;min-height:34px}
 #campm dt{font-weight:700;white-space:nowrap}#campm dd{margin:0;font-size:14px;line-height:1.3;text-align:right;color:#ddccb2}
-#sum2 .why{color:var(--ink);--soft:#664c37}
+#sum2 .why{color:var(--ink);--soft:#664c37}.bp[aria-label=Modes] #sum2 .nums b{color:var(--gold)}
+#quick{max-height:calc(var(--H) - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}@media(max-height:430px) and (min-width:520px){#quick:not([hidden]){width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr;gap:0 28px;grid-auto-flow:dense}#quick #qend{grid-column:1/-1}#quick .sub{grid-column:2;padding-left:0}}
 </style><div id="cap"></div><header><div id="stats" aria-live="off"></div><div id="nav"><button id="gear" aria-label="Speed, sounds, total and end game" aria-expanded="false" aria-controls="quick" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button><button id="tohome" hidden>Home</button></div>
 <div id="quick" hidden><div class="set"><label for="qspeed">Speed</label><select id="qspeed"><option value="2400">Very slow</option><option value="1600">Slow</option><option value="900">Medium</option><option value="350">Fast</option></select></div><div class="set"><label for="qsnd">Card sounds</label><input type="checkbox" role="switch" id="qsnd"></div><div class="set"><label for="qsum">Show total</label><input type="checkbox" role="switch" id="qsum"></div><div class="set tch"><label for="qges">Hand gestures</label><input type="checkbox" role="switch" id="qges"></div><div class="set tch gon sub" hidden><label for="qgh">Show gestures during play</label><input type="checkbox" role="switch" id="qgh"></div><div class="set zo"><label for="qauto">Deal next hand by itself</label><input type="checkbox" role="switch" id="qauto"></div><button id="qend"></button></div></header>
 <dialog id="dlg" aria-labelledby="dlh"></dialog>
@@ -1417,7 +1418,7 @@ function summary(){
   $('again').onclick=()=>{const m=r.camp?'camp':'run';if(slot(m)){m==='camp'?toModes():show('home')}else newGame(m)};if($('sd'))$('sd').onclick=()=>drill();$('sh').onclick=()=>r.camp?toModes():show('home');
 }
 function show(v){
-  landed();const was=document.body.dataset.v,back=v!=='play'&&was==='play'&&!calm()&&!$('op');document.activeElement?.blur();view=v;
+  landed();if(v!=='play')hintOff();const was=document.body.dataset.v,back=v!=='play'&&was==='play'&&!calm()&&!$('op');document.activeElement?.blur();view=v;
   if(v!=='play'){$('home').hidden=v!=='home'&&!(v==='sum'&&last?.camp);$('sum2').hidden=v!=='sum'} // på vei til bordet beholder siden innholdet mens den blir borte
   // Alt som hører til bordet. På vei tilbake til boka venter det til overgangen er ferdig
   const set=()=>{document.body.dataset.v=v;$('play').hidden=v!=='play';$('tohome').hidden=v==='home';document.body.toggleAttribute('data-zen',v==='play'&&zen());$('gear').hidden=v!=='play';{const m=v==='play'&&innerWidth<960,d=v==='play'&&G&&G.drill;$('tohome').textContent=d?(m?'Quit':'Quit practice'):'Home'}
@@ -1428,6 +1429,7 @@ function show(v){
 }
 // Vises bare første gang noen starter en Campaign: ingen rekord, ingen tidligere Campaign i historikken, og ikke vist på denne enheten før
 const campNew=()=>{try{return !best.n&&!hist.some(x=>x.camp)&&!localStorage.getItem('bbcamp')}catch(e){return false}};
+let hintOff=()=>{};
 function campHints(){
   const c=document.createElement('div');c.id='chi';c.setAttribute('role','dialog');c.setAttribute('aria-label','How Campaign works');
   const S=[[()=>$('stats').lastElementChild,'Books are your money here',`You start with ${bk(START)}. Your bankroll is always up here.`],
@@ -1437,9 +1439,9 @@ function campHints(){
     if(c.dataset.n!=n){c.dataset.n=n;c.classList.toggle('free',n===2);c.innerHTML=(c.querySelector('i')?.outerHTML||'<i></i>')+`<div><p role="status"><b>${h}</b>${p}</p>${n<2?'<button>Next</button>':''}</div>`;const b=c.querySelector('button');if(b){b.focus({preventScroll:true});b.onclick=()=>{n++;put()}}}
     c.querySelector('i').style.borderRadius=n===1?0:'';Object.assign(c.querySelector('i').style,n===1?{left:'50%',top:r.top+'px',width:0,height:0}:{left:r.left-k+'px',top:r.top-k+'px',width:r.width+2*k+'px',height:r.height+2*k+'px'});
     const d=c.querySelector('div'),w=d.offsetWidth;d.style.left=Math.max(16,Math.min(innerWidth-w-16,r.left+r.width/2-w/2))+'px';d.style.top=(n===1?(innerHeight-d.offsetHeight)/2:low?r.top-k-12-d.offsetHeight:r.bottom+k+12)+'px'};
-  const see=new MutationObserver(()=>{if(!$('bar').querySelector('.bets')||view!=='play')off()}),off=()=>{c.remove();see.disconnect();removeEventListener('resize',put)};
+  const see=new MutationObserver(()=>{if(!$('bar').querySelector('.bets')||view!=='play')off()}),off=()=>{c.remove();see.disconnect();removeEventListener('resize',put);hintOff=()=>{}};
   setTimeout(()=>{if(view!=='play'||active!=='camp'||G?.phase!=='bet')return;try{localStorage.setItem('bbcamp','1')}catch(e){}
-    document.body.append(c);put();addEventListener('resize',put);see.observe($('bar'),{childList:true,subtree:true});$('tohome').addEventListener('click',off,{once:true})},calm()?50:1150);
+    hintOff();hintOff=off;document.body.append(c);put();addEventListener('resize',put);see.observe($('bar'),{childList:true,subtree:true});$('tohome').addEventListener('click',off,{once:true})},calm()?50:1150);
 }
 function newGame(m){
   const first=m==='camp'&&campNew();
