@@ -166,6 +166,8 @@ body{padding:var(--T) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,
 /* Innstillingssiden i introduksjonen ligger på hele skjermen: hold den unna klokka og hakket */
 #op .ova{top:var(--T)}
 @media(max-height:499px) and (orientation:landscape){#op .ova{left:env(safe-area-inset-left,0px)}#op .ovp{padding-right:calc(18px + env(safe-area-inset-right,0px))}}
+
+@media(max-height:720px){#op .ovb{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));background:var(--paper);padding:6px 0 10px;margin-bottom:calc(-14px - env(safe-area-inset-bottom,0px))}}
 </style><script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.bj1).cfg.theme||'green'}catch(e){}</script><script>document.documentElement.dataset.look=document.documentElement.dataset.theme||'green'</script></head><body><style>
 /* Åpningen: boka fra ikonet. Starter der oppstartsbildet i nettappen har ikonet (160 px midt på skjermen), åpner seg, og startsiden vokser fram fra den.
    #op flyttes ut av body, for body er det som vokser. Nye spillere får tre korte sider i boka og en øvingshånd først */
@@ -187,7 +189,7 @@ body{padding:var(--T) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,
 .opg h2{font-size:clamp(22px,calc(var(--bw)*.1),34px)}.opg p{font-size:clamp(14.5px,calc(var(--bw)*.058),19px);line-height:1.35;max-width:26ch}
 .opg .cards{--w:clamp(36px,calc(var(--bw)*.2),70px)}
 .opg table{width:auto;margin:0;border-spacing:3px;font-size:14px;table-layout:auto}.opg td{width:26px;height:26px;border-radius:5px}.opg th:first-child{width:auto;padding-right:4px}.opg .S{background:#fffaf0;box-shadow:inset 0 0 0 1px var(--rule)}
-.oev{width:min(100%,250px);display:grid;gap:4px;font-size:15px;line-height:1.3}.oev small{font-size:13px;color:var(--soft)}.oev div{display:grid;grid-template-columns:54px 1fr 34px;gap:8px;align-items:center;text-align:left}.oev div>i{height:12px;border-radius:4px;background:#0000001a;overflow:hidden}.oev i i{display:block;height:100%;background:var(--ink)}.oev div:nth-of-type(1) i i{background:var(--gold)}.oev i .neg{background:var(--red,#a3282c)}.oev div b{text-align:right;font-variant-numeric:tabular-nums}
+.oev{width:min(100%,250px);display:grid;gap:4px;font-size:15px;line-height:1.3}.oev small{font-size:13px;color:var(--soft)}.oev .ev{grid-template-columns:54px 1fr 34px;min-height:0;text-align:left}.oev .tr{height:13px}
 .oft{position:absolute;display:grid;justify-items:center;align-content:center;gap:4px}.oft .big{min-width:180px}
 #op .osk{background:none;color:var(--pale);min-height:44px;padding:0 14px}
 #op .felt{margin:0;border-width:9px;border-radius:26px;padding:0;box-shadow:inset 0 0 0 1px var(--edge),inset 0 0 0 2px var(--glow),inset 0 8px 20px -6px #0009}
@@ -205,6 +207,7 @@ body{padding:var(--T) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,
 .ovs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0000001a;border-radius:12px;padding:4px;margin-top:4px}.ovs.t3{grid-template-columns:repeat(3,1fr)}.ovs.t5{grid-template-columns:repeat(5,1fr)}.ovp .ovs button{min-height:44px;padding:0 2px;font-size:15px;background:none;color:var(--ink);border-radius:9px;white-space:nowrap}.ovp .ovs [aria-pressed=true]{background:var(--ink);color:var(--pale)}
 #op .ovn{font-size:14px;line-height:1.4;padding:6px 0 0;border-top:1px solid var(--rule)}.ovw{display:grid}.ovw>*{grid-area:1/1;display:flex;flex-direction:column;min-width:0;transition:opacity .2s}.ovw>.av{opacity:0;visibility:hidden;transition:none}.ovh{display:flex;justify-content:space-between;align-items:baseline}.ovh span{font-size:15px;color:var(--soft)}
 .ovb{display:grid;grid-auto-flow:column;grid-template-columns:1fr;gap:8px;margin-top:auto;padding-top:10px}.ovb:has(.ovbk){grid-template-columns:auto 1fr}.ovb .big{width:100%;min-height:50px}.ovb .ovbk{background:none;color:var(--ink);padding:0 16px}
+.ovp .ovgs{gap:12px}.ovp .ovgs label{line-height:1.3}.ovp .ovgs small{display:block;margin:0;font-size:13px;font-weight:400}@media(max-height:640px){.ovb{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));background:var(--paper);padding:6px 0 10px;margin-bottom:calc(-14px - env(safe-area-inset-bottom,0px))}}
 .ovp .tn4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.ovp .tn4 button{position:relative;display:block;min-height:54px;padding:6px 10px;text-align:left;font-size:15px;line-height:1.25;background:#fffdf8;color:var(--ink);border:1.5px solid #b9a582;border-radius:12px}.ovp .tn4 small{display:block;margin:1px 0 0;font-size:12.5px;font-weight:400;color:var(--soft)}
 .ovp .tn4 [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--pale)}.ovp .tn4 [aria-pressed=true] small{color:inherit;opacity:.85}
 .ovp .rr{gap:10px}.ovp .rr>span{min-width:0;line-height:1.25}.ovp .rr small{display:block;margin:0;font-size:13px}.ovp .rr .ovs{flex:none;width:148px;margin:0;grid-template-columns:1fr 1fr}.ovp .rr .ovs.t3{grid-template-columns:repeat(3,1fr)}.ovh #ovstd{min-height:44px;margin:-12px 0 -12px auto;padding:0 12px;white-space:nowrap;align-self:center;background:none;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px}.ovh #ovstd[hidden]{display:none}#ov3 .set{padding:4px 0}.ovh h2,.ovh span{white-space:nowrap}@media(max-width:350px){.ovp .rr .ovs{width:122px}.ovp .rr small{font-size:12px}.ovh #ovstd{padding:0 8px;font-size:13px}.ovb{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));background:var(--paper);padding:6px 0 10px;margin-bottom:calc(-14px - env(safe-area-inset-bottom,0px))}}
@@ -1030,7 +1033,7 @@ const num=(x,d=3)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d),BK='<svg class=
 const BOOKS=false,UNIT=1000,un=x=>(+(x/UNIT).toFixed(1)).toLocaleString('en-GB');
 const bk=(x,sg='')=>!BOOKS?`<data class="amt" value="${x/UNIT}">${sg}${un(x)}${sg?'':Math.abs(x)===UNIT?' unit':' units'}</data>`:`<data class="amt" value="${x}">${sg?`<span class="sg">${sg}</span>`:''}${BK}${typeof x==='number'?x.toLocaleString('en-GB'):x}<span class="sr"> Books</span></data>`,bkn=x=>bk(Math.abs(x),x>0?'+':x<0?'−':'');
 const LENS=[10,25,50],lenC=()=>LENS.includes(cfg.hands)?cfg.hands:10; // valgt lengde. Het cfg.len da valgene var 20, 50 og 100; påbegynte spill har sin egen i run.len
-let st={hands:0,dec:0,ok:0,net:0,loss:0},cfg={speed:1600,h17:0,sum:false,bet:1000,hands:10,ins:false,snd:false,psnd:false,theme:'green',felt:'diamonds',ges:false,gh:false,tone:'normal',dh:10};
+let st={hands:0,dec:0,ok:0,net:0,loss:0},cfg={speed:900,h17:0,sum:false,bet:1000,hands:10,ins:false,snd:false,psnd:false,theme:'green',felt:'diamonds',ges:false,gh:false,tone:'normal',dh:10};
 let run=null,last=null,hist=[],view='home',cells=null,miss={},ans={},lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}; // camp: pågående Campaign; best: rekordene der; stash: hånden som venter i det andre spillet
 let kept0={},shoe={};let hs=[]; // de siste kjente utgavene av det lagrede, {w,s}, nyeste sist
 const know=(w,s)=>{hs=[...hs.filter(x=>x.w!==w),{w,s:clone(s)}].slice(-5)};
@@ -2073,7 +2076,7 @@ function intro(){
   o.setAttribute('role','dialog');o.setAttribute('aria-label','Introduction');
   const X=exact(6,cfg.h17,[6,5]),evl=[['Double',X.D],['Hit',X.T],['Stand',X.S]].map(([t,v])=>[t,Math.round(v*100)]); // spillets egne tall, så de stemmer med regelen for myk 17
   const f=document.createElement('div'),bo=o.querySelector('.obo');f.className='felt';f.style.cssText='position:absolute;padding:0';bo.before(f);
-  o.querySelector('.oe').insertAdjacentHTML('afterend',`<div class="opg" id="op3" aria-hidden="true"><h2 tabindex="-1">The best play</h2><p>Nobody wins every hand. A play’s average result is its <b>EV</b>, expected value.</p><div class="oev"><small>You have 11, dealer shows 6</small>${evl.map(([t,v])=>`<div><span>${t}</span><i><i style="width:${Math.abs(v)/evl[0][1]*100}%"${v<0?' class="neg"':''}></i></i><b>${v<0?'−':'+'}${Math.abs(v)}</b></div>`).join('')}<small>Average per 100 of your first bet</small></div><p>The core of blackjack is to always pick the highest EV.</p></div>
+  o.querySelector('.oe').insertAdjacentHTML('afterend',`<div class="opg" id="op3" aria-hidden="true"><h2 tabindex="-1">The best play</h2><p>Nobody wins every hand. A play’s average result is its <b>EV</b>, expected value.</p><div class="oev"><small>You have 11, dealer shows 6</small>${evl.map(([t,v],i)=>((w,i)=>`<div class="ev${i?'':' best'}"><span>${t}</span><div class="tr"><i style="width:${w}%;left:${v<0?50-w:50}%"></i></div><b>${v<0?'−':'+'}${Math.abs(v)}</b></div>`)(Math.abs(v)/Math.max(50,evl[0][1])*50,i)).join('')}<small>Average per 100 of your first bet</small></div><p>The core of blackjack is to always pick the highest EV.</p></div>
   <div class="opg" id="op2" aria-hidden="true"><h2 tabindex="-1">The goal</h2><p>Beat the dealer. End closer to 21, or let the dealer go over. If you go over, you lose.</p><div class="cards">${cardH({r:1,s:3})}${cardH({r:13,s:0})}</div><p>Face cards count 10.<br>An ace counts 1 or 11.</p></div>
   <div class="opg" id="op1"><h2 tabindex="-1">The book</h2><p>Players call the best play for every hand “the book”. Here you learn it.</p><table aria-label="Part of the strategy chart"><tr><th></th>${rows.map(u=>`<th scope="col">${u}</th>`).join('')}</tr>${line(9,'DDDHH')}${line(10,'DDDDD')}${line(11,'DDDDD')}${line(12,'SSSHH')}</table></div>`);
   o.insertAdjacentHTML('beforeend',`<div class="oft" style="${land?`left:${x+w+24}px;right:24px;top:0;bottom:0`:`left:0;right:0;top:${y+h+12}px;bottom:${22+sb}px`}"><button class="big" id="opb">Next</button><button class="osk" id="opk">Skip</button></div>`);
@@ -2145,6 +2148,7 @@ function choose(){
   <section id="ov2">${head('Your game',2)}
   <div class="set sp"><span class="lb" id="ovl">Dealing speed</span><div class="ovs t5" id="ovsp" role="group" aria-labelledby="ovl">${SP.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div></div>
   <div class="set"><label for="ovc">Show total</label><input type="checkbox" role="switch" id="ovc"></div>
+  <div class="set tch ovgs"><label for="ovg">Hand gestures<small id="ovgt"></small></label><input type="checkbox" role="switch" id="ovg"></div>
   <div class="set sp"><span class="lb" id="ovf">Feedback</span><div class="tn4" id="ovto" role="group" aria-labelledby="ovf">${TN.map(([v,t,x])=>`<button data-v="${v}">${t}<small>“${x}”</small></button>`).join('')}</div></div>
   <p class="ovn">During a hand, ${GIK} has speed, sounds and total.</p><div class="ovb"><button class="ovbk" id="ovk">Back</button><button class="big" id="ovn2">Next</button></div></section>
   <section id="ov3">${head('Table rules',3).replace('<span>','<button id="ovstd">Reset to standard</button><span>')}
@@ -2153,7 +2157,7 @@ function choose(){
   // Endres gjennom de vanlige feltene i Settings, så alt lagres på samme måte
   const use=(id,k,v)=>{$(id)[k]=v;$(id).onchange({target:$(id)})},n=opn;let id=0;
   const mark=()=>{o.querySelectorAll('[data-r]').forEach(g=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$(g.dataset.r).value)));$('ovstd').hidden=!cfg.h17;for(const [g,v] of [['ovsp',cfg.speed],['ovto',toneOf()]])[...$(g).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
-    $('ovc').checked=!!cfg.sum;$('ovx').checked=!!cfg.snd;$('ovps').checked=!!cfg.psnd;
+    $('ovg').checked=!!cfg.ges;$('ovgt').textContent=cfg.ges?Object.values(GH).join('. ').replaceAll(': ',': ')+'.':'Tap and swipe instead of using buttons';$('ovc').checked=!!cfg.sum;$('ovx').checked=!!cfg.snd;$('ovps').checked=!!cfg.psnd;
     for(const [g,v] of [['ovth',document.documentElement.dataset.theme],['ovfe',document.documentElement.dataset.felt]])$(g).querySelector(`[value=${v}]`).checked=true};
   const you=[{r:7,s:0},{r:4,s:1}],tl=()=>{const k=$('ovy').children.length;$('ovt').innerHTML=cfg.sum&&k?sumH(you.slice(0,k),'You have'):''};
   // Samme rekkefølge og tempo som i spillet: du, dealer, du, dealer
@@ -2164,7 +2168,7 @@ function choose(){
   $('ovth').onchange=e=>{$('look').onchange(e);mark()};$('ovfe').onchange=e=>{$('filt').onchange(e);mark()};
   $('ovsp').onclick=e=>{const b=e.target.closest('button');if(b){use('speed','value',b.dataset.v);mark();wake();demo()}};
   $('ovto').onclick=e=>{const b=e.target.closest('button');if(b){use('tone','value',b.dataset.v);mark()}};
-  $('ovc').onchange=e=>{use('sum','checked',e.target.checked);tl()};$('ovx').onchange=e=>use('snd','checked',e.target.checked);$('ovps').onchange=e=>use('psnd','checked',e.target.checked);
+  $('ovg').onchange=e=>{const v=e.target.checked;use('ges','checked',v);if(v&&!cfg.gh)use('gshow','checked',true);mark()};$('ovc').onchange=e=>{use('sum','checked',e.target.checked);tl()};$('ovx').onchange=e=>use('snd','checked',e.target.checked);$('ovps').onchange=e=>use('psnd','checked',e.target.checked);
   const to=k=>{for(const i of[1,2,3]){$('ov'+i).inert=i!==k;$('ov'+i).classList.toggle('av',i!==k)}o.querySelector('.ovp').scrollTop=0;$('ov'+k).querySelector('h2').focus({preventScroll:true})};
   $('ovn').onclick=$('ovk2').onclick=()=>to(2);$('ovk').onclick=()=>to(1);$('ovn2').onclick=()=>to(3);
   $('ov3').onclick=e=>{const b=e.target.closest('[data-r] button');if(b)use(b.parentNode.dataset.r,'value',b.dataset.v),mark()};$('ovstd').onclick=()=>{cfg.h17=0;ruled();mark();$('ov3').querySelector('h2').focus({preventScroll:true})};$('opb').onclick=e=>{e.stopPropagation();id++;introHome()};mark();wake();demo();to(1);
