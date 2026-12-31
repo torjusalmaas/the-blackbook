@@ -449,7 +449,7 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
  <fieldset class="look" id="look"><legend>Theme</legend></fieldset>
  <fieldset class="look" id="filt"><legend>Felt</legend></fieldset>
  <div class="set"><label for="speed">Dealing speed</label><select id="speed"><option value="2400">Very slow</option><option value="1600">Slow</option><option value="900">Medium</option><option value="600">Fast</option><option value="350">Very fast</option></select></div>
- <div class="set"><label for="tone">Feedback</label><select id="tone"><option value="normal">Normal</option><option value="strict">Strict</option><option value="supportive">Supportive</option><option value="dry">Dry humor</option></select></div>
+ <div class="set"><label for="tone">Feedback</label><select id="tone"><option value="normal">Normal</option><option value="strict">Strict</option><option value="supportive">Supportive</option><option value="dry">Witty</option></select></div>
  <div class="set"><label for="sum">Show total during play</label><input type="checkbox" role="switch" id="sum"></div>
  <div class="set"><label for="snd">Card sounds</label><input type="checkbox" role="switch" id="snd"></div>
  <div class="set"><label for="psnd">Page sounds</label><input type="checkbox" role="switch" id="psnd"></div>
@@ -2134,7 +2134,7 @@ function introHome(){
 const newOp=()=>{const o=document.createElement('div');o.id='op';o.className='ok';document.documentElement.append(o);document.body.inert=true;return o};
 // Innstillingene, rett etter øvingshånden, på to sider så eksempelbordet får god plass (Torjus, 2026-12-31). Bordet øverst viser valgene med en gang. Dealeren har esset og kongen fra forsiden
 function choose(){
-  const o=$('op'),GIK=$('gear').innerHTML.replace('<svg','<svg class="gik"'),SP=[[2400,'Very slow'],[1600,'Slow'],[900,'Medium'],[600,'Fast'],[350,'Very fast']],TN=[['normal','Normal','There was a better play'],['strict','Strict','Wrong. Look again'],['supportive','Supportive','Not quite. You’ll get it!'],['dry','Dry humor','Wrong. The book winced']];
+  const o=$('op'),GIK=$('gear').innerHTML.replace('<svg','<svg class="gik"'),SP=[[2400,'Very slow'],[1600,'Slow'],[900,'Medium'],[600,'Fast'],[350,'Very fast']],TN=[['normal','Normal','There was a better play'],['strict','Strict','Wrong. Look again'],['supportive','Supportive','Not quite. You’ll get it!'],['dry','Witty','Wrong. The book winced']];
   const RR=[['h17','Dealer on soft 17','A 17 with an ace counted as 11',[[0,'Stands'],[1,'Hits']]],['rdas','Double after split','Double your bet on a split hand',[[0,'Yes'],[2,'No']]],['rsur','Surrender','Give up a hand for half the bet',[[0,'Yes'],[4,'No']]],['rdk','Decks','How many the dealer uses',[[0,'8'],[8,'6'],[16,'4']]]];
   const pick=(name,list,attr)=>Object.keys(list).map(k=>`<label><input type="radio" name="ov${name}" value="${k}"><i data-${attr}="${k}"></i><span>${list[k]}</span></label>`).join('');
   const head=(t,k)=>`<div class="ovh"><h2 tabindex="-1">${t}</h2><span>${k} of 3</span></div>`;
