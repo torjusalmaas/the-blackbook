@@ -166,7 +166,7 @@ body{padding:var(--T) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,
 /* Innstillingssiden i introduksjonen ligger på hele skjermen: hold den unna klokka og hakket */
 #op .ova{top:var(--T)}
 @media(max-height:499px) and (orientation:landscape){#op .ova{left:env(safe-area-inset-left,0px)}#op .ovp{padding-right:calc(18px + env(safe-area-inset-right,0px))}}
-</style><script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.bj1).cfg.theme||'green'}catch(e){}</script><script>document.documentElement.dataset.look=document.documentElement.dataset.theme||'green'</script></head><body><style>
+</style><script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.bj1).cfg.theme||'green'}catch(e){}</script><script>document.documentElement.dataset.look=document.documentElement.dataset.theme||'green'</script><style>/* stor tekst (24): .acts.ut stikker 14 px ut til høyre i oppsummeringen */[data-tz] .bin{overflow-x:hidden}#real a{color:inherit;text-underline-offset:3px}</style><style>#st7{margin:0 0 12px;font-size:15px}#st7 ol{margin:4px 0 8px;padding-left:22px}#st7 li{margin:0 0 5px}</style><style>#campm dl{grid-area:4/1/auto/-1;margin:6px 0 0}#campm dl div{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #ffffff1f;padding:6px 0;min-height:36px}#campm dt{font-weight:700;white-space:nowrap}#campm dd{margin:0;font-size:14px;line-height:1.3;text-align:right;color:#ddccb2}.rec{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;margin-top:8px;padding:10px 6px;border-radius:10px;background:#0003;text-align:center}.rec>div+div{border-left:1px solid #ffffff1f}.rec b{display:block;font:400 26px/1.1 'DM Serif Display',Georgia,serif;color:var(--gold)}#chs{grid-row:5}.rec span{font-size:13px;line-height:1.3;color:#ddccb2}@media(max-width:369px){#pgs #campm:has(#cc) dl{grid-row:5}#pgs #campm:has(#cc) #chs{grid-row:6}}</style></head><body><style>
 /* Åpningen: boka fra ikonet. Starter der oppstartsbildet i nettappen har ikonet (160 px midt på skjermen), åpner seg, og startsiden vokser fram fra den.
    #op flyttes ut av body, for body er det som vokser. Nye spillere får tre korte sider i boka og en øvingshånd først */
 #op,#opu{position:fixed;inset:0;overflow:hidden;color:var(--pale);font:16px/1.5 Figtree,system-ui,sans-serif}
@@ -187,7 +187,7 @@ body{padding:var(--T) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,
 .opg h2{font-size:clamp(22px,calc(var(--bw)*.1),34px)}.opg p{font-size:clamp(14.5px,calc(var(--bw)*.058),19px);line-height:1.35;max-width:26ch}
 .opg .cards{--w:clamp(36px,calc(var(--bw)*.2),70px)}
 .opg table{width:auto;margin:0;border-spacing:3px;font-size:14px;table-layout:auto}.opg td{width:26px;height:26px;border-radius:5px}.opg th:first-child{width:auto;padding-right:4px}.opg .S{background:#fffaf0;box-shadow:inset 0 0 0 1px var(--rule)}
-.oev{width:min(100%,250px);display:grid;gap:4px;font-size:15px;line-height:1.3}.oev small{font-size:13px;color:var(--soft)}.oev .ev{grid-template-columns:54px 1fr 34px;min-height:0;text-align:left}.oev .tr{height:13px}
+.oev{width:min(100%,250px);display:grid;gap:4px;font-size:15px;line-height:1.3}.oev small{font-size:13px;color:var(--soft)}.oev .ev{grid-template-columns:54px 1fr 54px;min-height:0;text-align:left}.oev .tr{height:13px}
 .oft{position:absolute;display:grid;justify-items:center;align-content:center;gap:4px}.oft .big{min-width:180px}
 #op .osk{background:none;color:var(--pale);min-height:44px;padding:0 14px}
 #op .felt{margin:0;border-width:9px;border-radius:26px;padding:0;box-shadow:inset 0 0 0 1px var(--edge),inset 0 0 0 2px var(--glow),inset 0 8px 20px -6px #0009}
@@ -331,12 +331,12 @@ dialog h2{margin:0;font-size:28px}dialog p{margin:4px 0 14px}.pick{display:grid;
 .fan{display:flex;justify-content:center;padding-top:10px}.fan .card:nth-child(1){transform:rotate(-9deg)}.fan .card:nth-child(2){transform:rotate(7deg) translateY(4px)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #len{border:0;padding:0;margin:0 auto 20px;display:flex;justify-content:center}
-:is(#len,#dhs) label{position:relative;cursor:pointer}:is(#len,#dhs) input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-:is(#len,#dhs) span{display:grid;place-items:center;width:80px;height:48px;background:var(--wood);font-weight:700;font-size:17px;border-right:1px solid var(--rail)}
-:is(#len,#dhs) label:first-of-type span{border-radius:12px 0 0 12px}:is(#len,#dhs) label:last-of-type span{border-radius:0 12px 12px 0;border:0}
-:is(#len,#dhs) :checked+span{background:var(--pale);color:var(--ink)}:is(#len,#dhs) :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#len label{position:relative;cursor:pointer}#len input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+#len span{display:grid;place-items:center;width:80px;height:48px;background:var(--wood);font-weight:700;font-size:17px;border-right:1px solid var(--rail)}
+#len label:first-of-type span{border-radius:12px 0 0 12px}#len label:last-of-type span{border-radius:0 12px 12px 0;border:0}
+#len :checked+span{background:var(--pale);color:var(--ink)}#len :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 /* Antall hender i en drill, på én linje i lista */
-#dhs{border:0;border-top:1px solid var(--rail);margin:0;padding:10px 0;display:flex;align-items:center;min-width:0}#dhs b{margin-right:auto;padding-right:10px}#dhs span{width:auto;min-width:50px;padding:0 12px;height:44px;font-size:16px;white-space:nowrap}
+.hmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.hmp button{min-height:56px;font-size:18px;background:#fffdf8;color:var(--ink);border:1.5px solid #b9a582}.hmp .on{background:var(--gold);border-color:var(--gold)}#dlg>#dlx:last-child{width:100%}
 #bar .fin{flex:0 0 32%}
 .pan{background:var(--paper);color:var(--ink);border-radius:18px;padding:20px 18px;margin-inline:12px}
 .pan h2{font-size:28px;margin-bottom:6px}.pan p{margin:0 0 8px}
@@ -362,8 +362,8 @@ select{background:var(--pale);color:var(--ink);padding:0 10px}
 .dots{display:inline-flex;gap:4px;vertical-align:-1px;margin-left:8px}/* #mi får klassen .stk når den står fast, og den brukes også av sjetongene (.stk i) */
 #mi .dots i{position:static;display:block;width:11px;height:11px;border-radius:50%;background:#93c4a4;box-shadow:none}#mi .dots .x{background:none;box-shadow:inset 0 0 0 2.5px #f0a08f}
 </style>
-<style>#pgs td .tb{all:unset;position:absolute;inset:0;cursor:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#pgs td .tb:focus-visible{outline:3px solid var(--gold);outline-offset:-1px;z-index:1}#pgs td:has(>.tb){position:relative}#table:focus{outline:none}.zo,[data-zen] #qend,[data-zen] #stats{display:none!important}[data-zen] .zo{display:flex!important}
-[data-zen] header{justify-content:flex-end}[data-zen] h1{display:none}@media(min-width:960px){[data-zen] main{grid-template-columns:minmax(0,760px)!important;justify-content:center}}[data-zen] #nav{opacity:.6;transition:opacity .3s}[data-zen] #nav:is(:hover,:focus-within,:has([aria-expanded=true])){opacity:1}
+<style>.bin>*:not(.bh),#fb .fbh>h2,#fb .fbb>*,#dlg>*,#quick>*,.ovp .ovw,#msg{zoom:var(--tz,1)}[data-tz] #pgs :is(#tab,#mtab) table{zoom:calc(1/var(--tz,1))}[data-tz] #pgs .duo,[data-tz] #pgs #campm{display:block}[data-tz] #pgs .duo>button,[data-tz] #pgs .duo>.acts{margin-top:12px}[data-tz] #bar button,[data-tz] #bar .keys :is(button,[data-a=T],[data-a=S]){font-size:calc(17px*min(var(--tz),1.3))}[data-tz=xl] :is(#pgs,.ovp) .look{display:grid;grid-template-columns:1fr 1fr}[data-tz=xl] :is(#pgs,.ovp,#quick) .set:not(:has([type=checkbox])){flex-wrap:wrap}[data-tz=xl] #hrows .row>div{display:none}[data-tz=xl] #hrows .row{display:flex;justify-content:space-between}#pgs td .tb{all:unset;position:absolute;inset:0;cursor:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#pgs td .tb:focus-visible{outline:3px solid var(--gold);outline-offset:-1px;z-index:1}#pgs td:has(>.tb){position:relative}#table:focus{outline:none}.zo,[data-zen] #qend,[data-zen] #stats{display:none!important}[data-zen] .zo{display:flex!important}
+[data-zen] header{justify-content:flex-end}[data-zen] h1{display:none}@media(min-width:960px){:is([data-zen],[data-tst]) main{grid-template-columns:minmax(0,760px)!important;justify-content:center}}[data-zen] #nav{opacity:.6;transition:opacity .3s}[data-zen] #nav:is(:hover,:focus-within,:has([aria-expanded=true])){opacity:1}
 [data-zen] #table{touch-action:manipulation}[data-zen] #msg{transition:opacity .3s}[data-zen] #msg.quiet{opacity:0}/* Første gang i Campaign: tre korte hint på bordet */
 #chi{position:fixed;inset:0;z-index:40}#chi.free{pointer-events:none}
 #chi i{position:absolute;border-radius:14px;box-shadow:0 0 0 200vmax #000a;transition:all .35s cubic-bezier(.3,.7,.2,1)}#chi.free i{box-shadow:0 0 0 2px var(--gold)}
@@ -371,16 +371,17 @@ select{background:var(--pale);color:var(--ink);padding:0 10px}
 #chi p{margin:0;flex:1 1 100%;font-size:17px;line-height:1.4}#chi b{display:block;font-size:18px}#chi button{background:var(--ink);color:var(--pale);padding:0 18px;min-height:44px}
 /* Oppsummeringen av en Campaign ligger på Modes og dekker resten av siden */
 .bin:has(>#sum2:not([hidden]))>:not(#sum2,#home){display:none}
-/* Modes: en bryter øverst viser enten spillene eller øvelsene (data-seg på body). Campaign-kortet vokser så siden fylles */
+/* Modes: en bryter øverst viser enten spillene eller øvelsene (data-seg på body). */
 .sgx,#seg{display:grid;grid-template-columns:1fr 1fr;background:#00000045;border-radius:12px;padding:4px;margin-bottom:16px}:is(.sgx,#seg) button{min-height:44px;border-radius:9px;background:none;color:var(--pale)}:is(.sgx,#seg) [aria-pressed=true]{background:var(--pale);color:var(--ink)}
-[data-seg="0"] #drm,[data-seg="1"] :is(#zenm,#campm){display:none}#drm p{margin:2px 0 12px}
-#pgs :is(#zenm,#campm){background:#00000038!important;box-shadow:inset 0 0 0 1px #ffffff14;border-radius:14px!important;padding:14px 14px 16px 16px!important;margin-bottom:10px!important;gap:4px 12px}#pgs :is(#zenm,#campm) p{margin:0}
+[data-seg="0"] #drm,[data-seg="1"] :is(#zenm,#testm,#campm){display:none}#drm p{margin:2px 0 12px}
+#pgs :is(#zenm,#testm,#campm){background:#00000038!important;box-shadow:inset 0 0 0 1px #ffffff14;border-radius:14px!important;padding:14px 14px 16px 16px!important;margin-bottom:10px!important;gap:4px 12px}#pgs :is(#zenm,#testm,#campm) p{margin:0}
 [data-seg="0"] .bp[aria-label=Modes] .bin:not(:has(>#sum2:not([hidden]))){display:flex;flex-direction:column}[data-seg="0"] .bp[aria-label=Modes] .bin>*{flex:none}
-[data-seg="0"] #pgs .bin>#campm{flex:1 0 auto;margin-bottom:0!important;grid-template-rows:auto auto auto 1fr}
-#pgs #campm .note{grid-row:3;margin-top:4px;font-weight:700}#campm dl{grid-area:4/1/auto/-1;display:flex;flex-direction:column;margin:8px 0 0}#campm dl div{flex:1 0 auto;max-height:64px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #ffffff1f;padding:6px 0;min-height:34px}
+
+#pgs #campm .note{grid-row:3;margin-top:4px;font-weight:700}
 /* Mens End spør om igjen, viker Continue, så knappen ikke dekker navnet. På smale skjermer får knappene egen rad */
-#campm .acts:has([data-sure])>#cc{display:none}@media(max-width:369px){#pgs #campm:has(#cc){grid-template-rows:auto auto auto auto 1fr}#pgs #campm:has(#cc) .acts{grid-area:2/1/auto/-1;justify-content:start;margin:4px 0}#pgs #campm:has(#cc) p{grid-row:3}#pgs #campm:has(#cc) .note{grid-row:4}#pgs #campm:has(#cc) dl{grid-row:5}}
-#campm dt{font-weight:700;white-space:nowrap}#campm dd{margin:0;font-size:14px;line-height:1.3;text-align:right;color:#ddccb2}
+#campm .acts:has([data-sure])>#cc{display:none}@media(max-width:369px){#pgs #campm:has(#cc){grid-template-rows:auto}#pgs #campm:has(#cc) .acts{grid-area:2/1/auto/-1;justify-content:start;margin:4px 0}#pgs #campm:has(#cc) p{grid-row:3}#pgs #campm:has(#cc) .note{grid-row:4}}
+.mds{margin:6px 0 10px}.mds div{padding:8px 2px;border-top:1px solid var(--rule);line-height:1.35}.mds dt{font-weight:700}.mds dd{margin:0;font-size:15px}#ov3.std .rr,#ov3:not(.std) .rsd{display:none}.rsd{margin:6px 0 10px}.rsd div{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-top:1px solid var(--rule)}.rsd dt{font-weight:600}.rsd dd{margin:0}#ov3 #ovrv{margin-bottom:6px}
+.dsr{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.dsr button{min-height:50px;padding:0 10px;font-size:16px}#trst{margin-left:auto;font-size:14px;font-weight:400;color:#ddccb2}#trules summary::after{margin-left:12px}
 #sum2 .why{color:var(--ink);--soft:#664c37}.bp[aria-label=Modes] #sum2 .nums b{color:var(--gold)}
 #quick{max-height:calc(var(--H) - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}@media(max-height:430px) and (min-width:520px){#quick:not([hidden]){width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr;gap:0 28px;grid-auto-flow:dense}#quick #qend{grid-column:1/-1}#quick .sub{grid-column:2;padding-left:0}}
 </style><style>/* «Same hand, on repeat» */
@@ -409,6 +410,12 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
 .lap{background:repeating-linear-gradient(#0000 0 27px,#8a6a4833 27px 28px),var(--paper);color:var(--ink);border-radius:4px 14px 14px 4px;border-left:9px solid #1d1715;padding:14px 16px 16px;font:700 21.3px/28px Caveat,cursive;box-shadow:0 5px 14px #0006}.lap h4{margin:0;font:400 20px/28px "DM Serif Display",Georgia,serif}.lap p{margin:0!important;color:var(--ink)}
 /* strategi: trykk på en rute */
 #tab td[data-id]{cursor:pointer}#tab td.sel{outline:3px solid #fff;outline-offset:-1px}
+/* Resultatet av en test */
+.tsh{text-align:center;font-size:72px!important;line-height:1!important;margin:4px 0 6px!important}.tsh small{display:block;font:600 16px/1.4 Figtree,system-ui,sans-serif;color:var(--soft)}.tsh span{font-size:24px;color:var(--soft)}.tsh~.tsp{text-align:center}
+.tsn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;padding:12px 0;border-block:1px solid var(--rule);text-align:center}.tsn b{display:block;font-size:20px;line-height:1.3}.tsn span{font-size:14px;color:var(--soft)}
+.tsr{display:grid;grid-template-columns:6em minmax(0,1fr) 3.6em;gap:10px;align-items:center;padding:3px 0}.tsr div{height:10px;border-radius:5px;background:var(--rule);overflow:hidden}.tsr i{display:block;height:100%;background:var(--ok)}.tsr b{text-align:right}
+#dlg .tsr+.dsh{margin-top:18px}.tsl{list-style:none;margin:0 0 6px;padding:0;border-top:1px solid var(--rule)}.tsl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--rule)}.tsl small{grid-column:1/-1;font-size:15px;line-height:1.4;color:var(--soft)}.tsl i{font-style:normal;font-weight:700;color:var(--ok)}.tsl .p0{color:var(--bad)}.tsl .p5{color:#7d5300}
+#dlg details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 /* Oppsummeringen etter en drill */
 .dsb{list-style:none;margin:0 0 6px;padding:0;border-top:1px solid var(--rule)}.dsb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--rule)}.dsb b{font-size:17px}.dsb small{grid-column:1;font-size:15px;color:var(--soft)}.dsb i{font-style:normal;font-weight:600;font-size:15px;align-self:center;grid-area:1/2/3/3}
 #dlg h3.dsh{margin:2px 0 8px;font-size:17px}#dlg .dsa{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:12px 18px 18px;background:var(--paper);display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.dsa button{min-height:50px}.dsa #dla{background:var(--gold);color:var(--ink)}
@@ -421,13 +428,13 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
 .dsn{display:flex;align-items:center;gap:10px;font-weight:600;line-height:1.35}#fb .dsn{margin:8px 0;font-size:15px}.dsn span{flex:none;min-width:34px;padding:0 5px;line-height:30px;text-align:center;border-radius:6px;background:#dcb56c;color:var(--ink);font-weight:700}.dsn .P{background:#a9bfd6}.dsn .nv{background:#e2a99c}
 [data-sg2="0"] #ybk,[data-sg2="1"] #chart{display:none}#ybk h3{margin:14px 0 4px;font-size:16px}
 .sh #hands:not(.many) .lab{transform:scale(var(--ik,1));transform-origin:50% 0}.touch .kb{display:none}
-.bst th{line-height:1.15;vertical-align:bottom;padding-bottom:2px}#tab .bst td{height:48px;padding:0;background:none;vertical-align:bottom}
-#tab .bst button{display:flex;flex-direction:column;justify-content:flex-end;width:100%;height:48px;min-height:0;padding:0;border-radius:4px;background:none;color:var(--pale);font-size:13px;line-height:1.35}#tab .bst b{font-weight:600}#tab .bst i{display:block;background:var(--pale);opacity:.75;border-radius:3px 3px 0 0}
+#bst{border-top:1px solid var(--line);margin-top:14px;padding:14px 0 6px;font-size:15px}#bst h3{margin:0 0 4px;font-size:20px}#bst p{margin:0 0 8px}.bs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}#tab .bs button{display:flex;flex-direction:column;justify-content:flex-end;height:118px;min-height:0;padding:0;border-radius:4px;background:none;color:var(--pale);font-size:14px;line-height:1.4}#tab .bs b{font-weight:600}#tab .bs i{display:block;background:var(--gold);border-radius:4px 4px 0 0}#tab .bs span{border-top:1px solid var(--line);padding-top:3px;font-weight:600}
 .xd .why .db div{padding:0}.db{margin:2px 0 12px}.db .ev{grid-template-columns:40px minmax(0,1fr) 54px;min-height:28px}.dt{height:18px}.dt i{display:block;height:100%;border-radius:0 3px 3px 0;background:#b89b78}.dt i.w{background:var(--ok)}.dt i.l{background:var(--bad)}
 .xd .kv{font-size:14px;color:var(--soft);margin:0 0 6px}#dd p:last-child{margin:0}
 .xd .dsn{display:flex;align-items:center;gap:10px;font-weight:600;line-height:1.35}.dsn span{flex:none;min-width:34px;padding:0 5px;line-height:30px;text-align:center;border-radius:6px;background:#dcb56c;color:var(--ink);font-weight:700}
 .xd .why h4{font-size:15px;margin:16px 0 2px}.xd .why>div>h4:first-child{margin-top:0}.xd .why h4+p{margin:0}
 .xd .why p.tip{margin:14px 0 0}
+#sum2 .nums.n3{display:grid;grid-template-columns:1.15fr 1.1fr 1fr;gap:8px;align-items:start}#sum2 .n3 b{font-size:clamp(22px,7cqw,30px);white-space:nowrap}#sum2 .n3 span{display:block;line-height:1.25}#sum2 .s1{margin:12px auto 0;font-size:15px}
 </style><div id="cap"></div><header><div id="stats" aria-live="off"></div><div id="nav"><button id="gear" aria-label="Speed, sounds, total and end game" aria-expanded="false" aria-controls="quick" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button><button id="tohome" hidden>Home</button></div>
 <div id="quick" hidden><div class="set"><label for="qspeed">Speed</label><select id="qspeed"><option value="2400">Very slow</option><option value="1600">Slow</option><option value="900">Medium</option><option value="600">Fast</option><option value="350">Very fast</option></select></div><div class="set"><label for="qsnd">Card sounds</label><input type="checkbox" role="switch" id="qsnd"></div><div class="set"><label for="qsum">Show total</label><input type="checkbox" role="switch" id="qsum"></div><div class="set tch"><label for="qges">Hand gestures</label><input type="checkbox" role="switch" id="qges"></div><div class="set tch gon sub" hidden><label for="qgh">Show gestures during play</label><input type="checkbox" role="switch" id="qgh"></div><div class="set zo"><label for="qauto">Deal next hand by itself</label><input type="checkbox" role="switch" id="qauto"></div><button id="qend"></button></div></header>
 <dialog id="dlg" aria-labelledby="dlh"></dialog>
@@ -439,9 +446,10 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
 <div class="acts" id="hacts"></div></div></section>
 <section id="sum2" hidden></section>
 </div><div class="bsh" aria-hidden="true"></div></section>
-<section class="bp" aria-label="Modes"><div class="bin"><h2 class="bh" tabindex="-1">Modes</h2><div id="seg" role="group" aria-label="Show"><button>Games</button><button>Drills</button></div><section class="pan duo" id="zenm"><div><h2>Zen</h2><p>Just you and the cards, for as long as you like. No feedback, and nothing counts. Tap the table for the next hand.</p></div><button class="alt" id="zb">Start</button></section>
-<section class="pan duo" id="campm"><div><h2>Campaign</h2><p>You start with 10 units, and every hand is worth one. Play until you run out. You only find out how well you played when it is over. How long can you last?</p><p class="note" id="cat"></p><dl><div><dt>Each hand</dt><dd>1 unit, or 2 if you double</dd></div><div><dt>Breaks</dt><dd>Leave and carry on later</dd></div><div><dt>The end</dt><dd>When you have less than 1 unit left</dd></div><div><dt>Result</dt><dd>Correct plays and EV loss</dd></div><div><dt>Records</dt><dd>Most hands and most units</dd></div></dl></div><div class="acts" id="caa"></div></section>
-<section class="pan" id="drm"><h2 class="sr">Drills</h2><p>Practise one kind of hand at a time.</p><div id="dlist"></div></section></div><div class="bsh" aria-hidden="true"></div></section>
+<section class="bp" aria-label="Modes"><div class="bin"><h2 class="bh" tabindex="-1">Modes</h2><div id="seg" role="group" aria-label="Show"><button>Games</button><button>Drills</button></div><section class="pan duo" id="campm"><div><h2>Campaign</h2><p>You start with 10 units, and every hand is worth one. Play until you run out. You only find out how well you played when it is over. How long can you last?</p><p class="note" id="cat"></p><dl><div><dt>Each hand</dt><dd>1 unit, or 2 if you double</dd></div><div><dt>Breaks</dt><dd>Leave and pick it up later</dd></div><div><dt>The end</dt><dd>When you have less than 1 unit left</dd></div></dl><div id="chs" class="rec" role="group" aria-label="Your records"><div><b></b><span>most hands survived</span></div><div><b></b><span>most units reached</span></div></div></div><div class="acts" id="caa"></div></section>
+<section class="pan duo" id="testm"><div><h2>Closed Book</h2><p>Ten hands, and no feedback until the end. Then you get a score out of 100 and see what you missed.</p><p class="note" id="tsc" hidden></p><div class="rec" id="tsr" role="group" aria-label="Your scores"><div><b></b><span>best score</span></div><div><b></b><span>last score</span></div></div></div><button class="alt" id="tsb">Start</button></section>
+<section class="pan duo" id="zenm"><div><h2>Zen</h2><p>Just you and the cards, for as long as you like. No feedback, and nothing counts. Tap the table for the next hand.</p></div><button class="alt" id="zb">Start</button></section>
+<section class="pan" id="drm"><h2 class="sr">Drills</h2><p>Practice one kind of hand at a time.</p><div id="dlist"></div></section></div><div class="bsh" aria-hidden="true"></div></section>
 <section class="bp" aria-label="Strategy"><div class="bin"><h2 class="bh" tabindex="-1">Strategy</h2><div class="sgx" id="sg2" role="group" aria-label="Show"><button>Chart</button><button>Your book</button></div><div id="chart"><div id="tab"></div></div><div id="ybk"><p id="mi" role="status"></p><div id="mtab"></div></div></div><div class="bsh" aria-hidden="true"></div></section>
 <section class="bp" aria-label="Stats"><div class="bin"><h2 class="bh" tabindex="-1">Stats</h2><div id="map">
  <button id="lastg" hidden></button>
@@ -456,8 +464,8 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
  <div class="set"><label for="sum">Show total during play</label><input type="checkbox" role="switch" id="sum"></div>
  <div class="set"><label for="snd">Card sounds</label><input type="checkbox" role="switch" id="snd"></div>
  <div class="set"><label for="psnd">Page sounds</label><input type="checkbox" role="switch" id="psnd"></div>
- <div class="set tch"><label for="ges">Hand gestures</label><input type="checkbox" role="switch" id="ges"></div><div class="set tch gon sub" hidden><label for="gshow">Show gestures during play</label><input type="checkbox" role="switch" id="gshow"></div><dl class="gl gon" hidden><dt>Tap</dt><dd>Hit</dd><dt>Swipe sideways</dt><dd>Stand</dd><dt>Tap with two fingers</dt><dd>Double</dd><dt>Swipe up</dt><dd>Surrender</dd><dt>Spread two fingers</dt><dd>Split</dd></dl>
- <details id="trules" open><summary>Table rules</summary>
+ <div class="set tch"><label for="ges">Hand gestures</label><input type="checkbox" role="switch" id="ges"></div><div class="set tch gon sub" hidden><label for="gshow">Show gestures during play</label><input type="checkbox" role="switch" id="gshow"></div><dl class="gl gon" hidden><dt>Tap</dt><dd>Hit</dd><dt>Swipe sideways</dt><dd>Stand</dd><dt>Double tap, or tap with two fingers</dt><dd>Double</dd><dt>Swipe up</dt><dd>Surrender</dd><dt>Spread two fingers</dt><dd>Split</dd></dl>
+ <details id="trules"><summary>Table rules<small id="trst"></small></summary>
   <div class="set"><label for="h17">Dealer on soft 17</label><select id="h17"><option value="0">Stands</option><option value="1">Hits</option></select></div>
   <div class="set"><label for="rdas">Double after split</label><select id="rdas"><option value="0">Yes</option><option value="2">No</option></select></div>
   <div class="set"><label for="rsur">Surrender</label><select id="rsur"><option value="0">Yes</option><option value="4">No</option></select></div>
@@ -473,13 +481,26 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
   <div class="set"><span>Reset to standard settings</span><button id="rall">Reset</button></div>
   <div class="set"><span>Stats, book and mistakes</span><button id="reset">Reset</button></div>
  </details>
+ <details id="real"><summary>Fair cards and real money</summary><ul>
+  <li>In games, the cards are shuffled at random. Only Drills choose your first cards for you. Winning or losing never changes which cards come next.</li>
+  <li>Even with perfect play you lose more hands than you win: out of 100 you win about 42, lose about 49 and tie the rest. Over time the casino still comes out a little ahead.</li>
+  <li>Playing for real? Decide how much you can afford to lose before you sit down, and stop there.</li>
+  <li>If gambling stops being fun, there is free help at <a href="https://www.gamblingtherapy.org/" target="_blank" rel="noopener">gamblingtherapy.org</a>.</li>
+ </ul></details>
+ <details id="evr"><summary>What is EV?</summary><ul>
+  <li>EV, expected value, is what a play wins or loses on average if you could make it again and again.</li>
+  <li>It is counted in bets. An EV of +0.5 wins half a bet per hand on average, and −0.5 loses half a bet.</li>
+  <li>The right play has the highest EV. Sometimes every play is below zero. Then the right one loses the least.</li>
+  <li>A right play can lose, and a wrong one can win. EV tells you how good the choice was, not how the hand ended.</li>
+  <li>Your EV loss is the gap between the right play and yours. If a mistake costs 0.25 bets, making it 100 times costs about 25 bets.</li>
+ </ul></details>
  <details id="rules"><summary>Rules</summary><ul>
   <li id="ru1"></li>
   <li>Blackjack pays 3 to 2, and the dealer checks for it first.</li>
   <li>Blackjack is an ace and a ten-value card as your first two cards. It beats any other 21. After a split, an ace and a ten-value card count as 21, not blackjack.</li>
   <li id="ru2"></li>
   <li>The right play is the one with the highest EV for your exact cards. Cards from earlier hands are not counted. With three or more cards it can differ from the chart. On 16 vs 10, hit and stand are then so close that both count, except in Drills.</li>
-  <li>Leave whenever you like and carry on later. To end a game early, use the button at the top of the table.</li>
+  <li>Leave whenever you like and pick it up later. To end a game early, use the button at the top of the table.</li>
   <li class="kb">Keyboard: H hit, S stand, D double, P split, R surrender, Enter next hand. For insurance, I yes and N no.</li>
  </ul></details>
 </div></div><div class="bsh" aria-hidden="true"></div></section>
@@ -660,7 +681,7 @@ body:not([data-v=play])>:is(header,main){display:none}body:not([data-v=play]){mi
 #home .fan{padding:0 0 1cqh}#home .felt h2{font-size:clamp(32px,10cqw,44px);margin:0}#home #len{margin:0 auto;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
 #sum2{gap:20px}#sum2 .nums{max-width:620px}#sum2 .nums b:has(.amt){font-size:clamp(21px,6.6vw,26px);line-height:37px}@media(min-width:600px){#sum2 .nums>div{flex-basis:110px}#sum2 .nums b:has(.amt){font-size:22px}}#sum2 .pan{margin-inline:0;--wood:#3b2417;--rail:#54351f}
 .bp:not(:first-child) .pan{background:none;color:inherit;margin:0;padding:0;--soft:#ddccb2}
-:is(#zenm,#campm){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-bottom:20px!important}:is(#zenm,#campm)>div:first-child{display:contents}:is(#zenm,#campm) h2{font-size:24px;margin:0}:is(#zenm,#campm) p{grid-column:1/-1}:is(#zenm,#campm) .note{margin:0}#campm .acts{grid-area:1/2;flex-wrap:nowrap;gap:8px}:is(#zb,#campm .acts button){min-height:44px;padding:0 16px}:is(#zb,#campm .acts button:first-child){background:var(--gold);color:var(--ink)}#zb{grid-area:1/2}
+:is(#zenm,#testm,#campm){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-bottom:20px!important}:is(#zenm,#testm,#campm)>div:first-child{display:contents}:is(#zenm,#testm,#campm) h2{font-size:24px;margin:0}:is(#zenm,#testm,#campm) p{grid-column:1/-1}:is(#zenm,#testm,#campm) .note{margin:0}#campm .acts{grid-area:1/2;flex-wrap:nowrap;gap:8px}:is(#zb,#tsb,#campm .acts button){min-height:44px;padding:0 16px}:is(#zb,#tsb,#campm .acts button:first-child){background:var(--gold);color:var(--ink)}#zb,#tsb{grid-area:1/2}#pgs #testm .note{font-weight:700}
 .bp .pan>h2{font-size:24px;margin-bottom:8px}
 #dlist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 0;border-radius:0;border-top:1px solid var(--rail);background:none;color:inherit;text-align:left;white-space:nowrap}#dlist small{white-space:normal;font-size:14px;font-weight:400;color:#ddccb2;text-align:right}#dlist button:disabled{opacity:.62;cursor:default}#dlist button:focus-visible{outline-offset:-3px}
 #mi{background:none}#mi.stk{background:color-mix(in oklab,var(--c) 88%,#fff);box-shadow:0 -30px 0 color-mix(in oklab,var(--c) 88%,#fff),0 1px 0 var(--rail)}
@@ -709,6 +730,8 @@ body:not([data-v=play]),#mo .mb{background:radial-gradient(ellipse 85% 75% at 50
 <div id="side">
 <style>/* Den lange forklaringen bak «Why?» og linjene under overskriften */
 #fb .fbb>p.ln{margin:0 0 6px}#fb .dec p.rem{margin:8px 0 0}
+#sum2 .felt #sd{background:var(--pale);color:var(--ink);margin-top:14px}
+.kur h2{font-size:24px;margin:0 0 4px}.kur p{margin:0 0 6px;min-height:3em}.kur svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}.kur path{fill:none;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.kur .nl{stroke:#ffffff59;stroke-width:1}.kur .st{stroke:#ffffff59;stroke-width:1;stroke-dasharray:3 4}.kur .li{stroke:var(--gold)}.kur .hl{stroke:#fff9;stroke-width:1}.kur circle{fill:var(--gold);stroke:var(--c);stroke-width:2}.kux{display:flex;justify-content:space-between;font-size:13px;color:#ddccb2}
 #fb .n21{margin:12px 0;padding:10px 0 10px 12px;border-left:3px solid currentColor}#fb .n21 h3{margin:0 0 4px}#fb .n21 p{margin:0}
 #fb .why div div{padding-bottom:0}#fb .why>div{padding-bottom:16px}#fb .why p{margin:0}#fb .why h4{font-size:15px;margin:18px 0 4px}#fb .why p.tip{margin-top:12px}.tip b{display:block}#fb .why :is(.sm,.kv){font-size:14px;color:var(--soft);margin-top:6px}
 .wl>div{display:grid;grid-template-columns:74px minmax(0,1fr) 38px;gap:8px;align-items:center;min-height:30px}.wl b{font-weight:600}.wl em{font-style:normal;font-weight:700;text-align:right}.wb{display:flex;height:18px;gap:1px}.wt{color:var(--soft);font-size:14px}
@@ -841,7 +864,7 @@ normal:{
   half:['Start with the one that cost the most: decision {k}.','Decision {k} cost the most. Look at that first.'],
   none:['Start with decision {k}, which cost the most.','Take them one at a time, starting with decision {k}.']}},
 strict:{
- right:['Correct','Right','As it should be','Expected','That is the play','Accurate','No objections','Right. Carry on','By the book','Standard'],
+ right:['Correct','Right','As it should be','Expected','That is the play','Accurate','No objections','Right. Keep going','By the book','Standard'],
  close:['Correct on a hard one','Precise','Right, with no margin','Sharp','Exact'],
  lost:['Correct. Ignore the result','Right play. You lost','The result is noise','Correct, and it lost'],
  sur:['Correct. Cut the loss','Right. Take the half','Correct surrender'],
@@ -874,7 +897,7 @@ supportive:{
  sur:['A hard choice, and right!','Good call to let go!','That took discipline!','Smart way out!'],
  all:['All of it, right!','Beautifully played!','Right every time!','What a clean hand!','Every single one right!','Wow, not one mistake!','Lovely, start to finish!'],
  small:['So close!','Ooh, nearly!','Just a hair off!','An easy one to miss','Almost!'],
- wrong:['Not quite. You’ll get it!','Ooh, not this one','Good try!','A great one to learn!','An easy one to mix up','Let’s look at this one!','You’ll know it next time!','Here’s one to practise!'],
+ wrong:['Not quite. You’ll get it!','Ooh, not this one','Good try!','A great one to learn!','An easy one to mix up','Let’s look at this one!','You’ll know it next time!','Here’s one to practice!'],
  big:['One worth learning!','A great one to work on!','Let’s get this one down!','Tricky, but so important!'],
  mixed:['So nearly perfect!','Mostly great!','Just one to work on!','Lovely hand, one slip','So close to clean!'],
  half:['Some great plays here!','You’re on your way!','A good start!','You’re getting there!'],
@@ -895,7 +918,7 @@ supportive:{
   half:['You got {r} right! Take a look at decision {k} first.','Decision {k} is the best one to learn from. Let’s start there.'],
   none:['Just look at decision {k} for now. That one helps the most.','No need to fix it all at once! Start with decision {k}.']}},
 dry:{
- right:['Correct. No notes','Right. The book nods','Right. Boring, and best','Correct. Nobody gasped','By the book. Literally','Right. The math is pleased','Correct. Do go on','Right. No speech needed','The chart approves','Right. How sensible','Correct','Right play'],
+ right:['Correct. No notes','Right. The book nods','Right. Boring, and best','Correct. Nobody gasped','By the book. Literally','Right. The math is pleased','Correct. Go on','Right. No speech needed','The chart approves','Right. How sensible','Correct','Right play'],
  close:['Right, by a whisker','Right. A photo finish','Correct. The math squinted','Right, by about a crumb'],
  lost:['Right play, rude cards','Correct. The cards disagreed','Right play, no justice','Right. Blame the shoe','Right play, wrong cards'],
  sur:['Right. A graceful exit','Correct. Know when to leave','Right. Half a bet saved','Right. Not every hand is a hero'],
@@ -994,7 +1017,7 @@ function tip(l){
 }
 const FV=x=>x===1?'A':x,NM={S:'Stand',T:'Hit',D:'Double',P:'Split',G:'Surrender'},DO={S:'Standing',T:'Hitting',D:'Doubling',P:'Splitting',G:'Surrender'};
 // Ikke en feil, men verdt å merke seg: vises når spilleren tok det nest beste av de to
-const mind=l=>`With these cards, ${DO[top1(l)].toLowerCase()} is a hair better. The rule of thumb on a 16 vs 10 is to stand if you hold a 4 or a 5, and otherwise hit. A few hands break it. You can practise it in Your mistakes.`;
+const mind=l=>`With these cards, ${DO[top1(l)].toLowerCase()} is a hair better. The rule of thumb on a 16 vs 10 is to stand if you hold a 4 or a 5, and otherwise hit. A few hands break it. You can practice it in Your mistakes.`;
 // Forklaringen når begge valg godtas
 function bothWhy(l){
   const o=l.o,g=Math.abs(o.S-o.T),n={},nm=(x,k)=>(k>1?['','','two','three','four','five','six','seven','eight'][k]+' ':x===8?'an ':x===1?'an ':'a ')+(x===1?'ace':x)+(k>1?'s':'');
@@ -1005,8 +1028,8 @@ function bothWhy(l){
 function deep(l,short){
   if(l.q)return `<p>${short}</p>`+(l.a===l.b?`<p class="tip"><b>Remember</b> ${tip(l)}</p>`:'');
   const pc=x=>Math.round(100*x),O=outcomes(l),t=sum(l.p),ace=l.p.includes(1),v=val(t,ace),soft=v!==t,E=engine(l.up,l.h17),out=[`<p>${short}</p>`],c=costOf(l),u=FV(l.up);
-  if(!good(l)){const T=tempting(l),n=100*c;if(T)out.push(`<h4>Why it is tempting to ${NM[l.a].toLowerCase()}</h4><p>${T}</p>`);
-    out.push(`<h4>What it costs</h4><p>Over 100 hands like this, ${{S:'standing',T:'hitting',D:'doubling',P:'splitting',G:'surrendering'}[l.a]} leaves you ${n<.5?'less than half a bet':n<1.05?'about 1 bet':'about '+(n<10?n.toFixed(1).replace('.0',''):Math.round(n))+' bets'} behind the right play.</p>`)}
+  if(!good(l)){const T=tempting(l);if(T)out.push(`<h4>Why it is tempting to ${NM[l.a].toLowerCase()}</h4><p>${T}</p>`);
+  }
   if(good(l))out.push(`<p class="tip"><b>Remember</b> ${tip(l)}</p>`); // etter en feil står regelen allerede over «Why?»
   out.push(`<h4>How often each play wins</h4><div class="wl">${Object.keys(l.o).sort((x,y)=>l.o[y]-l.o[x]).map(k=>k in O?(r=>`<div><b>${NM[k]}</b><span class="wb" role="img" aria-label="${NM[k]}: win ${pc(r[0])}%, push ${pc(r[1])}%, lose ${pc(r[2])}%"><i class="w" style="width:${100*r[0]}%"></i><i class="p" style="width:${100*r[1]}%"></i><i class="l" style="width:${100*r[2]}%"></i></span><em>${pc(r[0])}%</em></div>`)(O[k]):`<div><b>${NM[k]}</b><span class="wt">${k==='P'?'Two hands, two bets':'Always loses half a bet'}</span><em></em></div>`).join('')}</div><p class="kv"><i class="w"></i>Win <i class="p"></i>Push <i class="l"></i>Lose</p>${'D'in O?'<p class="sm">A double can win less often and still be better, because the bet is twice as big.</p>':''}`);
   if(l.b!=='P'&&'T'in l.o&&v<20){
@@ -1035,16 +1058,17 @@ const BOOKS=false,UNIT=1000,un=x=>(+(x/UNIT).toFixed(1)).toLocaleString('en-GB')
 const bk=(x,sg='')=>!BOOKS?`<data class="amt" value="${x/UNIT}">${sg}${un(x)}${sg?'':Math.abs(x)===UNIT?' unit':' units'}</data>`:`<data class="amt" value="${x}">${sg?`<span class="sg">${sg}</span>`:''}${BK}${typeof x==='number'?x.toLocaleString('en-GB'):x}<span class="sr"> Books</span></data>`,bkn=x=>bk(Math.abs(x),x>0?'+':x<0?'−':'');
 const LENS=[10,25,50],lenC=()=>LENS.includes(cfg.hands)?cfg.hands:10; // valgt lengde. Het cfg.len da valgene var 20, 50 og 100; påbegynte spill har sin egen i run.len
 let st={hands:0,dec:0,ok:0,net:0,loss:0},cfg={speed:900,h17:0,sum:false,bet:1000,hands:10,ins:false,snd:false,psnd:false,theme:'green',felt:'diamonds',ges:false,gh:false,tone:'normal',dh:10};
-let run=null,last=null,hist=[],view='home',cells=null,miss={},ans={},lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}; // camp: pågående Campaign; best: rekordene der; stash: hånden som venter i det andre spillet
+let tests=[],T10=null;let run=null,last=null,hist=[],view='home',cells=null,miss={},ans={},lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}; // camp: pågående Campaign; best: rekordene der; stash: hånden som venter i det andre spillet
 let kept0={},shoe={};let hs=[]; // de siste kjente utgavene av det lagrede, {w,s}, nyeste sist
 const know=(w,s)=>{hs=[...hs.filter(x=>x.w!==w),{w,s:clone(s)}].slice(-5)};
 let doc=null,syncing=false,again=false,seen='',loading=false,retry=0;
 let base=null,pend=null,rst=0,rt=0; // synkronisering: sist kjente felles tilstand, skriving underveis, tid for siste nullstilling og siste endring av spillet
-const DEF={st:{...st},cfg:{...cfg},run:null,last:null,camp:null,best:{n:0,peak:0},hist:[],cells:{},miss:{},ans:{},rst:0,rt:0,lt:0,ct:0},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8); // pågående spill, siste ferdige spill, tidligere spill
-try{const s=JSON.parse(localStorage.getItem('bj1')||'{}');Object.assign(st,s.st);Object.assign(cfg,s.cfg);run=s.run||null;last=s.last||null;hist=s.hist||[];cells=s.cells||null;miss=s.miss||{};ans=s.ans||{};base=s.base||null;pend=s.pend||null;hs=s.hs||[];rst=s.rst||0;rt=s.rt||0;lt=s.lt||0;camp=s.camp||null;ct=s.ct||0;best=s.best||best;kept0=s.kept||{};shoe=s.shoe||{};if(run&&!run.id)run.id=uid()}catch(e){}
-const clone=x=>JSON.parse(JSON.stringify(x)),state=()=>clone({st,cfg,run,last,camp,best,hist,cells,miss,ans,rst,rt,lt,ct});
+const DEF={st:{...st},cfg:{...cfg},run:null,last:null,camp:null,best:{n:0,peak:0},hist:[],tests:[],cells:{},miss:{},ans:{},rst:0,rt:0,lt:0,ct:0},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8); // pågående spill, siste ferdige spill, tidligere spill
+try{const s=JSON.parse(localStorage.getItem('bj1')||'{}');Object.assign(st,s.st);Object.assign(cfg,s.cfg);run=s.run||null;last=s.last||null;hist=s.hist||[];tests=s.tests||[];cells=s.cells||null;miss=s.miss||{};ans=s.ans||{};base=s.base||null;pend=s.pend||null;hs=s.hs||[];rst=s.rst||0;rt=s.rt||0;lt=s.lt||0;camp=s.camp||null;ct=s.ct||0;best=s.best||best;kept0=s.kept||{};shoe=s.shoe||{};if(run&&!run.id)run.id=uid()}catch(e){}
+const last20=a=>{const c=a.slice(-20),b=a.reduce((m,x)=>m&&m.s>=x.s?m:x,null);return !b||c.some(x=>x.s>=b.s)?c:[b,...c]};
+const clone=x=>JSON.parse(JSON.stringify(x)),state=()=>clone({st,cfg,run,last,camp,best,hist,tests,cells,miss,ans,rst,rt,lt,ct});
 const ZEN={id:'zen',n:0,net:0},zen=()=>active==='zen'; // Zen: bare kortene. Ingenting telles, lagres eller vurderes
-const slot=m=>m==='camp'?camp:m==='zen'?ZEN:run,mute=()=>active==='camp'||zen(); // mute: ingen fasit underveis
+const slot=m=>m==='camp'?camp:m==='zen'?ZEN:run,mute=()=>active==='camp'||zen()||tst(),tst=()=>active==='drill'&&G?.cat==='test'; // mute: ingen fasit underveis
 // Books finnes bare i Campaign: det starter med START, og saldoen er START pluss resultatet
 const START=BOOKS?1e5:10*UNIT,MINB=BOOKS?100:UNIT,MAXB=1e4,cash=()=>active==='camp',fraS=r=>!r?START:r.un?10*UNIT:1e5,bal=r=>fraS(r)+(r?r.net:0),cap=()=>Math.min(MAXB,Math.floor(bal(A())/10)*10);
 const betNow=()=>!BOOKS?UNIT:Math.min(cfg.bet>=MINB?cfg.bet:1000,cap()),free=()=>bal(A())-G.hands.reduce((x,h)=>x+h.bet,0)-(G.ins==='F'?G.bet/2:0);
@@ -1053,7 +1077,8 @@ const A=()=>slot(active); // spillet som er i gang på bordet
 // Hånden som ikke er ferdig, ligger bare på denne enheten: kortene før valget, og valget (do) hvis det er tatt. Da kan den spilles videre likt etter en omstart
 let kept=kept0;
 const keep=x=>{if(G.drill)return;const r=A();kept[active]=x&&r?{id:r.id,n:r.n,...x}:null;persist()},snap=()=>clone({...G,deck:G.deck.slice(-90),nd:G.deck.length});
-const persist=()=>{for(const m in kept)if(kept[m]&&(kept[m].id!==slot(m)?.id||kept[m].n!==slot(m).n)){kept[m]=null;delete shoe[m]}try{localStorage.setItem('bj1',JSON.stringify({...state(),base,pend,hs,kept,shoe}))}catch(e){}},save=()=>{persist();bbSave()};
+let nosave=false; // sant når enheten ikke tar imot lagringen, for eksempel når den er full
+const persist=()=>{for(const m in kept)if(kept[m]&&(kept[m].id!==slot(m)?.id||kept[m].n!==slot(m).n)){kept[m]=null;delete shoe[m]}try{localStorage.setItem('bj1',JSON.stringify({...state(),base,pend,hs,kept,shoe}));nosave=false}catch(e){nosave=true}},save=()=>{persist();bbSave()};
 let G=null,busy=false;
 const pt=c=>Math.min(c.r,10),tot=cs=>{const t=cs.reduce((s,c)=>s+pt(c),0);return{v:val(t,cs.some(c=>c.r===1)),soft:val(t,cs.some(c=>c.r===1))!==t}};
 const isBJ=cs=>cs.length===2&&tot(cs).v===21;
@@ -1063,6 +1088,13 @@ function first21(){
   const H=G.hands.filter(h=>!h.sur&&tot(h.c).v===21&&(G.hands.length>1||h.depth||h.c.length>2));if(!H.length)return;
   cfg.bj21=1;G.n21=H.some(h=>h.c.length===2)?2:1;
 }
+// Nye spillere får forklart double, split og surrender, ett ord per hånd, første gang det er med i svaret. cfg.w3 husker hvilke som er vist, og synkes med innstillingene
+const WORD={D:['Double','You double your bet and get exactly one more card.'],P:['Split','Two cards of the same value become two hands, each with its own bet.'],G:['Surrender','You give up the hand and lose only half your bet.']};
+function firstWord(){
+  if(mute()||G.n21||G.cat==='talk')return;const had=cfg.w3||'';if(had.length>2||!had&&st.hands>40)return;
+  const L=G.log.filter(l=>!l.q),w=[...L.map(l=>l.a),...L.map(l=>l.b)].find(a=>WORD[a]&&!had.includes(a));if(w){cfg.w3=had+w;G.w3=w}
+}
+const noteW=()=>!G.w3?'':`<div class="n21"><h3>${WORD[G.w3][0]}</h3><p>${WORD[G.w3][1]}</p></div>`;
 const note21=()=>!G.n21?'':`<div class="n21"><h3>21, but not blackjack</h3><p>Blackjack is an ace and a ten-value card as your first two cards. It pays 3 to 2 and beats any other 21. A win with any other 21 pays 1 to 1.${G.n21===2?' After a split, an ace and a ten-value card count as 21, not blackjack.':''}</p></div>`;
 const sumTxt=cs=>{const x=tot(cs);return (x.soft&&x.v<21?'soft ':'')+x.v};
 const sumH=(cs,who)=>`<span class="sum" role="img" aria-label="${who} ${sumTxt(cs)}">${(t=>t[0].toUpperCase()+t.slice(1))(sumTxt(cs))}</span>`;
@@ -1120,8 +1152,9 @@ function draw(fresh){
   $('hands').innerHTML=G.hands.map((h,i)=>`<div class="hand ${i===on?'on'+(sw>=0?' sw':''):i===sw?'was':''}" role="group" aria-label="${G.hands.length>1?`Hand ${i+1} of ${G.hands.length}${i===on?', playing':''}`:'Your hand'}"><div class="cards ${h.c.length>5?'long':''}">${h.c.map((c,j,{length:n})=>{const side=j===2&&h.bet>G.bet;return cardH(c,(fresh===i&&j===n-1?'new':'')+(side?' side':''),j,h.bet>G.bet?1:n-1)}).join('')}</div><div class="lab">${(over||cfg.sum)&&h.c.length?sumH(h.c,'You have'):''}${chips(h)}${h.res?` <b>${h.res}</b>`:h.bet>G.bet?' <span>Doubled</span>':''}</div></div>`).join('');
   if(G.phase==='bet')$('hands').innerHTML=`<div class="hand"><div class="cards"></div><div class="lab">${chips({})}</div></div>`;
 }
+const per100=c=>(n=>n<.5?'less than half a bet':n<1.05?'about 1 bet':`about ${n<10?n.toFixed(1).replace('.0',''):Math.round(n)} bets`)(100*c),bets=x=>!x?0:x<.05?'&lt;0.1':x.toFixed(1),lost=c=>c<.05?'under 0.1 bets':c.toFixed(1)+' bets';
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–',cnt=(n,a,b)=>n+' '+(n===1?a:b),dec3=x=>x.toFixed(3),loss3=x=>x>0&&x<.001?'less than 0.001':dec3(x);
-function stats(){if(view==='play'&&G?.intro){$('stats').innerHTML='<span><b>Your first hand</b></span>';return}if(view==='play'&&G&&G.drill)$('stats').innerHTML=[G.cat?['Hand',Math.min(dn(),G.sess.n+(G.phase==='done'?0:1))+(noLim()?'':' of '+dn())]:['Left',left()],['Correct',G.sess.ok+' of '+(G.sess.dec??G.sess.n)]].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join('');else $('stats').innerHTML=view!=='play'||!A()&&!last?'':(r=>[['Hand',(h=>r.camp?h.toLocaleString('en-GB'):Math.min(lenOf(r),h)+' of '+lenOf(r))(r.n+((G?G.phase!=='done':cash())?1:0))],...(mute()?[]:[['Correct',pct(r.ok,r.dec)]]),...(cash()?[BOOKS?['Bankroll',bk(bal(r))]:['Units',un(bal(r))]]:[])].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join(''))(A()||last)}
+function stats(){if(view==='play'&&G?.intro){$('stats').innerHTML='<span><b>Your first hand</b></span>';return}if(view==='play'&&G&&G.drill)$('stats').innerHTML=[G.cat?['Hand',Math.min(dn(),G.sess.n+(G.phase==='done'?0:1))+(noLim()?'':' of '+dn())]:['Left',left()],...(tst()?[]:[['Correct',G.sess.ok+' of '+(G.sess.dec??G.sess.n)]])].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join('');else $('stats').innerHTML=view!=='play'||!A()&&!last?'':(r=>[['Hand',(h=>r.camp?h.toLocaleString('en-GB'):Math.min(lenOf(r),h)+' of '+lenOf(r))(r.n+((G?G.phase!=='done':cash())?1:0))],...(mute()?[]:[['Correct',pct(r.ok,r.dec)]]),...(cash()?[BOOKS?['Bankroll',bk(bal(r))]:['Units',un(bal(r))]]:[])].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join(''))(A()||last)}
 const msg=t=>{$('msg').innerHTML=t;$('msg').classList.toggle('quiet',zen()&&!/checks for|can’t/i.test(t))}; // i Zen er teksten usynlig, men leses fortsatt av skjermlesere
 // Kortene, lest opp av skjermlesere sammen med teksten på bordet. Summen er med når den er valgt, og alltid når hånden er ferdig
 const say1=c=>({1:'ace',11:'jack',12:'queen',13:'king'})[c.r]||c.r,sayC=(cs,t)=>cs.map(say1).join(', ')+(t?'. Total '+sumTxt(cs):'');
@@ -1143,7 +1176,9 @@ function betUI(){
 // Tomt bord før første hånd, så innsatsen kan velges først
 function table(){busy=false;G={deck:[],dealer:[],hands:[],bet:betNow(),cur:0,log:[],phase:'bet',h17:cfg.h17,money:true};$('fb').hidden=true;draw();lay();bar();stats();const m=refill();if(m)riffle();msg(m?'New shuffle. Place your bet':'Place your bet')}
 // Håndbevegelser. Valget følger med til andre enheter, men virker bare der fingeren er hovedpekeren
-const TOUCH=matchMedia('(hover:none) and (pointer:coarse)').matches,ges=()=>TOUCH&&!!cfg.ges&&!G?.intro,GH={T:'Tap: hit',S:'Swipe: stand',D:'Two fingers: double',G:'Up: surrender',P:'Spread: split'};
+// Tekststørrelsen på iPhone: -apple-system-body er 17 px på standard og vokser med valget under Skjerm og tekststørrelse. Andre steder er den ukjent, og alt er som før
+const textSize=()=>{let z=1;const e=document.createElement('i');e.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden';if(e.style.font&&matchMedia('(pointer:coarse)').matches){document.body.append(e);z=parseFloat(getComputedStyle(e).fontSize)/17;e.remove()}z=Math.max(1,Math.min(2,z||1));if(z<1.05)z=1;const R=document.documentElement;R.style.setProperty('--tz',z);z>1?R.dataset.tz=z>1.45?'xl':'l':delete R.dataset.tz};textSize();addEventListener('visibilitychange',textSize);
+const TOUCH=matchMedia('(hover:none) and (pointer:coarse)').matches,ges=()=>TOUCH&&!!cfg.ges&&!G?.intro,GH={T:'Tap: hit',S:'Swipe: stand',D:'Double tap or two fingers: double',G:'Up: surrender',P:'Spread: split'};
 document.documentElement.classList.toggle('touch',TOUCH);
 function bar(hit){
   const turn=ges()&&!!G&&G.phase==='play'&&!G.q;document.body.classList.toggle('ges',ges());document.body.classList.toggle('gturn',turn);document.body.style.setProperty('--gb',BOOKS&&cash()&&!G?.drill?'124px':'68px');
@@ -1276,7 +1311,7 @@ function ask(){busy=false;keep({G:snap()});draw();lay();msg(G.q==='E'?'You have 
 async function act(a){
   if(busy||!G||G.phase!=='play'||G.intro&&a!==HINT[G.log.length][0])return;
   const o=opts();if(!(a in o))return;grip();busy=true;keep({G:snap(),do:a});
-  const h=G.hands[G.cur],B=strictBest(o),f=!G.q&&!G.drill&&mix16(pt(G.dealer[0]),h.c.map(pt)),b=f?a:B,lim=!G.q&&short()&&'DP'.includes(strictBest(solveExact(pt(G.dealer[0]),G.h17,h.c.map(pt),dep(h))));
+  const h=G.hands[G.cur],B=strictBest(o),f=!G.q&&(!G.drill||tst())&&mix16(pt(G.dealer[0]),h.c.map(pt)),b=f?a:B,lim=!G.q&&short()&&'DP'.includes(strictBest(solveExact(pt(G.dealer[0]),G.h17,h.c.map(pt),dep(h))));
   G.log.push({...(G.q?{q:G.q}:{}),...(lim?{lim:1}:{}),...(f?{f:1}:{}),...(f&&a!==B?{x:B}:{}),p:h.c.map(pt),d:dep(h),t:sumTxt(h.c),cards:h.c.map(c=>face(c.r)).join(', '),pair:'P'in o,o,a,b,i:G.cur+1});
   if(G.q){const l=G.log[0];G.q='';G.ins=a==='J'?l.q:'';bar();msg(a==='J'?`You ${INS[l.q].past}`:'You declined');await wait(cfg.speed*.7);return peek()}
   bar(a==='T');msg('You chose to '+VERB[a]);
@@ -1320,7 +1355,7 @@ function over(m,now=Date.now()){
 function endGame(m){
   const S=m==='drill'&&G?.drill?G.sess:null,c=G?.cat,r=slot(m);
   if(active===m){ep++;busy=false;G=null}stash[m]=null;
-  if(m==='drill'){leave();if(S?.n)result(c,S);return}
+  if(m==='drill'){if(c==='test')T10=null;leave();if(S?.n)result(c,S);return}
   if(r.n){r.end=1;over(m);save();return show('sum')}
   if(m==='camp'){camp=null;ct=Date.now()}else{run=null;rt=Date.now()}
   save();if(view==='play')leave();else if(m==='camp')toModes();else show('home');
@@ -1356,13 +1391,13 @@ async function finish(){
     else if(v<d)x=-h.bet,t='Lost';else x=0,t='Push';
     h.res=t+(x&&G.money?' '+bkn(x):'');h.x=x;h.nat=nat&&!dbj?1:0;net+=x}
   const hn=net,side=G.ins==='F'?(dbj?G.bet:-G.bet/2):0;net+=side; // forsikringen gjøres opp for seg
-  G.net=net;G.phase='done';busy=false;if(!G.drill)shoe[active]={id:A().id,k:DKS(G.h17),d:enc(G.deck)};if(G.intro)return introDone();first21();if(G.drill)return drilled();if(zen())return zenDone(net);
+  G.net=net;G.phase='done';busy=false;if(!G.drill)shoe[active]={id:A().id,k:DKS(G.h17),d:enc(G.deck)};if(G.intro)return introDone();first21();firstWord();if(G.drill)return drilled();if(zen())return zenDone(net);
   const won=G.money?net:0;
   const run_=A(),C=active==='camp',now=Date.now();
   for(const r of [st,run_]){r.net+=won;for(const l of G.log){r.dec++;if(l.a===l.b)r.ok++;r.loss+=l.o[l.b]-l.o[l.a]}}
   const q=run_.rs=run_.rs||{n:0,r:0,e:0};q.n++;q.r+=net/G.bet;q.e+=EDGE[G.h17]; // resultat og forventning i innsatser
   kept[active]=null;st.hands++;run_.n++;if(C)ct=now;else rt=now;run_[hn>0?'w':hn<0?'l':'u']++;if(G.money)run_.cash=1;
-  if(C)camp.peak=Math.max(camp.peak||fraS(camp),bal(camp));
+  if(C){camp.peak=Math.max(camp.peak||fraS(camp),bal(camp));if(camp.n===1)camp.g=[],camp.gs=1;if(camp.g&&camp.n%camp.gs===0){camp.g.push(Math.round(bal(camp)/UNIT*10));if(camp.g.length>=120){camp.g=camp.g.filter((_,i)=>i%2);camp.gs*=2}}}
   for(const l of G.log){const o=Object.values(l.o).sort((x,y)=>y-x),e={...(l.q?{q:l.q}:{}),...(l.lim?{lim:1}:{}),...(l.f?{f:1}:{}),...(l.x?{x:l.x}:{}),p:l.p,d:l.d,up:pt(G.dealer[0]),h17:G.h17,a:l.a,b:l.b,c:l.o[l.b]-l.o[l.a],m:o[0]-o[1]};
     if(G.money)run_.cost=(run_.cost||0)+e.c*G.bet;
     if(C)tally(e);else{run_.log.push(e);rec(e)}}
@@ -1396,8 +1431,8 @@ function feedback(){
   if(!L.length){if(innerWidth<960)$('fb').hidden=true;$('fb').innerHTML=`<h2>No decision</h2><p>${isBJ(G.dealer)?(isBJ(G.hands[0].c)?'You and the dealer both had blackjack.':'The dealer had blackjack, so there was nothing to decide.'):'You had blackjack.'}</p>`;return}
   $('fb').innerHTML=`<div class="fbh"><h2>${said().h}</h2><button id="grab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div><div class="fbb">${G.note?`<p class="ph${G.intro||G.cat==='talk'?' vis':''}">${G.note}</p>`:''}`+
   (!bad.length&&L.length>1?`<p class="ok ln">${factLine(L)}</p>`:L.length>1?`<p class="ln"><b>${factLine(L)}</b></p>`:'')+(said().l?`<p class="ln">${said().l}</p>`:'')+
-  (t=>t&&`<p>${t}</p>`)(`${bad.length?(c=>`It cost you ${loss3(c)} in EV${G.money&&c*G.bet>=.005?`, or ${bk(c*G.bet>=10?Math.round(c*G.bet):(c*G.bet).toFixed(2))} on average`:''}.`)(bad.reduce((s,l)=>s+l.o[l.b]-l.o[l.a],0)):''}${isBJ(G.dealer)&&!G.hole?' The dealer had blackjack.':''}`.trim())+
-  note21()+decisions(L,up)+'<p class="note" style="margin-top:14px">EV is your average result in bets.</p></div>';lay();
+  (t=>t&&`<p>${t}</p>`)(`${bad.length?(c=>`It cost you ${loss3(c)} in EV, ${per100(c)} per 100 hands like this.`)(bad.reduce((s,l)=>s+l.o[l.b]-l.o[l.a],0)):''}${isBJ(G.dealer)&&!G.hole?' The dealer had blackjack.':''}`.trim())+
+  note21()+noteW()+decisions(L,up)+'<p class="note" style="margin-top:14px">EV is your average result in bets.</p></div>';lay();
 }
 // Situasjoner og huskeregler
 const UPS=[2,3,4,5,6,7,8,9,10,1],F=x=>x===1?'A':x,PAST={S:'stood',T:'hit',D:'doubled',P:'split',G:'surrendered'};
@@ -1446,6 +1481,7 @@ const GAPS=[1,7,21,60,150,365];
 const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4-18e6)/864e5),due=m=>!(m.n>day());
 const EDGE=[-.0028,-.0048,-.0043,-.0063,-.0036,-.0057,-.005,-.0072,-.0026,-.0046,-.004,-.0061,-.0034,-.0055,-.0048,-.0069,-.0022,-.0041,-.0036,-.0055,-.0028,-.0049,-.0042,-.0063]; // snittet per hånd med feilfritt spill, dealeren står/trekker på myk 17: simulert med eksakt fasit, 500 millioner hender per regelsett, med resplitting av ess
 const SWING=1.14; // standardavvik per hånd, fra den samme simuleringen
+const edge=r=>{if(!r.dec||!r.rs||!r.rs.n||r.rs.n!==r.n)return null;const p=-r.rs.e/r.n,f=x=>(100*x).toFixed(1)+'%';return[f(p+r.loss/r.n),f(p)]},per=e=>(n=>n>0?`Playing like this loses about ${n} ${n===1?'bet':'bets'} per 100 hands on average.`:'Playing like this breaks even on average.')(+parseFloat(e).toFixed(1));
 function luck(r){
   if(!r.rs||r.rs.n!==r.n)return ''; // spill startet før dette ble målt
   const x=r.rs.r,e=r.rs.e-r.loss,l=x-e,a=v=>Math.abs(v).toFixed(1),f=v=>num(+v.toFixed(1),1);
@@ -1469,7 +1505,8 @@ const rnd=n=>Math.random()*n|0;
 let prev='';
 // Øvelser: spilleren velger en type hender og får dn() av dem
 // n = antall hender, bag = hendene, end = det som skjer etterpå. fixed: kortene er alt valgt
-const NEW={talk:{n:8,fixed:1,bag:()=>talkBag(),end:x=>talkEnd(x)},
+const NEW={test:{n:10,bag:()=>{const pick=(a,n)=>mix([...a]).slice(0,n);let o;do o=[...pick([9,10,11],1).map(t=>[2,t-2]),...pick([12,13,14,15,16],3).map(t=>[10,t-10]),...pick([2,3,4,5,6,7,8],3).map(x=>[1,x]),...pick(UPS,3).map(x=>[x,x])].map(p=>({p,up:UPS[rnd(10)]}));while(UPS.some(u=>o.filter(x=>x.up===u).length>2));return mix(o)}},
+  talk:{n:8,fixed:1,bag:()=>talkBag(),end:x=>talkEnd(x)},
   blank:{n:10,bag:()=>{const o=[],all=[];for(const id in cellP)for(const up of UPS){const x={p:cellP[id],up};all.push(x);if(ink(id+'|'+up).n<3)o.push(x)}return mix(o.length?o:all)},end:()=>{sg2(1);if(PG===2)bokMap();else page('chart')}}},
   // Valgt antall ligger i cfg.dh, 0 = No limit. En drill beholder det den startet med (sess.len); de fra før valget fantes, har 20
   DHS=[10,25,50,0],dhC=()=>DHS.includes(cfg.dh)?cfg.dh:10,
@@ -1497,21 +1534,27 @@ function bag16(){
   do mix(b);while(b.some((p,i)=>b.slice(i+1,i+4).some(q=>q+''===p+''))); // samme hånd aldri tett på hverandre
   return b.map(p=>({p:order(p),up:10}));
 }
+const OLD=60*864e5; // blekk eldre enn dette tas opp igjen før blyanten
 function spots(cat){
   if(cat==='s16')return bag16();if(NEW[cat])return NEW[cat].bag();
   const out=[];
-  ROWS.forEach(([,rs],i)=>rs.forEach(([,p])=>UPS.forEach(up=>{const o=solve(up,cfg.h17,p);if(i<2)delete o.P;
+  ROWS.forEach(([,rs],i)=>rs.forEach(([,p,id])=>UPS.forEach(up=>{const o=solve(up,cfg.h17,p);if(i<2)delete o.P;
     const b=bestOf(o),v=Object.values(o).sort((x,y)=>y-x),x={g:'HSP'[i],t:p[0]+p[1],o,b,m:v[0]-v[1],n:Math.max(...Object.keys(o).filter(k=>k!=='G').map(k=>o[k]))};
-    if(CATS[cat][2](x))out.push({p,up})})));
-  return mix(out);
+    if(CATS[cat][2](x))out.push({p,up,k:(k=>k.n===3&&k.a.length&&Date.now()-parseInt(k.a[k.a.length-1].slice(0,8),36)>OLD?.5:k.n)(ink(id+'|'+up))})})));
+  return mix(out).sort((a,b)=>b.k-a.k); // tas fra slutten: først det som ikke er skrevet i boka
 }
 const dlg=h=>{const f=document.activeElement?.id;$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();else if(/^x[01]$/.test(f))$(f)?.focus({preventScroll:true});$('dlg').scrollTop=0;$('dlx').onclick=()=>$('dlg').close()};
 const seg=n=>{document.body.dataset.seg=n;[...$('seg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};[...$('seg').children].forEach((b,i)=>b.onclick=()=>seg(i));seg(0);
 const sg2=n=>{document.body.dataset.sg2=n;[...$('sg2').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};[...$('sg2').children].forEach((b,i)=>b.onclick=()=>sg2(i));sg2(0);
 function picks(){
-  $('dlist').innerHTML=`<button id="dr" ${left()?'':'disabled'}>Your mistakes<small>${left()?cnt(left(),'spot','spots')+' to practise':'None right now'}</small></button>${Object.keys(CATS).filter(k=>k!=='sur'||!NOG(cfg.h17)).map(k=>`<button data-c="${k}">${CATS[k][0]}<small>${CATS[k][1]}</small></button>${k==='talk'?`<fieldset id="dhs"><legend class="sr">Hands per drill</legend><b aria-hidden="true">Hands</b>${DHS.map(n=>`<label><input type="radio" name="dhs" value="${n}" ${n===dhC()?'checked':''}><span>${n||'No limit'}</span></label>`).join('')}</fieldset>`:''}`).join('')}`;
-  $('dhs').onchange=e=>{cfg.dh=+e.target.value;save()};
-  $('dr').onclick=()=>drill();$('dlist').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>startDrill(b.dataset.c));
+  $('dlist').innerHTML=`<button id="dr" ${left()?'':'disabled'}>Your mistakes<small>${left()?cnt(left(),'spot','spots')+' to practice':'None right now'}</small></button>${Object.keys(CATS).filter(k=>k!=='close'&&(k!=='sur'||!NOG(cfg.h17))).map(k=>`<button data-c="${k}">${CATS[k][0]}<small>${CATS[k][1]}</small></button>`).join('')}`;
+  $('dr').onclick=()=>drill();$('dlist').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>NEW[b.dataset.c]?startDrill(b.dataset.c):askHands(b.dataset.c));
+}
+// Etter valg av drill: hvor mange hender. Sist valgte er uthevet, og et trykk starter
+function askHands(c){
+  dlg(`<h2 id="dlh">${CATS[c][0]}</h2><p>How many hands?</p><div class="hmp">${DHS.map(n=>`<button data-n="${n}"${n===dhC()?' class="on" autofocus':''}>${n||'No limit'}</button>`).join('')}</div><button class="alt" id="dlx">Cancel</button>`);
+  $('dlg').querySelector('.hmp .on').focus({preventScroll:true});
+  $('dlg').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{cfg.dh=+b.dataset.n;save();startDrill(c)});
 }
 function startDrill(c){$('dlg').close();switchTo('drill');G=null;c?drill(c):drill()}
 // Kort oppsummering etter en drill: antall riktige, hendene man bommet på (dyrest først, like slått sammen), og Again
@@ -1522,17 +1565,35 @@ function drillSum(c,x,h,t){
   dlg(`<h2 id="dlh">${h}</h2><p>${t}</p>${B.length?`<h3 class="dsh">Hands you missed</h3><ul class="dsb">${B.map(b=>`<li><b>${b.k}</b><small>${b.w}</small>${b.n>1?`<i>${b.n} times</i>`:''}</li>`).join('')}</ul>`:''}<div class="acts dsa">${again?'<button class="alt" id="dla">Again</button>':''}<button class="alt" id="dlx">Done</button></div>`);
   if(again)$('dla').onclick=()=>startDrill(c);
 }
-function result(c,x){if(c==='talk')return talkEnd(x);if(c==='blank')NEW.blank.end();
+const lossH=h=>h.reduce((s,l)=>s+(l.a===l.b?0:l.o[l.b]-l.o[l.a]),0),ptsH=h=>h.every(l=>l.a===l.b)?10:Math.max(0,9-Math.floor(lossH(h)/.02+1e-9));
+function testSum(x){
+  T10=null;const H=x.hs||[],P=H.map(ptsH),full10=H.length===NEW.test.n,sc=P.reduce((a,b)=>a+b,0),old=tests.length?Math.max(...tests.map(t=>t.s)):-1,all=H.flat(),n={};
+  if(full10){tests=last20([...tests,{t:Date.now(),s:sc}]);save()}
+  for(const l of all){const k=n[spot(l).k]=n[spot(l).k]||[0,0];k[1]++;if(l.a===l.b)k[0]++}
+  const bar=(k,[a,b])=>`<div class="tsr"><span>${k}</span><div><i style="width:${100*a/b}%"></i></div><b>${a} of ${b}</b></div>`;
+  home();seg(0);dlg(`<h2 id="dlh" class="${full10?'tsh':''}">${full10?`<small>Your score</small>${sc}<span> of 100</span>`:`You stopped after ${cnt(H.length,'hand','hands')}`}</h2>
+  <p class="tsp">${!full10?'You need all ten hands to get a score.':sc===100?'Flawless. Every play was right.':old<0?'Your first score.':sc>old?`A new best. It was ${old}.`:sc===old?'The same as your best.':`Your best is ${old}.`}</p>
+  <div class="tsn">${[[`${x.ok} of ${x.dec}`,'correct plays'],[`${P.filter(p=>p===10).length} of ${H.length}`,'flawless hands'],[bets(H.reduce((s,h)=>s+lossH(h),0))+' bets','EV lost to mistakes']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+  ${['Hard hands','Soft hands','Pairs'].filter(k=>n[k]).map(k=>bar(k,n[k])).join('')}
+  <h3 class="dsh">Hand by hand</h3><ol class="tsl">${H.map((h,i)=>`<li><b>${missT(h[0])}</b><i class="${P[i]===10?'':P[i]<5?'p0':'p5'}">${P[i]}<span class="sr"> points</span></i>${h.filter(l=>l.a!==l.b).map(l=>`<small>${l===h[0]?'':missT(l)+': '}You ${PAST[l.a]}. The right play was to ${vb(l,l.b)}.<br>${tip(l)}</small>`).join('')}</li>`).join('')}</ol>
+  <details><summary>How the score works</summary><p>Every hand is worth 10 points. You get all 10 when every play in it is right. A mistake takes off points by how much it costs: a play that is almost as good as the best one still gives 9, and one that costs 0.18 bets or more gives 0. Winning or losing the hand does not matter.</p></details>
+  <div class="acts dsa"><button class="alt" id="dla">Play again</button><button class="alt" id="dlx">Done</button></div>`);
+  $('dla').onclick=()=>startDrill('test');
+}
+// Fortsett testen der den var. Er hånden borte fra bordet, deles den samme ut på nytt
+function goTest(){if((active==='drill'?G:stash.drill)?.cat==='test')resume('drill');else if(T10){switchTo('drill');G=null;drill('test')}else startDrill('test')}
+function result(c,x){if(c==='test')return testSum(x);if(c==='talk')return talkEnd(x);if(c==='blank')NEW.blank.end();
   const all=x.ok===x.dec;
-  drillSum(c,x,`${x.ok} of ${x.dec} plays correct`,`${c==='blank'?'Your book':c?CATS[c][0]:'Your mistakes'}. ${all?'No mistakes.':c?'The ones you missed are saved in Your mistakes.':''}${c?'':left()?` ${cnt(left(),'spot','spots')} left to practise.`:' That was all for now.'}`.replace(/  +/g,' '));
+  drillSum(c,x,`${x.ok} of ${x.dec} plays correct`,`${c==='blank'?'Your book':c?CATS[c][0]:'Your mistakes'}. ${all?'No mistakes.':c?'The ones you missed are saved in Your mistakes.':''}${c?'':left()?` ${cnt(left(),'spot','spots')} left to practice.`:' That was all for now.'}`.replace(/  +/g,' '));
 }
 function drill(cat=''){
   if(active!=='drill'||!G||(G.cat||'')!==cat){switchTo('drill');G=null;prev=''}
-  const sess=G&&G.drill?G.sess:{n:0,ok:0,dec:0,len:dhC()},ks=Object.keys(miss),pool=ks.filter(k=>k!==prev&&due(miss[k])&&fits(k));let p,d,up;
+  const sess=G&&G.drill?G.sess:cat==='test'&&T10||{n:0,ok:0,dec:0,len:dhC()},ks=Object.keys(miss),pool=ks.filter(k=>k!==prev&&due(miss[k])&&fits(k));let p,d,up;
+  if(cat==='test')T10=sess;
   if(cat){
     if(!sess.bag){sess.bag=spots(cat);sess.again=[];if(cat==='talk')sess.tq=[...sess.bag].reverse()}
     const i=sess.again.findIndex(x=>x.at<=sess.n);
-    if(i>=0)({p,up}=sess.again.splice(i,1)[0]);else{if(!sess.bag.length){const B=sess.bag=spots(cat),z=B.length-1,w=G?.log[0],id=x=>[...x.p].sort()+'|'+x.up;if(z&&w&&id(B[z])===id({p:w.p,up:pt(G.dealer[0])}))[B[0],B[z]]=[B[z],B[0]]}({p,up}=sess.bag.pop())}
+    if(i>=0)({p,up}=sess.again.splice(i,1)[0]);else{if(cat!=='test'&&!sess.bag.length){const B=sess.bag=spots(cat),z=B.length-1,w=G?.log[0],id=x=>[...x.p].sort()+'|'+x.up;if(z&&w&&id(B[z])===id({p:w.p,up:pt(G.dealer[0])}))[B[0],B[z]]=[B[z],B[0]]}({p,up}=cat==='test'?sess.bag[sess.n]:sess.len&&sess.len-sess.n<3&&sess.bag[0].k===3?sess.bag.shift():sess.bag.pop())} // de to siste er noe man kan
     d=0;
   }else if(pool.length){const m=miss[pool[rnd(pool.length)]];({p,d,up}=m);if(mix16(up,p)&&m.s)p=[[10,5,1],[9,5,2],[8,5,3],[10,3,3],[9,6,1],[8,6,2]][rnd(6)];
     const t=p[0]+p[1];if(p.length===2&&p[0]!==p[1]&&!p.includes(1)){const o=[];for(let x=2;x<=10;x++)if(t-x>1&&t-x<=10&&t-x!==x)o.push(x);const x=o[rnd(o.length)];p=[x,t-x]}}
@@ -1558,7 +1619,7 @@ $('table').addEventListener('click',()=>{if(zen()&&view==='play'&&!busy&&G&&G.ph
 async function drilled(){
   // Det første valget er det som øves på. Resten av hånden teller med i treffprosenten, kartet og Trouble Hands
   const ks=G.log.map(l=>rec({...l,up:pt(G.dealer[0]),h17:G.h17},!G.cat)),k=ks[0],l=G.log[0],ok=l.a===l.b,all=G.log.every(l=>l.a===l.b),S=G.sess;prev=k;
-  S.dec=(S.dec??S.n)+G.log.length;S.ok+=G.log.filter(l=>l.a===l.b).length;S.n++;S.bad=[...(S.bad||[]),...G.log.map(full).filter(l=>l.a!==l.b).map(l=>({k:missT(l),w:`You ${l.q?INS[l.q].past:PAST[l.a]}. The right play was to ${vb(l,l.b)}.`,c:l.o?l.o[l.b]-l.o[l.a]:0}))];if(G.cat==='talk')(S.r=S.r||[]).push({a:l.a,ok});if(!ok&&G.cat&&!NEW[G.cat])S.again.push({p:l.p,up:pt(G.dealer[0]),at:S.n+3});save();
+  S.dec=(S.dec??S.n)+G.log.length;S.ok+=G.log.filter(l=>l.a===l.b).length;S.n++;S.bad=[...(S.bad||[]),...G.log.map(full).filter(l=>l.a!==l.b).map(l=>({k:missT(l),w:`You ${l.q?INS[l.q].past:PAST[l.a]}. The right play was to ${vb(l,l.b)}.`,c:l.o?l.o[l.b]-l.o[l.a]:0}))];if(tst()){(S.hs=S.hs||[]).push(G.log.map(full));save();stats();draw();shine();bar();$('fb').hidden=true;msg(G.end=G.hands[0].sur?'You surrendered':G.net>0?'You won':G.net<0?'You lost':'Push');told();return}if(G.cat==='talk')(S.r=S.r||[]).push({a:l.a,ok});if(!ok&&G.cat&&!NEW[G.cat])S.again.push({p:l.p,up:pt(G.dealer[0]),at:S.n+3});save();
   if(PG===3)map();if(PG===2)bokMap();stats();draw();shine();bar();G.note=!ok?(G.cat&&(NEW[G.cat]||S.n+3>=dn())?'':'This one will be back.'):!all?'':G.cat||left()?'':'That was all for now.';if(G.cat==='talk')G.note=talkNote({a:l.a,ok});feedback();
   msg(!ok?(G.cat&&(NEW[G.cat]||S.n+3>=dn())?said().h:dot(said().h)+' This one will be back'):!all?'Right first play, but wrong later':G.cat||left()?said().h:dot(said().h)+' That was all for now');told();
   await toFb();
@@ -1640,7 +1701,7 @@ function watch(r,max,skip=0){
     const seen={},t=r.log.filter(l=>!l.q&&!l.lim).sort((x,y)=>x.m-y.m).filter(l=>{const n=spot(l).n;return !seen[n]&&(seen[n]=1)}).slice(0,3);
     return `<p>You made no mistakes. These were the closest calls, the easiest ones to miss next time.</p><ul>${t.map(l=>`<li><h3>${spot(l).n}</h3><p>${rule(l)}</p>${l.f?box(bothWhy({...l,o:evs(l)}),'',1):l.m<.02?box(differs(l)+near(l),differs(l)):''}</li>`).join('')}</ul>`}
   return `<ul>${all.slice(skip,skip+max).map(x=>{const m={};for(const l of x.e){const k=`You ${l.q?INS[l.q].past:PAST[l.a]}${mix16(l.up,l.p)||mix18(l.up,l.h17,l.p)?' with '+l.p.map(F).join(','):''} vs ${F(l.up)}. The right play was to ${vb(l,l.b)}.`;m[k]=(m[k]||0)+(l.k||1)}
-    return `<li><h3>${x.n}<span>EV loss ${x.c>0&&x.c<.001?'under 0.001':dec3(x.c)}</span></h3><p>${rule(x.l)}</p><p>${Object.keys(m).map(k=>k+(m[k]>1?` (${m[k]} times)`:'')).join(' ')}</p>${(d=>box((d||(r.camp&&!x.e[0].lim?why({...x.e[0],o:evs(x.e[0])}):''))+(e=>e?near(e):'')(x.e.find(l=>l.m<.003&&!l.lim)),d))((e=>e?differs(e):'')(x.e.find(l=>differs(l))))}</li>`}).join('')}</ul>`;
+    return `<li><h3>${x.n}<span>EV loss ${lost(x.c)}</span></h3><p>${rule(x.l)}</p><p>${Object.keys(m).map(k=>k+(m[k]>1?` (${m[k]} times)`:'')).join(' ')}</p>${(d=>box((d||(r.camp&&!x.e[0].lim?why({...x.e[0],o:evs(x.e[0])}):''))+(e=>e?near(e):'')(x.e.find(l=>l.m<.003&&!l.lim)),d))((e=>e?differs(e):'')(x.e.find(l=>differs(l))))}</li>`}).join('')}</ul>`;
 }
 // Situasjonene som kostet mest i et spill
 function worst(r){const g={};for(const l of r.log)if(l.a!==l.b){const n=spot(l).n;g[n]=(g[n]||0)+l.c}return Object.keys(g).sort((x,y)=>g[y]-g[x])}
@@ -1650,6 +1711,7 @@ function recent(){
   $('hist').hidden=!hist.length;$('hrows').innerHTML=hist.slice(-5).reverse().map(x=>`<div class="row"><span>${new Date(x.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}${x.camp?' Campaign':''}</span><div><i style="width:${x.dec?100*x.ok/x.dec:0}%"></i></div><b>${pct(x.ok,x.dec)}</b></div>`).join('')+'<p class="note">Share of correct plays.</p>';
 }
 function home(){
+  $('nsv')?.remove();if(nosave&&!doc&&!loading)$('hacts').insertAdjacentHTML('afterend','<p id="nsv" role="status" style="font-size:15px;line-height:1.4;margin:12px auto 0;max-width:30ch">Your progress can’t be saved right now. Free up some space on your device.</p>');
   $('hl').textContent=run?`Hand ${run.n+1} of ${lenOf(run)}`:`Play ${lenC()} hands`;$('len'+lenC()).checked=true;$('len').hidden=!!run;
   $('fan').innerHTML=cardH({r:1,s:0})+cardH({r:13,s:1});
   $('hacts').innerHTML=run?'<button class="big" id="cont">Continue</button><button class="alt" id="go">New game</button>':loading?'<button class="big" disabled>Loading your progress</button>':'<button class="big" id="go">Start game</button>';
@@ -1657,10 +1719,10 @@ function home(){
     $('hl').textContent=`Play ${lenC()} hands`;$('len').hidden=false;$('hacts').innerHTML='<button class="big" id="go">Discard and start</button><button class="alt" id="keep">Back</button>';$('go').onclick=()=>newGame('run');$('keep').onclick=home}}
   else if($('go'))$('go').onclick=()=>newGame('run');
   TB[1].classList.toggle('dot',!!camp);TB[1].title=camp?'You have a Campaign in progress':'';picks();
-  $('cat').innerHTML=(camp?`You are at hand ${(camp.n+1).toLocaleString('en-GB')} with ${bk(bal(camp))}. `:'')+((n,p)=>n?`Record: ${cnt(n,'hand','hands')}, ${bk(p)} at the highest point.`:'')(BOOKS?best.n:best.un,BOOKS?best.peak:best.up);$('cat').hidden=!$('cat').textContent;
+  $('cat').innerHTML=(camp?`You are at hand ${(camp.n+1).toLocaleString('en-GB')} with ${bk(bal(camp))}. `:'');((n,p)=>[n?n.toLocaleString('en-GB'):'–',n?(BOOKS?bk(p):un(p)):'–'].forEach((t,i)=>{$('chs').children[i].firstChild.textContent=t}))(BOOKS?best.n:best.un,BOOKS?best.peak:best.up);$('cat').hidden=!$('cat').textContent;
   $('caa').innerHTML=loading&&!camp?'<button class="alt" disabled>Start</button>':camp?'<button class="alt" id="cc">Continue</button><button class="alt" id="ce">End</button>':'<button class="alt" id="cg">Start</button>';
   if($('cc'))$('cc').onclick=()=>resume('camp');if($('ce'))sure('ce',camp.n,()=>endGame('camp'),'Tap again to end');if($('cg'))$('cg').onclick=()=>newGame('camp');
-  $('zb').textContent=kept.zen?'Continue':'Start';recent();
+  $('zb').textContent=kept.zen?'Continue':'Start';$('tsb').textContent=T10?'Continue':'Start';$('tsc').textContent=T10?`You are at hand ${Math.min(10,T10.n+1)} of 10.`:'';[tests.length?Math.max(...tests.map(t=>t.s)):'–',tests.length?tests.at(-1).s:'–'].forEach((t,i)=>{$('tsr').children[i].firstChild.textContent=t});$('tsc').hidden=!$('tsc').textContent;$('tsb').onclick=goTest;recent();
 }
 function switchTo(m){
   if(active===m)return;
@@ -1685,25 +1747,34 @@ function toModes(y=0){const t=view==='play';aim=1;show('home');BP[1].firstElemen
 // Fra bordet tilbake til der man var: Zen, Campaign og Drills til samme sted på Modes, vanlige spill til Play
 let from=null;
 function leave(){if(active!=='run'&&(from?from.p:1)===1)toModes(from?from.y:0);else show('home')}
+// Kurven over units i en Campaign. Trykk eller dra for å se en hånd
+function kurve(r){
+  if(!r.camp||!r.un||!r.g||r.n<5)return '';const P=[[0,10],...r.g.map((v,i)=>[(i+1)*r.gs,v/10])],e=+(bal(r)/UNIT).toFixed(1);if(P[P.length-1][0]!==r.n)P.push([r.n,e]);
+  const pk=r.peak/UNIT,M=Math.max(12,pk),X=n=>6+288*n/r.n,Y=v=>96-80*v/M;r.P=P;
+  return `<section class="kur"><h2>How it went</h2><p id="kut" role="status">You started with 10 units, reached ${un(r.peak)} at the highest point and ended with ${un(bal(r))}.</p><svg id="kus" viewBox="0 0 300 104" role="img" aria-label="Units after each hand"><path class="nl" d="M6 96H294"/><path class="st" d="M6 ${Y(10)}H294"/><path class="li" d="M${P.map(([n,v])=>X(n).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}"/><g id="kup"><path class="hl" d="M0 6V96" visibility="hidden"/><circle r="4.5"/></g></svg><div class="kux"><span>Hand 1</span><span>Hand ${r.n.toLocaleString('en-GB')}</span></div></section>`}
+function kurveOn(r){
+  const s=$('kus');if(!s)return;const P=r.P,M=Math.max(12,r.peak/UNIT),g=$('kup'),t0=$('kut').textContent,put=i=>{const [n,v]=P[i];g.setAttribute('transform',`translate(${6+288*n/r.n} 0)`);g.lastChild.setAttribute('cy',96-80*v/M)};put(P.length-1);
+  const at=e=>{const b=s.getBoundingClientRect(),n=((e.clientX-b.left)/b.width*300-6)/288*r.n;let i=0;P.forEach((q,k)=>{if(Math.abs(q[0]-n)<Math.abs(P[i][0]-n))i=k});put(i);g.firstChild.setAttribute('visibility','visible');$('kut').textContent=i?`After hand ${P[i][0].toLocaleString('en-GB')}: ${cnt(P[i][1],'unit','units')}.`:'Start: 10 units.'},off=()=>{put(P.length-1);g.firstChild.setAttribute('visibility','hidden');$('kut').textContent=t0};
+  s.onpointerdown=s.onpointermove=at;s.onpointerleave=s.onpointercancel=off}
 function summary(){
   if(!!last?.camp!==!!sumAt()){if(last?.camp)BP[1].firstElementChild.prepend($('sum2'));else $('home').after($('sum2'))}
   TB[1].classList.toggle('dot',!!camp);TB[1].title=camp?'You have a Campaign in progress':'';
   const r=last,more=new Set(r.log.filter(l=>l.a!==l.b).map(l=>spot(l).n)).size>3,N=played(r),k={'Hard hands':[0,0],'Soft hands':[0,0],Pairs:[0,0]};if(r.camp)for(const x in r.k)k[x]=[r.k[x][1],r.k[x][0]];else for(const l of r.log){const n=spot(l).k,x=k[n]=k[n]||[0,0];x[1]++;if(l.a===l.b)x[0]++}
   $('sum2').innerHTML=`<div class="felt" style="padding-top:12px">${r.camp?'<p style="margin:10px auto 0">Campaign result</p>':''}<h2 tabindex="-1">${r.camp?`${r.broke?BOOKS?'Broke after':'You lasted':'You played'} ${cnt(N,'hand','hands')}`:!r.dec?`You played ${cnt(N,'hand','hands')}`:r.ok===r.dec?'Flawless game':`${pct(r.ok,r.dec)} correct`}</h2>
-  <div class="nums">${[r.camp?[pct(r.ok,r.dec),'correct plays']:[`${r.ok} of ${r.dec}`,'correct plays'],[dec3(r.loss),'total EV loss'],...(r.camp?[BOOKS?[bk(r.peak),'highest bankroll']:[un(r.peak),'most units']]:[]),...(r.camp&&!r.broke?[BOOKS?[bk(bal(r)),'final bankroll']:[un(bal(r)),'units left']]:[])].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-  ${r.camp?`<p>${r.nb?.n&&r.nb?.peak?'New record for both hands played and '+(BOOKS?'highest bankroll.':'most units.'):r.nb?.n?'New record for hands played.':r.nb?.peak?'New record for '+(BOOKS?'highest bankroll.':'most units.'):r.nb&&'n' in r.nb?`Your record is ${cnt(r.un?best.un:best.n,'hand','hands')} and ${bk(r.un?best.up:best.peak)} at the highest point.`:'This is your first record to beat.'}</p>`:''}</div>
-  <section class="pan"><h2>Watch out for</h2>${watch(r,3)}${(n=>n?`<p style="margin:14px 0 0"><b>Keep in mind:</b> on a 16 with three cards or more vs 10, hit and stand both count. You took the second-best play ${n===1?'once':n===2?'twice':n+' times'}. As a rule of thumb, stand if you hold a 4 or a 5, and otherwise hit.</p>`:'')(r.camp?r.x?.n:r.log.filter(l=>l.x).length)}${left()?'<button class="alt" id="sd" style="margin-top:16px">Practise your mistakes</button>':''}</section>
-  <details class="pan" id="sdet"><summary>Details</summary><p style="margin:0">Out of ${cnt(N,'hand','hands')} you won ${r.w}, lost ${r.l} and pushed ${r.u}. ${r.loss?`Your mistakes cost ${dec3(r.loss/N)} bets per hand on average${BOOKS&&r.camp&&r.cost>=1?`, about ${bk(Math.round(r.cost))} in all`:''}.`:'Your plays cost nothing in EV.'}</p>
+  <div class="nums${!r.camp&&edge(r)?' n3':''}">${[r.camp?[pct(r.ok,r.dec),'correct plays']:[`${r.ok} of ${r.dec}`,'correct plays'],[bets(r.loss)+' bets','EV lost to mistakes'],...(!r.camp&&edge(r)?[[edge(r)[0],'casino’s edge']]:[]),...(r.camp?[BOOKS?[bk(r.peak),'highest bankroll']:[un(r.peak),'most units']]:[]),...(r.camp&&!r.broke?[BOOKS?[bk(bal(r)),'final bankroll']:[un(bal(r)),'units left']]:[])].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${(e=>!e?'':`<p class="s1">${r.camp?`The casino’s edge was ${e[0]} the way you played.`:per(e[0])}${r.loss?` With perfect play, the edge is ${e[1]}.`:' That is as low as it gets.'}</p>`)(edge(r))}
+  ${r.camp?`<p>${r.nb?.n&&r.nb?.peak?'New record for both hands played and '+(BOOKS?'highest bankroll.':'most units.'):r.nb?.n?'New record for hands played.':r.nb?.peak?'New record for '+(BOOKS?'highest bankroll.':'most units.'):r.nb&&'n' in r.nb?`Your record is ${cnt(r.un?best.un:best.n,'hand','hands')} and ${bk(r.un?best.up:best.peak)} at the highest point.`:'This is your first record to beat.'}</p>`:''}${left()?`<div class="acts"><button class="alt" id="sd">Practice ${left()===1?'your mistake':`your ${left()} mistakes`}</button></div>`:''}</div>${kurve(r)}
+  <section class="pan"><h2>Watch out for</h2>${watch(r,3)}${(n=>n?`<p style="margin:14px 0 0"><b>Keep in mind:</b> on a 16 with three cards or more vs 10, hit and stand both count. You took the second-best play ${n===1?'once':n===2?'twice':n+' times'}. As a rule of thumb, stand if you hold a 4 or a 5, and otherwise hit.</p>`:'')(r.camp?r.x?.n:r.log.filter(l=>l.x).length)}</section>
+  <details class="pan" id="sdet"><summary>Details</summary><p style="margin:0">Out of ${cnt(N,'hand','hands')} you won ${r.w}, lost ${r.l} and pushed ${r.u}. ${r.loss?`Your mistakes cost ${dec3(r.loss/N)} bets per hand on average${BOOKS&&r.camp&&r.cost>=1?`, about ${bk(Math.round(r.cost))} in all`:''}.`:'Your plays cost nothing.'}</p>
   ${more?`<section><h2>More to watch out for</h2>${watch(r,99,3)}</section>`:''}
   <section><h2>By hand type</h2>${Object.entries(k).map(([n,x])=>`<div class="row"><span>${n}</span><div><i style="width:${x[1]?100*x[0]/x[1]:0}%"></i></div><b>${x[1]?`${x[0]} of ${x[1]}`:'None'}</b></div>`).join('')}</section>${luck(r)}</details>
   <div class="acts ut"><button class="big" id="again">${r.camp?(camp?'To Campaign':'New Campaign'):run?'To the game':'New game'}</button><button class="alt" id="sh">${r.camp?'Modes':'Home'}</button></div>`;
-  $('again').onclick=()=>{const m=r.camp?'camp':'run';if(slot(m)){m==='camp'?toModes():show('home')}else newGame(m)};if($('sd'))$('sd').onclick=()=>drill();$('sh').onclick=()=>r.camp?toModes():show('home');
+  $('again').onclick=()=>{const m=r.camp?'camp':'run';if(slot(m)){m==='camp'?toModes():show('home')}else newGame(m)};if($('sd'))$('sd').onclick=()=>drill();$('sh').onclick=()=>r.camp?toModes():show('home');kurveOn(r);
 }
 function show(v){
   landed();if(v!=='play')hintOff();const was=document.body.dataset.v,back=v!=='play'&&was==='play'&&!calm()&&!$('op');kbf=v==='play'&&document.activeElement?.matches('button:focus-visible')?'T':'';document.activeElement?.blur();view=v;
   if(v!=='play'){$('book').toggleAttribute('data-ren',v==='sum');$('home').hidden=v!=='home'&&!(v==='sum'&&last?.camp);$('sum2').hidden=v!=='sum'} // på vei til bordet beholder siden innholdet mens den blir borte
   // Alt som hører til bordet. På vei tilbake til boka venter det til overgangen er ferdig
-  const set=()=>{document.body.dataset.v=v;$('play').hidden=v!=='play';$('tohome').hidden=v==='home';document.body.toggleAttribute('data-zen',v==='play'&&zen());$('gear').hidden=v!=='play'||!!G?.intro;{const m=v==='play'&&innerWidth<960,d=v==='play'&&G&&G.drill;$('tohome').textContent=d&&G.intro?'Skip':d?(m?'Quit':'Quit practice'):'Home'}
+  const set=()=>{document.body.dataset.v=v;$('play').hidden=v!=='play';$('tohome').hidden=v==='home';document.body.toggleAttribute('data-zen',v==='play'&&zen());$('gear').hidden=v!=='play'||!!G?.intro;{const m=v==='play'&&innerWidth<960,d=v==='play'&&G&&G.drill&&!tst();document.body.toggleAttribute('data-tst',v==='play'&&tst());$('tohome').textContent=d&&G.intro?'Skip':d?(m?'Quit':'Quit practice'):'Home'}
     $('fb').hidden=v!=='play'||mute()||!G||G.phase!=='done';lay();stats();scrollTo(0,0)};
   $('quick').hidden=true;$('gear').setAttribute('aria-expanded',false);if(!back)set();if(v==='play')$('table').focus({preventScroll:true});
   if(v==='home')home();if(v==='sum'){if(last?.camp)home();summary();recent()}book(v,was,back&&set);
@@ -1752,9 +1823,15 @@ for(const M of [$('tab'),$('mtab')]){const all=()=>[...M.querySelectorAll('.tb')
   new MutationObserver(()=>{const a=all();if(a.length&&!a.some(b=>!b.tabIndex))a[0].tabIndex=0}).observe(M,{childList:true});
   M.addEventListener('focusin',e=>{if(e.target.matches('.tb')){for(const b of all())b.tabIndex=-1;e.target.tabIndex=0}});
   M.addEventListener('keydown',e=>{const a=all(),i=a.indexOf(e.target),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-10,ArrowDown:10}[e.key];if(i<0||!d)return;e.preventDefault();e.stopPropagation();a[i+d]?.focus()})}
+// De sju reglene som funksjon, så antallet ruter de treffer alltid regnes ut fra reglene spilleren har valgt
+const seven=(p,u)=>{const t=p[0]+p[1],lo=u>1&&u<7,ten=u>1&&u<10;if(p[0]===p[1]){if(p[0]===1||p[0]===8)return'P';if([2,3,6,7,9].includes(p[0])&&lo)return'P'}
+  else if(p.includes(1))return t>8||t===8&&u>1&&u<9?'S':'T';
+  return t>16?'S':t>11?(lo?'S':'T'):t===11||t===10&&ten?'D':'T'};
+const start7=()=>{let n=0,k=0;for(const c in cellP)for(const u of UPS){const o=solve(u,cfg.h17,cellP[c]);if(c[0]!=='P')delete o.P;if(bestOf(o)===seven(cellP[c],u))n++;if(ink(c+'|'+u).n===3)k++}
+  return k>=140?'':`<details id="st7"><summary>New here? Start with seven rules</summary><ol><li>Always split aces and 8s.</li><li>Split 2s, 3s, 6s, 7s and 9s against 2 to 6.</li><li>Hard 17 and up: stand.</li><li>Hard 12 to 16: stand against 2 to 6, otherwise hit.</li><li>Double 11. Double 10 against 2 to 9.</li><li>Soft 19 and up: stand. Soft 18: stand against 2 to 8.</li><li>Otherwise, hit.</li></ol><p class="note">They get ${n} of the 280 squares right. Learn the rest from there.</p></details>`};
 function chart(){
-  $('tab').innerHTML='<p class="tap1">Tap a square to see why, or a bar to see where the dealer ends up.</p>'+grid((b,t,id,nm)=>`<td class="${b}" data-id="${id}"><span aria-hidden="true">${CH[t]}</span>${tb(nm+': '+({Ds:'Double, else stand',Ph:'Split if you can double after, else hit'}[t]||NAME[t]))}</td>`).replace('<tbody>','<tbody>'+bustRow())+
-  `<div class="key">${[['S','Stand'],['T','Hit'],['D','Double, else hit (Ds: else stand)'],['P',NOD(cfg.h17)?'Split':'Split (Ph: only if you can double after a split, else hit)'],...(NOG(cfg.h17)?[]:[['G',cfg.h17&1?'Surrender, else hit (17: else stand, 8,8: else split)':'Surrender, else hit']])].map(k=>`<span><span class="${k[0]}">${CH[k[0]]}</span>${k[1]}</span>`).join('')}</div><p style="margin-top:0;font-size:14px">Hard 18 and up: stand. Hard 7 and below: hit.</p>${sixteen()}`;
+  $('tab').innerHTML=start7()+'<p class="tap1">Tap a square to see why.</p>'+grid((b,t,id,nm)=>`<td class="${b}" data-id="${id}"><span aria-hidden="true">${CH[t]}</span>${tb(nm+': '+({Ds:'Double, else stand',Ph:'Split if you can double after, else hit'}[t]||NAME[t]))}</td>`)+
+  `<div class="key">${[['S','Stand'],['T','Hit'],['D','Double, else hit (Ds: else stand)'],['P',NOD(cfg.h17)?'Split':'Split (Ph: only if you can double after a split, else hit)'],...(NOG(cfg.h17)?[]:[['G',cfg.h17&1?'Surrender, else hit (17: else stand, 8,8: else split)':'Surrender, else hit']])].map(k=>`<span><span class="${k[0]}">${CH[k[0]]}</span>${k[1]}</span>`).join('')}</div><p style="margin-top:0;font-size:14px">Hard 18 and up: stand. Hard 7 and below: hit.</p><p class="tap1" id="frl" style="font-size:14px">Made for ${DKS(cfg.h17)} decks, dealer ${cfg.h17&1?'hits':'stands on'} soft 17, ${NOD(cfg.h17)?'no ':''}double after split, ${NOG(cfg.h17)?'no ':''}surrender.</p>${busts()}${sixteen()}`;
 }
 function map(){
   recent();
@@ -1858,17 +1935,17 @@ const cellP={};ROWS.forEach(([,rs])=>rs.forEach(([,c,id])=>cellP[id]=c));
 // Hvor mange av rutene som har en annen fasit enn med standardreglene
 let rlate=false;
 function rtext(){rlate=!!$('op')&&!!cfg.h17;if(rlate)return;const h=cfg.h17,n=Object.keys(cellP).reduce((s,c)=>s+UPS.filter(u=>sx(cellP[c],u,0,h)).length,0),D=DKS(h);
-  $('rstdr').hidden=!h;$('rnote').textContent=!h?'These are the standard rules.':!n?'All 280 squares have the same answer as with the standard rules, so your stats stay as they are.':`${n} of 280 squares have a different answer than with the standard rules. They start over in Your book, and come back if you switch back. The other ${280-n} stay as they are.`;
+  $('rstdr').hidden=!h;$('trst').textContent=h?'Your own':'Standard';$('rnote').textContent=!h?'These are the standard rules.':!n?'All 280 squares have the same answer as with the standard rules, so your stats stay as they are.':`${n} of 280 squares have a different answer than with the standard rules. They start over in Your book, and come back if you switch back. The other ${280-n} stay as they are.`;
   $('ru1').textContent=`${D} decks. Cards that have been dealt stay out until the dealer shuffles, when about a quarter of them are left. Every new game starts with a new shuffle. Drills shuffle before every hand.`;
   $('ru2').textContent=`Double on any two cards, ${NOD(h)?'but not after a split':'even after a split'}. Split up to 4 hands, aces too. Split aces get one card each. ${NOG(h)?'There is no surrender.':'Surrender only as your first decision.'} In the Pairs drill you get another pair after a split more often than usual.`}
 const controls=()=>{const ft=FELTS[cfg.felt]?cfg.felt:'diamonds';document.documentElement.dataset.felt=ft;$('filt').querySelector(`[value=${ft}]`).checked=true;const th=THEMES[cfg.theme]?cfg.theme:'green';document.documentElement.dataset.look=document.documentElement.dataset.theme=th;$('look').querySelector(`[value=${th}]`).checked=true;$('rl').textContent=cfg.h17&1?'DEALER HITS SOFT 17':'DEALER STANDS ON ALL 17s';$('speed').value=cfg.speed;document.body.style.setProperty('--ps',beat(.6,1.3).toFixed(2));document.body.style.setProperty('--pk',beat(.5,1.4).toFixed(2));$('h17').value=cfg.h17&1;$('rdas').value=NOD(cfg.h17);$('rsur').value=NOG(cfg.h17);$('rdk').value=cfg.h17&24;rtext();$('tone').value=toneOf();$('sum').checked=cfg.sum;$('ins').checked=cfg.ins;$('snd').checked=$('qsnd').checked=!!cfg.snd;$('psnd').checked=!!cfg.psnd;$('qspeed').value=cfg.speed;$('qsum').checked=cfg.sum;$('qauto').checked=!!cfg.zauto;$('ges').checked=$('qges').checked=!!cfg.ges;$('gshow').checked=$('qgh').checked=!!cfg.gh;for(const x of document.querySelectorAll('.gon'))x.hidden=!ges()};controls();
 $('speed').onchange=$('qspeed').onchange=e=>{cfg.speed=+e.target.value;controls();save()};
-const quick=on=>{if(on){delete $('qend').dataset.sure;$('qend').textContent='End '+({camp:'Campaign',drill:G?.cat?'drill':'practice'}[active]||'game');sure('qend',true,()=>endGame(active),'Tap again to end')}$('quick').hidden=!on;$('gear').setAttribute('aria-expanded',on)};
+const quick=on=>{if(on){delete $('qend').dataset.sure;$('qend').textContent='End '+({camp:'Campaign',drill:tst()?'Closed Book':G?.cat?'drill':'practice'}[active]||'game');sure('qend',true,()=>endGame(active),'Tap again to end')}$('quick').hidden=!on;$('gear').setAttribute('aria-expanded',on)};
 $('gear').onclick=()=>quick($('quick').hidden);
 $('ges').onchange=$('qges').onchange=e=>{cfg.ges=e.target.checked;controls();save();bar()};
 $('tone').onchange=e=>{cfg.tone=e.target.value;save()};
 $('gshow').onchange=$('qgh').onchange=e=>{cfg.gh=e.target.checked;controls();save();bar()};
-{ // Tolker fingrene på bordet: trykk, sveip til siden, sveip opp, trykk med to, spre to
+{ // Tolker fingrene på bordet: trykk, dobbelttrykk, sveip til siden, sveip opp, trykk med to, spre to
   const A0=new Map,now=()=>performance.now(),gap=m=>{const [a,b]=[...m.values()];return Math.hypot(a.x-b.x,a.y-b.y)};let g=null,tap=0;
   const ready=()=>ges()&&view==='play'&&!busy&&G&&G.phase==='play'&&!G.q&&!$('dlg').open;
   const play=k=>{if(!ready())return;if(!(k in opts())){msg(`You can’t ${VERB[k]} this hand`);return}
@@ -1886,23 +1963,30 @@ $('gshow').onchange=$('qgh').onchange=e=>{cfg.gh=e.target.checked;controls();sav
     if(!f.ok||f.turn!==G||f.len!==G.log.length)return;
     if(f.n===2){if(f.d-f.d0>40)play('P');else if(far<24&&ms<700)play('D');return}
     if(f.n!==1)return;const dx=a[0].x-a[0].x0,dy=a[0].y-a[0].y0,X=Math.abs(dx),Y=Math.abs(dy);
-    if(far<14){if(ms<700){if(f.late)play('D');else tap=setTimeout(()=>{tap=0;play('T')},90)}} // kort ventetid: to fingre lander sjelden helt samtidig
+    if(far<14){if(ms<700){if(f.late)play('D');else tap=setTimeout(()=>{tap=0;play('T')},'D'in opts()?280:90)}} // kan man doble, venter et trykk på et mulig dobbelttrykk. Ellers kort ventetid: to fingre lander sjelden helt samtidig
     else if(X>45&&X>1.4*Y)play('S');else if(dy<-45&&Y>1.4*X)play('G')});
 }
 let shut=-1e4; // trykket som lukker en meny, skal ikke også spille hånden
 addEventListener('pointerdown',e=>{if(!$('quick').hidden&&!e.target.closest('#quick,#gear')){shut=performance.now();quick(false)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('quick').hidden){quick(false);$('gear').focus()}});
 const RULES=['h17','rdas','rsur','rdk'],ruled=()=>{controls();save();warm();if(view==='home')home();if(PG===2)chart(),bokMap();if(PG===3)map()};
-for(const i of RULES)$(i).onchange=()=>{cfg.h17=RULES.reduce((x,k)=>x+ +$(k).value,0);ruled()};
-$('rstd').onclick=()=>{cfg.h17=0;ruled();$('h17').focus()};
+const changed=h=>Object.keys(cellP).flatMap(c=>UPS.map(u=>c+'|'+u)).filter(id=>{const [c,u]=id.split('|');if(sx(cellP[c],+u,0,h)===sx(cellP[c],+u,0,cfg.h17))return false;const k=ink(id);return k.n||k.x});
+function askRules(h,go){
+  const L=$('op')||h===cfg.h17?[]:changed(h);if(!L.length)return go();
+  controls();const n=L.length,f=document.activeElement?.id; // valgene viser de gamle reglene til man har svart
+  dlg(`<h2 id="dlh">Change the table rules?</h2><p><b>${cnt(n,'square','squares')}</b> in Your book will change, because the right play is different with the new rules: ${n>6?L.slice(0,5).map(spotN).join(', ')+` and ${n-5} more`:list(L.map(spotN))}.</p><p>Nothing is lost. What you have written there comes back if you change the rules back.</p><div class="acts dsr"><button class="alt" id="dlx">Cancel</button><button class="big" id="rgo">Change rules</button></div>`);
+  $('rgo').onclick=()=>{$('dlg').close();go();$(f)?.focus({preventScroll:true})};
+}
+for(const i of RULES)$(i).onchange=()=>{const h=RULES.reduce((x,k)=>x+ +$(k).value,0);askRules(h,()=>{cfg.h17=h;ruled()})};
+$('rstd').onclick=()=>askRules(0,()=>{cfg.h17=0;ruled();$('h17').focus()});
 // Alt som kan velges i Settings, tilbake til slik det var første gang. Statistikk, spill i gang og lengden på spillene røres ikke
-const stdSet=()=>{for(const k of ['speed','h17','sum','ins','snd','psnd','theme','felt','ges','gh','tone'])cfg[k]=DEF.cfg[k];if(cfg.zauto)cfg.zauto=false;ruled();bar();if(G)draw();armStd('Done')},armStd=(t='Reset')=>{delete $('rall').dataset.sure;$('rall').textContent=t;sure('rall',true,stdSet,'Tap again')};armStd();
+const stdSet=()=>{for(const k of ['speed','h17','sum','ins','snd','psnd','theme','felt','ges','gh','tone'])cfg[k]=DEF.cfg[k];if(cfg.zauto)cfg.zauto=false;ruled();bar();if(G)draw();armStd('Done')},armStd=(t='Reset')=>{delete $('rall').dataset.sure;$('rall').textContent=t;sure('rall',true,()=>{armStd();askRules(DEF.cfg.h17,stdSet)},'Tap again')};armStd();
 $('sum').onchange=$('qsum').onchange=e=>{cfg.sum=e.target.checked;controls();save();if(G)draw()};
 $('psnd').onchange=e=>{cfg.psnd=e.target.checked;controls();save();wake();blad()};
 $('snd').onchange=$('qsnd').onchange=e=>{cfg.snd=e.target.checked;controls();save();wake();if(cfg.snd&&ready)ready.then(()=>sound())};
 $('ins').onchange=e=>{cfg.ins=e.target.checked;save()};
 const arm=(t='Reset')=>{delete $('reset').dataset.sure;$('reset').textContent=t;sure('reset',true,wipe,'Tap again')};
-const wipe=()=>{rst=lt=Date.now();st={hands:0,dec:0,ok:0,net:0,loss:0};hist=[];cells={};miss={};ans={};if(run||view==='home')last=null;if(PG===3)map();if(PG===2)bokMap();save();stats();if(view==='home')home();arm('Done')};arm();
+const wipe=()=>{rst=lt=Date.now();st={hands:0,dec:0,ok:0,net:0,loss:0};hist=[];tests=[];cells={};miss={};ans={};if(run||view==='home')last=null;if(PG===3)map();if(PG===2)bokMap();save();stats();if(view==='home')home();arm('Done')};arm();
 addEventListener('keydown',e=>{if(view!=='play'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest('select,input,button,summary')&&!(e.key.length===1&&e.key!==' '&&e.target.closest('#bar button')))return;
   const k=e.key.toUpperCase();if(G?.q){if('IFJN'.includes(k))act(k==='N'?k:'J')}else if((KEY[k]||k)in NAME)act(KEY[k]||k);else if(e.key==='Enter'&&(G?.phase==='done'||G?.phase==='bet'))next()});
 if(!cells){cells={};for(const l of [...(last?.log||[]),...(run?.log||[])])rec(l)} // hent inn valg fra spill lagret før kartet fantes
@@ -1920,19 +2004,20 @@ function merge(R){ // R = lagret tilstand fra databasen
     const lc=!same(L[k],B[k]),rc=!same(R[k],B[k]);
     if(rc&&(!lc||R[t]>L[t])){M[k]=R[k];M[t]=R[t]}
   }
-  if(R.rst>L.rst)for(const k of ['st','hist','cells','miss','ans','rst'])M[k]=R[k];
+  if(R.rst>L.rst)for(const k of ['st','hist','tests','cells','miss','ans','rst'])M[k]=R[k];
   else if(R.rst===L.rst){
     M.st={};for(const k in DEF.st)M.st[k]=(R.st[k]||0)+((L.st[k]||0)-(B.st[k]||0));
     M.ans={...R.ans};for(const k in L.ans)M.ans[k]=lastK(R.ans[k],L.ans[k]);
     M.cells={...R.cells};for(const k in L.cells){const l=L.cells[k],b=B.cells[k]||[0,0],c=R.cells[k]||[0,0];M.cells[k]=[c[0]+l[0]-b[0],c[1]+l[1]-b[1]]}
     M.miss={...R.miss};for(const k of new Set([...Object.keys(L.miss),...Object.keys(B.miss)]))if(!same(L.miss[k],B.miss[k])){if(same(R.miss[k],B.miss[k])||!R.miss[k]||L.miss[k]&&(L.miss[k].t||0)>=(R.miss[k].t||0)){if(L.miss[k])M.miss[k]=L.miss[k];else delete M.miss[k]}}
+    M.tests=[...new Map([...(R.tests||[]),...(L.tests||[])].map(h=>[h.t,h])).values()].sort((x,y)=>x.t-y.t);M.tests=last20(M.tests);
     M.hist=[...new Map([...R.hist,...L.hist].map(h=>[h.t,h])).values()].sort((x,y)=>x.t-y.t).slice(-20);
   }
   return clone(M);
 }
 function apply(M){
   const ids={run:run?.id,camp:camp?.id},ch=!same(state(),M);
-  ({st,cfg,run,last,camp,best,hist,cells,miss,ans,rst,rt,lt,ct}=M);
+  ({st,cfg,run,last,camp,best,hist,tests=[],cells,miss,ans,rst,rt,lt,ct}=M);
   if(!ch)return;
   for(const m of ['run','camp'])if(ids[m]!==slot(m)?.id){stash[m]=null;if(active===m){ep++;busy=false;G=null;if(view==='play')leave()}}
   controls();if(document.body.classList.contains('ges')!==ges()&&!busy)bar();
@@ -1975,14 +2060,15 @@ async function connect(){
 }
 function start(d){boot(d);opening(d,connect())}
 function boot(d){
-  if(d&&d.v===2){if(d.run||d.last){run=d.run;last=d.last}if(d.cells){cells=d.cells;miss=d.miss}if('base'in d){({st,cfg,hist,base,pend,hs=[],ans={},rst,rt,lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}}=d);if(active==='ex'){active='run';d.G=null}if(d.G?.drill)active='drill';controls();save();stats()}
+  if(d&&d.v===2){if(d.run||d.last){run=d.run;last=d.last}if(d.cells){cells=d.cells;miss=d.miss}if('base'in d){({st,cfg,hist,tests=[],base,pend,hs=[],ans={},rst,rt,lt=0,active='run',stash={},camp=null,ct=0,best={n:0,peak:0}}=d);if(active==='ex'){active='run';d.G=null}if(d.G?.drill)active='drill';controls();save();stats()}
     if(d.view==='play'&&(d.G||A())){G=d.G;show('play');if(!G)pickUp();else back();return}
     if(d.view==='sum'&&last)return show('sum')}
   show('home')}
 // --- Åpningen (se stilen ved #op). Vises når siden lastes, ikke når en ny versjon tas i bruk mens spillet er åpent.
-// Ny spiller: ingen lagret fremgang her eller i synken, og introduksjonen er ikke sett på denne enheten
+// Introduksjonen kommer hvis den siste utgaven ikke er sett, her eller på en annen enhet med synk
 const OPS=$('op').innerHTML,EASE='cubic-bezier(.45,.05,.2,1)';let opn=0;
-const seenIntro=on=>{try{if(on)localStorage.setItem('bbintro','1');return !!localStorage.getItem('bbintro')}catch(e){return false}};
+// INTRO: øk tallet når alle skal få introduksjonen én gang til. Huskes på enheten og i innstillingene, som synkes
+const INTRO=2,seenIntro=on=>{if(on&&!(cfg.iv>=INTRO)){cfg.iv=INTRO;setTimeout(save)}try{if(on||cfg.iv>=INTRO)localStorage.setItem('bbintro',INTRO);return localStorage.getItem('bbintro')>=INTRO}catch(e){return cfg.iv>=INTRO}};
 const known=()=>!!(st.hands||hist.length||run||camp||last||best.n||best.un);
 function closeOp(){
   opn++;$('op')?.remove();opClean();document.body.inert=false;$('fan').style.visibility='';document.dispatchEvent(new Event('opened'));
@@ -2003,10 +2089,10 @@ async function opening(d,ready){
   const o=$('op');if(!o)return;o.classList.add('ok');
   if(d?.v===2)return closeOp();
   document.body.inert=true;const n=opn;
-  if(!known()&&!seenIntro())await Promise.race([ready,new Promise(r=>setTimeout(r,6200))]); // fremgangen kan ligge i synken
+  if(!seenIntro())await Promise.race([ready,new Promise(r=>setTimeout(r,known()?3000:6200))]); // fremgangen kan ligge i synken
   await Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,400))]);
   if(n!==opn)return;
-  if(!known()&&!seenIntro())return intro();
+  if(!seenIntro())return intro();
   if(calm()||performance.getEntriesByType('navigation')[0]?.type==='reload')return closeOp();
   film();
 }
@@ -2089,9 +2175,10 @@ function intro(){
   const w=land?(H-56)/1.122:Math.min(W*.74,H*.5/1.122,420),h=w*1.122,x=land?Math.max(24,W/2-w-16):(W-w)/2,y=land?(H-h)/2:Math.max(34,(H-h)/2-H*.06),fw=land?W-24:Math.min(W-24,560);
   const rows=[4,5,6,7,8],line=(t,s)=>`<tr><th scope="row">${t}</th>${[...s].map(c=>`<td class="${c==='H'?'T':c}">${c}</td>`).join('')}</tr>`;
   o.setAttribute('role','dialog');o.setAttribute('aria-label','Introduction');
-  const X=exact(6,cfg.h17,[6,5]),evl=[['Double',X.D],['Hit',X.T],['Stand',X.S]].map(([t,v])=>[t,Math.round(v*100)]); // spillets egne tall, så de stemmer med regelen for myk 17
+  const X=exact(6,cfg.h17,[6,5]),evl=[['Double',X.D],['Hit',X.T],['Stand',X.S]].map(([t,v])=>[t,v]); // spillets egne tall, så de stemmer med regelen for myk 17
   const f=document.createElement('div'),bo=o.querySelector('.obo');f.className='felt';f.style.cssText='position:absolute;padding:0';bo.before(f);
-  o.querySelector('.oe').insertAdjacentHTML('afterend',`<div class="opg" id="op3" aria-hidden="true"><h2 tabindex="-1">The best play</h2><p>Nobody wins every hand. A play’s average result is its <b>EV</b>, expected value.</p><div class="oev"><small>You have 11, dealer shows 6</small>${evl.map(([t,v],i)=>((w,i)=>`<div class="ev${i?'':' best'}"><span>${t}</span><div class="tr"><i style="width:${w}%;left:${v<0?50-w:50}%"></i></div><b>${v<0?'−':'+'}${Math.abs(v)}</b></div>`)(Math.abs(v)/Math.max(50,evl[0][1])*50,i)).join('')}<small>Average per 100 of your first bet</small></div><p>The core of blackjack is to always pick the highest EV.</p></div>
+  o.querySelector('.oe').insertAdjacentHTML('afterend',`<div class="opg" id="op4" aria-hidden="true"><h2 tabindex="-1">What EV means</h2><p>Double 11 vs 6 every time, and you win about <b>${evl[0][1].toFixed(2)} bets</b> a hand on average. That is ${Math.round(evl[0][1]*100)} if you bet 100. Some hands still lose.</p><p>So EV tells you how good a choice is, not how the next hand will end.</p><p>Sometimes every EV is below zero. Then the best play loses the least.</p></div>
+  <div class="opg" id="op3" aria-hidden="true"><h2 tabindex="-1">The best play</h2><p>Nobody wins every hand. A play’s average result is its <b>EV</b>, expected value.</p><div class="oev"><small>You have 11, dealer shows 6</small>${evl.map(([t,v],i)=>((w,i)=>`<div class="ev${i?'':' best'}"><span>${t}</span><div class="tr"><i style="width:${w}%;left:${v<0?50-w:50}%"></i></div><b>${num(v)}</b></div>`)(Math.abs(v)/Math.max(.5,evl[0][1])*50,i)).join('')}<small>Average win or loss, in bets</small></div><p>The core of blackjack is to always pick the highest EV.</p></div>
   <div class="opg" id="op2" aria-hidden="true"><h2 tabindex="-1">The goal</h2><p>Beat the dealer. End closer to 21, or let the dealer go over. If you go over, you lose.</p><div class="cards">${cardH({r:1,s:3})}${cardH({r:13,s:0})}</div><p>Face cards count 10.<br>An ace counts 1 or 11.</p></div>
   <div class="opg" id="op1"><h2 tabindex="-1">The book</h2><p>Players call the best play for every hand “the book”. Here you learn it.</p><table aria-label="Part of the strategy chart"><tr><th scope="col"><span class="sr">Your total</span></th>${rows.map(u=>`<th scope="col">${u}</th>`).join('')}</tr>${line(9,'DDDHH')}${line(10,'DDDDD')}${line(11,'DDDDD')}${line(12,'SSSHH')}</table></div>`);
   o.insertAdjacentHTML('beforeend',`<div class="oft" style="${land?`left:${x+w+24}px;right:24px;top:0;bottom:0`:`left:0;right:0;top:${y+h+12}px;bottom:${22+sb}px`}"><button class="big" id="opb">Next</button><button class="osk" id="opk">Skip</button></div>`);
@@ -2099,7 +2186,7 @@ function intro(){
   opAn(f,[{left:p(-20),top:p(-20),width:p(W+40),height:p(H+40),borderRadius:'60px'},{left:p((W-fw)/2),top:p(12),width:p(fw),height:p(H-24-sb),borderRadius:'26px'}],500,650);opAn(f,[{opacity:0},{opacity:1}],0,500,'ease');
   opAn(bo,mv,500,650);opAn(o.querySelector('.oc'),[{transform:'none'},{transform:'rotateY(-100deg)'}],1250,750);opAn(o.querySelector('.oft'),[{opacity:0},{opacity:1}],1800,300,'ease');
   opLater(()=>$('op1')?.firstChild.focus({preventScroll:true}),2000);
-  let n=0;$('opk').onclick=introEnd;$('opb').onclick=()=>{if(++n>2)return firstHand();const a=$('op'+n),b=$('op'+(n+1));a.classList.add('tn');blad();a.setAttribute('aria-hidden','true');b.removeAttribute('aria-hidden');b.firstChild.focus({preventScroll:true});if(n===2)$('opb').textContent='Play a hand'};
+  let n=0;$('opk').onclick=introEnd;$('opb').onclick=()=>{if(++n>3)return firstHand();const a=$('op'+n),b=$('op'+(n+1));a.classList.add('tn');blad();a.setAttribute('aria-hidden','true');b.removeAttribute('aria-hidden');b.firstChild.focus({preventScroll:true});if(n===3)$('opb').textContent='Play a hand'};
 }
 // Øvingshånden spilles på det vanlige bordet med spillets egen kode (utdeling, valg, dealerens kort, fasit), så endringer i spillet kommer med her av seg selv.
 // Bare kortene og hintene er bestemt på forhånd: 8 mot 10, så 18, mot dealerens 17. G.intro: teller ikke i noe og lagres ikke
@@ -2114,7 +2201,7 @@ async function firstHand(){
 }
 const hint=()=>msg(`<span class="say">${HINT[G.log.length][1]}</span>`);
 async function introDone(){
-  stats();draw();shine();bar();msg('18 beats 17. You win.');told();G.note='After every hand, you see the EV of each play. The highest is the best play.';feedback();await toFb();
+  stats();draw();shine();bar();msg('18 beats 17. You win.');told();G.note='In a normal game, you see the EV of each play after every hand. The highest is the best play.';feedback();await toFb();
 }
 // Tilbake til boka. Lå det en øvelse på bordet, venter den fortsatt
 function introLeave(){ep++;busy=false;G=paused;paused=null;show('home')}
@@ -2155,7 +2242,7 @@ function choose(){
   const o=$('op'),GIK=$('gear').innerHTML.replace('<svg','<svg class="gik"'),SP=[[2400,'Very slow'],[1600,'Slow'],[900,'Medium'],[600,'Fast'],[350,'Very fast']],TN=[['normal','Normal','There was a better play'],['strict','Strict','Wrong. Look again'],['supportive','Supportive','Not quite. You’ll get it!'],['dry','Witty','Wrong. The book winced']];
   const RR=[['h17','Dealer on soft 17','A 17 with an ace counted as 11',[[0,'Stands'],[1,'Hits']]],['rdas','Double after split','Double your bet on a split hand',[[0,'Yes'],[2,'No']]],['rsur','Surrender','Give up a hand for half the bet',[[0,'Yes'],[4,'No']]],['rdk','Decks','How many the dealer uses',[[0,'8'],[8,'6'],[16,'4']]]];
   const pick=(name,list,attr)=>Object.keys(list).map(k=>`<label><input type="radio" name="ov${name}" value="${k}"><i data-${attr}="${k}"></i><span>${list[k]}</span></label>`).join('');
-  const head=(t,k)=>`<div class="ovh"><h2 tabindex="-1">${t}</h2><span>${k} of 3</span></div>`;
+  const head=(t,k)=>`<div class="ovh"><h2 tabindex="-1">${t}</h2><span>${k} of 4</span></div>`,MD=[['Play','You see the best play after every hand.'],['Campaign','You start with 10 units. How long can you last?'],['Closed Book','Ten hands without help, then a score out of 100.'],['Zen','Just play. No feedback, and nothing counts.'],['Drills','Practice one kind of hand, or your own mistakes.']];
   o.innerHTML=`<div class="ova"><div class="felt" aria-hidden="true"><div><div class="cards dlr" id="ovd"></div><div class="lab"></div></div><div><div class="cards" id="ovy"></div><div class="lab" id="ovt"></div></div></div><div class="ovp"><div class="ovw"><section id="ov1">${head('Your table',1)}
   <fieldset class="look" id="ovth"><legend>Theme</legend>${pick('theme',THEMES,'theme')}</fieldset><fieldset class="look" id="ovfe"><legend>Felt</legend>${pick('felt',FELTS,'p')}</fieldset>
   <div class="set"><label for="ovx">Card sounds</label><input type="checkbox" role="switch" id="ovx"></div>
@@ -2165,13 +2252,17 @@ function choose(){
   <div class="set"><label for="ovc">Show total</label><input type="checkbox" role="switch" id="ovc"></div>
   <div class="set tch ovgs"><label for="ovg">Hand gestures<small id="ovgt"></small></label><input type="checkbox" role="switch" id="ovg"></div>
   <div class="set sp"><span class="lb" id="ovf">Feedback</span><div class="tn4" id="ovto" role="group" aria-labelledby="ovf">${TN.map(([v,t,x])=>`<button data-v="${v}">${t}<small>“${x}”</small></button>`).join('')}</div></div>
-  <p class="ovn">During a hand, ${GIK} has speed, sounds and total.</p><div class="ovb"><button class="ovbk" id="ovk">Back</button><button class="big" id="ovn2">Next</button></div></section>
+  <p class="ovn">During a hand, ${GIK} has speed, card sounds${TOUCH?', total and gestures':' and total'}.</p><div class="ovb"><button class="ovbk" id="ovk">Back</button><button class="big" id="ovn2">Next</button></div></section>
   <section id="ov3">${head('Table rules',3).replace('<span>','<button id="ovstd">Reset to standard</button><span>')}
+  <div class="tn4" id="ovrv" role="group" aria-label="Table rules"><button data-v="0">Standard<small>A good place to start</small></button><button data-v="1">My own<small>Match a table you know</small></button></div>
+  <dl class="rsd">${RR.map(([k,t,s,v])=>`<div><dt>${t}</dt><dd>${v[0][1]}</dd></div>`).join('')}</dl>
   ${RR.map(([k,t,s,v])=>`<div class="set rr"><span id="l${k}"><b>${t}</b><small>${s}</small></span><div class="ovs${v.length>2?' t3':''}" data-r="${k}" role="group" aria-labelledby="l${k}">${v.map(([x,n])=>`<button data-v="${x}">${n}</button>`).join('')}</div></div>`).join('')}
-  <p class="ovn">Not sure? Keep the standard rules. The right plays follow what you choose, and you can change it all later under Settings.</p><div class="ovb"><button class="ovbk" id="ovk2">Back</button><button class="big" id="opb">Start</button></div></section></div></div></div>`;
+  <p class="ovn">The right plays follow the rules you choose. You can change them later under Settings.</p><div class="ovb"><button class="ovbk" id="ovk2">Back</button><button class="big" id="ovn3">Next</button></div></section>
+  <section id="ov4">${head('Ways to play',4)}<dl class="mds">${MD.map(([t,x])=>`<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl>
+  <p class="ovn">A new game starts on the first page. The other four are under Modes.</p><div class="ovb"><button class="ovbk" id="ovk3">Back</button><button class="big" id="opb">Start</button></div></section></div></div></div>`;
   // Endres gjennom de vanlige feltene i Settings, så alt lagres på samme måte
   const use=(id,k,v)=>{$(id)[k]=v;$(id).onchange({target:$(id)})},n=opn;let id=0;
-  const mark=()=>{o.querySelectorAll('[data-r]').forEach(g=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$(g.dataset.r).value)));$('ovstd').hidden=!cfg.h17;for(const [g,v] of [['ovsp',cfg.speed],['ovto',toneOf()]])[...$(g).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+  let egne=!!cfg.h17;const mark=()=>{$('ov3').classList.toggle('std',!egne);[...$('ovrv').children].forEach((b,i)=>b.setAttribute('aria-pressed',!!i===egne));o.querySelectorAll('[data-r]').forEach(g=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$(g.dataset.r).value)));$('ovstd').hidden=true;for(const [g,v] of [['ovsp',cfg.speed],['ovto',toneOf()]])[...$(g).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
     $('ovg').checked=!!cfg.ges;$('ovgt').textContent=cfg.ges?Object.values(GH).join('. ').replaceAll(': ',': ')+'.':'Tap and swipe instead of using buttons';$('ovc').checked=!!cfg.sum;$('ovx').checked=!!cfg.snd;$('ovps').checked=!!cfg.psnd;
     for(const [g,v] of [['ovth',document.documentElement.dataset.theme],['ovfe',document.documentElement.dataset.felt]])$(g).querySelector(`[value=${v}]`).checked=true};
   const you=[{r:7,s:0},{r:4,s:1}],tl=()=>{const k=$('ovy').children.length;$('ovt').innerHTML=cfg.sum&&k?sumH(you.slice(0,k),'You have'):''};
@@ -2184,9 +2275,9 @@ function choose(){
   $('ovsp').onclick=e=>{const b=e.target.closest('button');if(b){use('speed','value',b.dataset.v);mark();wake();demo()}};
   $('ovto').onclick=e=>{const b=e.target.closest('button');if(b){use('tone','value',b.dataset.v);mark()}};
   $('ovg').onchange=e=>{const v=e.target.checked;use('ges','checked',v);if(v&&!cfg.gh)use('gshow','checked',true);mark()};$('ovc').onchange=e=>{use('sum','checked',e.target.checked);tl()};$('ovx').onchange=e=>use('snd','checked',e.target.checked);$('ovps').onchange=e=>use('psnd','checked',e.target.checked);
-  const to=k=>{for(const i of[1,2,3]){$('ov'+i).inert=i!==k;$('ov'+i).classList.toggle('av',i!==k)}o.querySelector('.ovp').scrollTop=0;$('ov'+k).querySelector('h2').focus({preventScroll:true})};
-  $('ovn').onclick=$('ovk2').onclick=()=>to(2);$('ovk').onclick=()=>to(1);$('ovn2').onclick=()=>to(3);
-  $('ov3').onclick=e=>{const b=e.target.closest('[data-r] button');if(b)use(b.parentNode.dataset.r,'value',b.dataset.v),mark()};$('ovstd').onclick=()=>{cfg.h17=0;ruled();mark();$('ov3').querySelector('h2').focus({preventScroll:true})};$('opb').onclick=e=>{e.stopPropagation();id++;introHome()};mark();wake();demo();to(1);
+  const to=k=>{for(const i of[1,2,3,4]){$('ov'+i).inert=i!==k;$('ov'+i).classList.toggle('av',i!==k)}o.querySelector('.ovp').scrollTop=0;$('ov'+k).querySelector('h2').focus({preventScroll:true})};
+  $('ovn').onclick=$('ovk2').onclick=()=>to(2);$('ovk').onclick=()=>to(1);$('ovn2').onclick=$('ovk3').onclick=()=>to(3);$('ovn3').onclick=()=>to(4);
+  $('ovrv').onclick=e=>{const b=e.target.closest('button');if(!b)return;egne=b.dataset.v==='1';if(!egne&&cfg.h17){cfg.h17=0;ruled()}mark()};$('ov3').onclick=e=>{const b=e.target.closest('[data-r] button');if(b)use(b.parentNode.dataset.r,'value',b.dataset.v),mark()};$('ovstd').onclick=()=>{cfg.h17=0;ruled();mark();$('ov3').querySelector('h2').focus({preventScroll:true})};$('opb').onclick=e=>{e.stopPropagation();id++;introHome()};mark();wake();demo();to(1);
 }
 // Vis introduksjonen på nytt, fra innstillingene
 $('intro').onclick=()=>{if($('op'))return;newOp().innerHTML=OPS;intro()};
@@ -2310,7 +2401,7 @@ const TIPS=[
 [[6,6],[7,8],'P','T','Get out of that twelve. Split.','You would swap one weak hand for two. Split 6s only vs 2 to 6.'],
 [[6,6],[4,5,6],'S','P','Twelve against a bust card. Stand.','That goes for other 12s. Two 6s do better as two hands here.'],
 [[2,2],[8,9,10],'P','T','I always split twos. They’re only twos.','That puts a second bet out against a strong card. Hit.'],
-[[2,2],[4,5,6],'T','P','Twos are rubbish. Don’t pay for them twice. Just hit.','The dealer is weak, and that is when two bets are better than one.'],
+[[2,2],[4,5,6],'T','P','Twos are junk. Don’t pay for them twice. Just hit.','The dealer is weak, and that is when two bets are better than one.'],
 [[3,3],[4,5,6],'T','P','Why put more money on a pair of threes? Just hit.','Because the dealer busts so often here. Split 3s vs 2 to 7.'],
 [[3,3],[8,9],'P','T','Pairs are lucky. Split them.','Not against a strong card. Hit.'],
 [[1,1],[9,10],'T','P','Aces against that? Keep it to one bet and hit.','Together they make 12. Apart, each is the best start you can have.'],
@@ -2543,8 +2634,8 @@ const cap1=x=>x[0].toUpperCase()+x.slice(1),mem=(k,v)=>{try{if(v===undefined)ret
 // --- Bordprat
 // Hvem som sier det: et navn og et sted, eller en fast figur. Bare oppdiktede folk, og navnet skal aldri røpe om rådet er godt eller dårlig
 const NAMES=['Ray','Lou','Vic','Mona','Dot','Earl','Gus','Hattie','Milo','Opal','Otis','Pearl','Rufus','Sal','Trudy','Wendell','Agnes','Barney','Cleo','Dexter','Edna','Floyd','Greta','Hank','Ida','Jasper','Lottie','Mabel','Ned','Olive','Percy','Queenie','Roscoe','Stella','Theo','Ursula','Vernon','Wilma','Zelda','Archie','Bernice','Clyde','Doris','Elmer','Faye','Gladys','Homer','Inez','Judd','Lionel','Marge','Norris','Petra','Quentin','Rhoda','Silas','Thelma','Virgil','Winnie','Yvette','Ambrose','Bertram','Clementine','Cornelius','Drusilla','Ebenezer','Euphemia','Ferdinand','Gertrude','Hortense','Ignatius','Jedediah','Leopold','Lucretia','Mortimer','Millicent','Octavia','Orville','Prudence','Phineas','Reginald','Rosamund','Thaddeus','Ulysses','Winifred','Wolfgang','Zebulon','Balthazar','Araminta','Barnaby','Cuthbert','Dorothea','Eustace','Fenwick','Gulliver','Hildegard','Isidore','Lavinia','Montgomery','Narcissa','Obadiah','Peregrine','Quillon','Rowena','Sylvester','Tabitha','Umberto','Valentina','Wilhelmina','Xanthe','Yorick','Zephyrine','Algernon','Bartholomew','Cressida','Desmond','Evangeline','Adelaide','Alistair','Alma','Anselm','Antonia','Arlo','Astrid','Aubrey','Augusta','Aurelia','Basil','Beatrix','Bertha','Birdie','Blanche','Boris','Bruno','Calliope','Caspian','Cecil','Celeste','Chester','Claudette','Clarence','Constance','Cosmo','Cyril','Dagmar','Delphine','Dilys','Dmitri','Edgar','Edwina','Elspeth','Emmett','Enid','Ernestine','Esmeralda','Ethel','Felix','Fergus','Finola','Flossie','Garnet','Gideon','Gilbert','Giselle','Godfrey','Griselda','Harriet','Hector','Henrietta','Horatio','Hubert','Ingeborg','Iris','Ivor','Jemima','Jerome','Josephine','Kasimir','Lancelot','Leopoldine','Linus','Lucinda','Ludwig','Magnolia','Marcel','Matilda','Maude','Maximilian','Mildred','Minerva','Mungo','Nestor','Nigel','Odette','Olaf','Ottoline','Pascal','Philomena','Pip','Poppy','Primrose','Ramona','Rupert','Sigrid','Solveig','Tarquin','Torvald','Ulrika','Vera','Viola','Waldo','Wilfred','Ximena','Yolanda','Zachary'],
-  SPOTS=['seat 1','seat 2','seat 3','seat 4','seat 5','seat 6','first base','third base','behind you','just watching','next table','new in town','on a coffee break','waiting for a seat','back from the buffet','down to one chip','first time here','been here since noon','here for the air con','holding a cold coffee','corner seat','same shirt since Friday','shuffling a napkin','looking for a pen','in the wrong casino','missed the bus','humming quietly','out of small chips'],
-  CAST=['Uncle Morty, has a system','Aunt Mildred, knits between hands','Grandma Ruth, up since four','Cousin Lenny, somebody’s cousin','Captain Nibs, owns a canoe','Doc Pickles, not a doctor','Professor Plonk, never says of what','Sir Reginald Bunt, knighted by himself','Lady Marmaduke, drops her chips','The Colonel, never served','The Accountant, off the clock','The Plumber, here about the sink','Big Tiny, average height','Slim Gravy, wearing sunglasses','Two-Coat Tony, still cold','Left-Hand Lars, right-handed','Quiet Gary, not quiet','Fast Eunice, takes her time','Lucky Pete, down again','Unlucky Pete, no relation','Seven-Deck Sue, miscounted once','Maybe Mavis, almost certain','Biscuit, won’t explain the name','Moss, one name only','Old Turnip, 34 years old','Young Turnip, 71 years old','Baron von Snack, near the buffet','Countess Olga, counts nothing','Dr. Wobble, balance expert','Madame Fig, reads tea leaves','Hugo the Mild, very calm','Ingrid the Bold, orders water','Nils Who Knows, does he?','Bernt, on holiday since May','Fishbowl Phil, three-minute memory','Elbows McGraw, needs more room','Mr. Lint, checks his pockets','Mrs. Lint, has the chips','The Twins, only one showed up','Parsley Jones, always on the side','Gravel Annie, soft voice','Teapot Ted, short and stout','Agent Mango, undercover','Cardigan Bob, came prepared','Velvet Doug, wears denim','Noodle, dealt with worse','Ferret Jim, no ferret','Kettle Kate, just getting warm','Wednesday Walt, also Thursdays','Cactus Joan, a bit prickly','Pudding Lane, sat down by mistake','Admiral Crouton, afraid of boats','Sprout, the tall one','Biff Tweed, dressed for golf','Turbo Edith, parked outside','Nobody Special, his words','Half-Price Hal, brought coupons','Spreadsheet Sven, on row 12','Pancake Rick, stacks his chips','Whispering Wanda, you heard her','Uncle Barnacle, smells of the sea','Aunt Paprika, tells long stories','Great-Aunt Clove, sharper than she looks','Cousin Dill, twice removed','Captain Mittens, always cold hands','Commodore Fudge, no boat either','Sergeant Muffin, retired baker','Judge Plum, never judged anything','Duke Wobbleton, duke of a small shed','Duchess Peppercorn, travels with a teapot','Lord Fiddlewick, lost his monocle','Dame Butterworth, sits very straight','Reverend Tubbs, praying for a parking spot','Professor Nettle, teaches geography','Dr. Crumb, doctor of crumbs','Nurse Thimble, on her night off','Inspector Marrow, looking into it','Detective Soup, close to a breakthrough','The Librarian, please whisper','The Locksmith, locked himself out','The Beekeeper, left the bees at home','The Piano Tuner, slightly flat','The Lighthouse Keeper, day off','The Magician, card tricks only','The Magician’s Assistant, knows how it’s done','The Neighbour, borrowed your ladder','The Other Dealer, on a break','The Bride’s Uncle, missed the wedding','The Night Shift, half asleep','The Early Bird, already going home','Little Bertha, very tall','Long Gone Greg, still here','Slow-Motion Moe, no hurry','Three-Hat Harriet, wearing one','Two-Nap Norman, just woke up','One-Shoe Wes, don’t ask','No-Phone Joan, lost it in 2009','Back-Row Barry, front row today','Left-Turn Lil, drives in circles','Wrong-Way Ray, came in through the kitchen','Loud Maud, says it twice','Soft Clive, please speak up','Honest Mabel, mostly','Reliable Rob, late again','Tidy Trish, stacks by colour','Dusty Quill, writes it all down','Rusty Hinge, creaks a little','Sandy Loam, keen gardener','Misty Vale, hard to see','Pepper Grinder, says when','Olive Pitts, watches her teeth','Marmalade Max, sticky chips','Porridge Paul, not too hot','Crumpet Carl, toasted','Waffle Wendy, can’t decide','Turnip Greens, no relation to Old Turnip','Mustard Mike, a bit much','Radish Ron, small but sharp','Custard Kim, wobbles under pressure','Gherkin, in a pickle','Button, lost one','Zip, takes forever','Hiccup, sorry','Tango, can’t dance','Waltz, can','Domino, falls easily','Yodel, not indoors','Kazoo Lou, asked to stop','Tuba Tina, needs two seats','Banjo Bill, only knows one song','Astronaut Ann, afraid of heights','Submarine Stan, keeps a low profile','Lawnmower Len, up at six on Sundays','Umbrella Ulf, expects rain indoors','Snorkel Sid, no pool here','Compass Claire, lost','Calendar Cal, one day at a time','Elevator Ed, has his ups and downs','Balcony Bea, sees everything','Doormat Dan, very welcoming','Gunnar the Patient, waiting since Tuesday','Olga the Swift, sprained ankle','Knut the Doubtful, not sure about this','Ragnhild the Punctual, five minutes early','Harald Lowhair, needs a trim','Leif the Late, missed the first shoe'];
+  SPOTS=['seat 1','seat 2','seat 3','seat 4','seat 5','seat 6','first base','third base','behind you','just watching','next table','new in town','on a coffee break','waiting for a seat','back from the buffet','down to one chip','first time here','been here since noon','here for the AC','holding a cold coffee','corner seat','same shirt since Friday','shuffling a napkin','looking for a pen','in the wrong casino','missed the bus','humming quietly','out of small chips'],
+  CAST=['Uncle Morty, has a system','Aunt Mildred, knits between hands','Grandma Ruth, up since four','Cousin Lenny, somebody’s cousin','Captain Nibs, owns a canoe','Doc Pickles, not a doctor','Professor Plonk, never says of what','Sir Reginald Bunt, knighted by himself','Lady Marmaduke, drops her chips','The Colonel, never served','The Accountant, off the clock','The Plumber, here about the sink','Big Tiny, average height','Slim Gravy, wearing sunglasses','Two-Coat Tony, still cold','Left-Hand Lars, right-handed','Quiet Gary, not quiet','Fast Eunice, takes her time','Lucky Pete, down again','Unlucky Pete, no relation','Seven-Deck Sue, miscounted once','Maybe Mavis, almost certain','Biscuit, won’t explain the name','Moss, one name only','Old Turnip, 34 years old','Young Turnip, 71 years old','Baron von Snack, near the buffet','Countess Olga, counts nothing','Dr. Wobble, balance expert','Madame Fig, reads tea leaves','Hugo the Mild, very calm','Ingrid the Bold, orders water','Nils Who Knows, does he?','Bernt, on vacation since May','Fishbowl Phil, three-minute memory','Elbows McGraw, needs more room','Mr. Lint, checks his pockets','Mrs. Lint, has the chips','The Twins, only one showed up','Parsley Jones, always on the side','Gravel Annie, soft voice','Teapot Ted, short and stout','Agent Mango, undercover','Cardigan Bob, came prepared','Velvet Doug, wears denim','Noodle, dealt with worse','Ferret Jim, no ferret','Kettle Kate, just getting warm','Wednesday Walt, also Thursdays','Cactus Joan, a bit prickly','Pudding Lane, sat down by mistake','Admiral Crouton, afraid of boats','Sprout, the tall one','Biff Tweed, dressed for golf','Turbo Edith, parked outside','Nobody Special, his words','Half-Price Hal, brought coupons','Spreadsheet Sven, on row 12','Pancake Rick, stacks his chips','Whispering Wanda, you heard her','Uncle Barnacle, smells of the sea','Aunt Paprika, tells long stories','Great-Aunt Clove, sharper than she looks','Cousin Dill, twice removed','Captain Mittens, always cold hands','Commodore Fudge, no boat either','Sergeant Muffin, retired baker','Judge Plum, never judged anything','Duke Wobbleton, duke of a small shed','Duchess Peppercorn, travels with a teapot','Lord Fiddlewick, lost his monocle','Dame Butterworth, sits very straight','Reverend Tubbs, praying for a parking spot','Professor Nettle, teaches geography','Dr. Crumb, doctor of crumbs','Nurse Thimble, on her night off','Inspector Marrow, looking into it','Detective Soup, close to a breakthrough','The Librarian, please whisper','The Locksmith, locked himself out','The Beekeeper, left the bees at home','The Piano Tuner, slightly flat','The Lighthouse Keeper, day off','The Magician, card tricks only','The Magician’s Assistant, knows how it’s done','The Neighbor, borrowed your ladder','The Other Dealer, on a break','The Bride’s Uncle, missed the wedding','The Night Shift, half asleep','The Early Bird, already going home','Little Bertha, very tall','Long Gone Greg, still here','Slow-Motion Moe, no hurry','Three-Hat Harriet, wearing one','Two-Nap Norman, just woke up','One-Shoe Wes, don’t ask','No-Phone Joan, lost it in 2009','Back-Row Barry, front row today','Left-Turn Lil, drives in circles','Wrong-Way Ray, came in through the kitchen','Loud Maud, says it twice','Soft Clive, please speak up','Honest Mabel, mostly','Reliable Rob, late again','Tidy Trish, stacks by color','Dusty Quill, writes it all down','Rusty Hinge, creaks a little','Sandy Loam, keen gardener','Misty Vale, hard to see','Pepper Grinder, says when','Olive Pitts, watches her teeth','Marmalade Max, sticky chips','Porridge Paul, not too hot','Crumpet Carl, toasted','Waffle Wendy, can’t decide','Turnip Greens, no relation to Old Turnip','Mustard Mike, a bit much','Radish Ron, small but sharp','Custard Kim, wobbles under pressure','Gherkin, in a pickle','Button, lost one','Zip, takes forever','Hiccup, sorry','Tango, can’t dance','Waltz, can','Domino, falls easily','Yodel, not indoors','Kazoo Lou, asked to stop','Tuba Tina, needs two seats','Banjo Bill, only knows one song','Astronaut Ann, afraid of heights','Submarine Stan, keeps a low profile','Lawnmower Len, up at six on Sundays','Umbrella Ulf, expects rain indoors','Snorkel Sid, no pool here','Compass Claire, lost','Calendar Cal, one day at a time','Elevator Ed, has his ups and downs','Balcony Bea, sees everything','Doormat Dan, very welcoming','Gunnar the Patient, waiting since Tuesday','Olga the Swift, sprained ankle','Knut the Doubtful, not sure about this','Ragnhild the Punctual, five minutes early','Harald Lowhair, needs a trim','Leif the Late, missed the first shoe'];
 let usedW=[];
 const whoSays=dl=>{if(dl&&!rnd(12))return 'The dealer';for(;;){const w=rnd(5)<3?NAMES[rnd(NAMES.length)]+', '+SPOTS[rnd(SPOTS.length)]:CAST[rnd(CAST.length)],n=w.split(',')[0];if(!usedW.includes(n)){usedW=[...usedW,n].slice(-120);return w}}};
 let seenT=mem('bbtalk')||[];
@@ -2585,8 +2676,8 @@ function bokMap(){
   const bad={};for(const c in cellP)for(const u of UPS){const w=(ans[kx(c+'|'+u)]||[]).slice(-3).filter(x=>x[8]!==x[9]&&x[10]!=='c').length;if(w)(bad[c]=bad[c]||{w:0,u:+u}).w+=w}
   const top=Object.keys(bad).sort((x,y)=>bad[y].w-bad[x].w).slice(0,5),M=$('mtab');M.className='ybo';
   $('mi').innerHTML=done+pen?`<b class="big1">${done} of 280</b> squares in ink${pen?`, ${pen} in pencil`:''}. Tap a square for the numbers.`:'The book is empty. Every hand you play right writes a square.';
-  M.innerHTML=`${g}<div class="key"><span><span class="pn">H</span>Right once or twice in a row</span><span><span class="ik T">H</span>Three in a row</span><span><span class="ms">&nbsp;</span>Missed last time</span></div><p style="margin-top:0;font-size:14px">The letter is the right play with two cards. All games and practice count.</p>
-  ${done<280?'<button class="alt" id="ybd">Write ten more squares</button>':''}
+  M.innerHTML=`${done+pen?'':'<button class="big" id="ybd" style="margin:0 0 12px">Write your first ten squares</button>'}${g}<div class="key"><span><span class="pn">H</span>Right once or twice in a row</span><span><span class="ik T">H</span>Three in a row</span><span><span class="ms">&nbsp;</span>Missed last time</span></div><p style="margin-top:0;font-size:14px">The letter is the right play with two cards. All games and practice count.</p>
+  ${done<280&&done+pen?'<button class="alt" id="ybd">Write ten more squares</button>':''}
   <section id="lom"><h3>Your pocket page</h3>${top.length?`<p>Only the hands you still get wrong. It changes as you improve.</p><div class="lap"><h4>Before I sit down</h4>${top.map(c=>`<p><b>${cap1(spotN(c+'|2').split(' vs ')[0])}:</b> ${rule({p:cellP[c],up:bad[c].u,h17:cfg.h17,d:0})}</p>`).join('')}</div>`:'<p>Nothing to remember right now. The hands you miss end up here.</p>'}</section>`;
   if($('ybd'))$('ybd').onclick=()=>startDrill('blank');
 }
@@ -2610,7 +2701,7 @@ $('tab').addEventListener('click',e=>{const t=e.target.closest('td[data-id]');if
 const dDist=up=>Object.entries(engine(up,cfg.h17).dist).map(([k,q])=>[+k,q]),pc1=q=>(100*q).toFixed(1)+'%',endN=k=>k===22?'Bust':k,aN=u=>u===1?'an ace':u===8?'an 8':'a '+u;
 let dOpen=false;
 // Rad øverst i tabellen: hvor ofte dealeren buster, kolonne for kolonne
-const bustRow=()=>`<tr class="bst"><th scope="row">Bust %</th>${UPS.map(u=>{const q=engine(u,cfg.h17).dist[22];return `<td><button data-up="${u}" aria-label="Dealer shows ${F(u)}: busts ${Math.round(100*q)}% of the time"><b>${Math.round(100*q)}</b><i style="height:${(q*62).toFixed(1)}px"></i></button></td>`}).join('')}</tr>`;
+const busts=()=>`<section id="bst"><h3>How often the dealer busts</h3><p>In percent, by the card the dealer shows. Tap a bar to see where the dealer ends up.</p><div class="bs">${UPS.map(u=>{const q=engine(u,cfg.h17).dist[22];return `<button data-up="${u}" aria-label="Dealer shows ${F(u)}: busts ${Math.round(100*q)}% of the time"><b>${Math.round(100*q)}</b><i style="height:${(q*170).toFixed(1)}px"></i><span>${F(u)}</span></button>`}).join('')}</div></section>`;
 // Stolper for 17 til 21 og bust. Med v (summen din) får de farge etter hva som skjer når du står
 const dBars=(up,v)=>{const D=dDist(up),M=Math.max(...D.map(x=>x[1]));return `<div class="db">${D.map(([k,q])=>{const c=v===undefined?k===22?'w':'n':k===22||k<v?'w':k===v?'p':'l';return `<div class="ev"><span>${endN(k)}</span><div class="dt"><i class="${c}" style="width:${100*q/M}%"></i></div><b>${pc1(q)}</b></div>`}).join('')}</div>`};
 const dHand=l=>{const t=sum(l.p),v=val(t,l.p.includes(1)),D=dDist(l.up),s=f=>D.reduce((a,[k,q])=>a+(f(k)?q:0),0),w=s(k=>k===22||k<v),p=s(k=>k===v);
@@ -2764,7 +2855,7 @@ let bbLink=async()=>{},bbCode=()=>{},bbSave=()=>{};
   const unpack=async t=>{t=t.replace(/\s+/g,'');if(!t.startsWith(FMT))throw 0;const b=Uint8Array.from(atob(t.slice(FMT.length)),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await pipe(b,new DecompressionStream('deflate-raw'))))};
   const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
   // Koden kan komme fra hvem som helst. Spillets egne data har aldri tegn som kan bli til HTML
-  const good=o=>isO(o)&&!/[<>&'`\\]/.test(JSON.stringify(o))&&isO(o.st)&&Object.keys(DEF.st).every(k=>Number.isFinite(o.st[k]))&&isO(o.cfg)&&Array.isArray(o.hist)&&isO(o.cells)&&isO(o.miss)&&['run','last','camp'].every(k=>o[k]==null||isO(o[k])&&Array.isArray(o[k].log));
+  const good=o=>isO(o)&&!/[<>&'`\\]/.test(JSON.stringify(o))&&isO(o.st)&&Object.keys(DEF.st).every(k=>Number.isFinite(o.st[k]))&&isO(o.cfg)&&Array.isArray(o.hist)&&isO(o.cells)&&isO(o.miss)&&(o.tests==null||Array.isArray(o.tests)&&o.tests.every(x=>isO(x)&&Number.isFinite(x.t)&&Number.isFinite(x.s)))&&['run','last','camp'].every(k=>o[k]==null||isO(o[k])&&Array.isArray(o[k].log));
   let gone=false;
   $('move').onclick=async()=>{
     dlg(`<h2 id="dlh">Move progress</h2><p>Copy the code here, then paste it in the game on your other device. Loading a code replaces the progress on this device.</p><textarea id="mvt" aria-label="Progress code" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Paste a code here"></textarea><div class="mvb"><button class="alt" id="mvc">Copy my code</button><button class="big" id="mvl">Load code</button></div><p id="mvs" role="status"></p><button class="alt" id="dlx">Close</button>`);
@@ -2783,7 +2874,7 @@ let bbLink=async()=>{},bbCode=()=>{},bbSave=()=>{};
   if('serviceWorker'in navigator){
     const had=!!navigator.serviceWorker.controller;let fresh=false;
     // Ny versjon tas i bruk bare på forsiden, aldri midt i en hånd
-    const swap=()=>{if(fresh&&!gone&&!$('op')&&view==='home'&&!busy&&!Object.values(stash).some(Boolean)&&!document.body.dataset.p&&!$('dlg').open){gone=true;location.reload()}};
+    const swap=()=>{if(fresh&&!gone&&!$('op')&&view==='home'&&!busy&&!Object.values(stash).some(Boolean)&&!T10&&!document.body.dataset.p&&!$('dlg').open){gone=true;location.reload()}};
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){fresh=true;swap()}});
     document.addEventListener('opened',swap);
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){r.update().catch(()=>{});swap()}})).catch(()=>{});
