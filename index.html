@@ -415,7 +415,7 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
 .tsn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;padding:12px 0;border-block:1px solid var(--rule);text-align:center}.tsn b{display:block;font-size:20px;line-height:1.3}.tsn span{font-size:14px;color:var(--soft)}
 .tsr{display:grid;grid-template-columns:6em minmax(0,1fr) 3.6em;gap:10px;align-items:center;padding:3px 0}.tsr div{height:10px;border-radius:5px;background:var(--rule);overflow:hidden}.tsr i{display:block;height:100%;background:var(--ok)}.tsr b{text-align:right}
 #dlg .tsr+.dsh{margin-top:18px}.tsl{list-style:none;margin:0 0 6px;padding:0;border-top:1px solid var(--rule)}.tsl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--rule)}.tsl small{grid-column:1/-1;font-size:15px;line-height:1.4;color:var(--soft)}.tsl i{font-style:normal;font-weight:700;color:var(--ok)}.tsl .p0{color:var(--bad)}.tsl .p5{color:#7d5300}
-#dlg details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+#dlg details:not(.why){padding:0}#dlh:focus{outline:none}#dlg details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 /* Oppsummeringen etter en drill */
 .dsb{list-style:none;margin:0 0 6px;padding:0;border-top:1px solid var(--rule)}.dsb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--rule)}.dsb b{font-size:17px}.dsb small{grid-column:1;font-size:15px;color:var(--soft)}.dsb i{font-style:normal;font-weight:600;font-size:15px;align-self:center;grid-area:1/2/3/3}
 #dlg h3.dsh{margin:2px 0 8px;font-size:17px}#dlg .dsa{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:12px 18px 18px;background:var(--paper);display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.dsa button{min-height:50px}.dsa #dla{background:var(--gold);color:var(--ink)}
@@ -540,7 +540,7 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
 #bn{flex:1 1 100%;margin:0;text-align:center;font-size:14px}@media(min-width:960px){.bets{flex:2 1 440px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bin h3{margin:14px 0 4px;font-size:16px}:is(#sets,#chart) details{padding:0;border-top:1px solid var(--rail)}
-#lastg{display:grid;grid-template-columns:1fr auto auto;gap:0 10px;align-items:center;width:100%;padding:8px 0;text-align:left;background:none;color:var(--pale);border-radius:0}#lastg:focus-visible,summary:focus-visible{outline-offset:-3px}
+#lastg{display:grid;grid-template-columns:1fr auto auto;gap:0 10px;align-items:center;width:100%;padding:8px 0;text-align:left;background:none;color:var(--pale);border-radius:0}#lastg:focus-visible{outline-offset:-3px}summary:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
 #lastg small{grid-column:1/-1;grid-row:2;font-size:14px;font-weight:400;opacity:.85}#lastg i{font-style:normal;font-size:22px;line-height:1}
 #hist .row{grid-template-columns:8.6em 1fr 3em}#hist .row span{white-space:nowrap}#hist .row div{background:var(--cell)}#hist .row i{background:#93c4a4}#hist .note{color:inherit;margin:4px 0 14px}
 details{padding:0 16px}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
@@ -1543,7 +1543,7 @@ function spots(cat){
     if(CATS[cat][2](x))out.push({p,up,k:(k=>k.n===3&&k.a.length&&Date.now()-parseInt(k.a[k.a.length-1].slice(0,8),36)>OLD?.5:k.n)(ink(id+'|'+up))})})));
   return mix(out).sort((a,b)=>b.k-a.k); // tas fra slutten: først det som ikke er skrevet i boka
 }
-const dlg=h=>{const f=document.activeElement?.id;$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();else if(/^x[01]$/.test(f))$(f)?.focus({preventScroll:true});$('dlg').scrollTop=0;$('dlx').onclick=()=>$('dlg').close()};
+const dlg=h=>{const f=document.activeElement?.id;$('dlg').innerHTML=h;if(!$('dlg').open){$('dlg').showModal();if(document.activeElement?.matches('summary')){$('dlh').tabIndex=-1;$('dlh').focus({preventScroll:true})}}else if(/^x[01]$/.test(f))$(f)?.focus({preventScroll:true});$('dlg').scrollTop=0;$('dlx').onclick=()=>$('dlg').close()};
 const seg=n=>{document.body.dataset.seg=n;[...$('seg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};[...$('seg').children].forEach((b,i)=>b.onclick=()=>seg(i));seg(0);
 const sg2=n=>{document.body.dataset.sg2=n;[...$('sg2').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};[...$('sg2').children].forEach((b,i)=>b.onclick=()=>sg2(i));sg2(0);
 function picks(){
