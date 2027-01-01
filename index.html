@@ -684,6 +684,7 @@ body:not([data-v=play])>:is(header,main){display:none}body:not([data-v=play]){mi
 :is(#zenm,#testm,#campm){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-bottom:20px!important}:is(#zenm,#testm,#campm)>div:first-child{display:contents}:is(#zenm,#testm,#campm) h2{font-size:24px;margin:0}:is(#zenm,#testm,#campm) p{grid-column:1/-1}:is(#zenm,#testm,#campm) .note{margin:0}#campm .acts{grid-area:1/2;flex-wrap:nowrap;gap:8px}:is(#zb,#tsb,#campm .acts button){min-height:44px;padding:0 16px}:is(#zb,#tsb,#campm .acts button:first-child){background:var(--gold);color:var(--ink)}#zb,#tsb{grid-area:1/2}#pgs #testm .note{font-weight:700}
 .bp .pan>h2{font-size:24px;margin-bottom:8px}
 #dlist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 0;border-radius:0;border-top:1px solid var(--rail);background:none;color:inherit;text-align:left;white-space:nowrap}#dlist small{white-space:normal;font-size:14px;font-weight:400;color:#ddccb2;text-align:right}#dlist button:disabled{opacity:.62;cursor:default}#dlist button:focus-visible{outline-offset:-3px}
+#dlist .mkort{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:#00000038;box-shadow:inset 0 0 0 1px #ffffff14;border-radius:14px;padding:14px 14px 16px 16px;margin:0 0 10px}#dlist .mkort h2{font-size:24px;margin:0}#dlist .mkort p{grid-column:1/-1;margin:0}#dlist .mkort button{width:auto;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--gold);color:var(--ink)}#dlist .mkort+button{border-top:0}
 #mi{background:none}#mi.stk{background:color-mix(in oklab,var(--c) 88%,#fff);box-shadow:0 -30px 0 color-mix(in oklab,var(--c) 88%,#fff),0 1px 0 var(--rail)}
 :is(#sets,#chart,#map,#ybk) .note{color:#ddccb2}
 /* Bred skjerm: boka ligger midt på bordet */
@@ -1427,6 +1428,8 @@ function decisions(L,up){
     return `<section class="hnd"><h3>Hand ${i+1}<span>${(t=>t[0].toUpperCase()+t.slice(1))(sumTxt(h.c))} (${h.c.map(c=>face(c.r)).join(', ')})${h.res?'. '+h.res:''}</span></h3>${own.map(l=>one(l)).join('')||`<p class="note">${up?'See the mistake at the top.':h.ace?'Split aces get one card each.':'Nothing to decide.'}</p>`}</section>`}).join('');
 }
 // Overskriften og linjen under, trukket én gang per hånd og tonefall. Teksten på bordet begynner med den samme overskriften når alt får plass på én linje
+// Linjer der det er tomt: wit(med Witty, ellers)
+const wit=(d,n='')=>cfg.tone==='dry'?d:n;
 const toneOf=()=>BANK[cfg.tone]?cfg.tone:'normal',full=l=>({...l,up:pt(G.dealer[0]),h17:G.h17});
 function said(){const t=toneOf();G.say=G.say||{};if(!G.say[t]){const L=G.log.map(full);G.say[t]=phrase(t,{...kind(L,G.net,G.hands[0].sur),nb:L.some(l=>!!differs(l))})}return G.say[t]}
 const dot=h=>/[!?]$/.test(h)?h:h+'.';
@@ -1554,7 +1557,7 @@ const dlg=h=>{const f=document.activeElement?.id;$('dlg').innerHTML=h;if(!$('dlg
 const seg=n=>{document.body.dataset.seg=n;[...$('seg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};[...$('seg').children].forEach((b,i)=>b.onclick=()=>seg(i));seg(0);
 const sg2=n=>{document.body.dataset.sg2=n;[...$('sg2').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};[...$('sg2').children].forEach((b,i)=>b.onclick=()=>sg2(i));sg2(0);
 function picks(){
-  $('dlist').innerHTML=`<button id="dr" ${left()?'':'disabled'}>Your mistakes<small>${left()?cnt(left(),'spot','spots')+' to practice':'None right now'}</small></button>${Object.keys(CATS).filter(k=>k!=='close'&&(k!=='sur'||!NOG(cfg.h17))).map(k=>`<button data-c="${k}">${CATS[k][0]}<small>${CATS[k][1]}</small></button>`).join('')}`;
+  $('dlist').innerHTML=`${left()?`<div class="mkort"><h2>Your mistakes</h2><button id="dr">Start</button><p>${cnt(left(),'spot is','spots are')} ready to practice. Get one right and it comes back another day.</p></div>`:`<button id="dr" disabled>Your mistakes<small>${wit('Nothing to fix. Suspicious.','None right now')}</small></button>`}${Object.keys(CATS).filter(k=>k!=='close'&&(k!=='sur'||!NOG(cfg.h17))).map(k=>`<button data-c="${k}">${CATS[k][0]}<small>${CATS[k][1]}</small></button>`).join('')}`;
   $('dr').onclick=()=>drill();$('dlist').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>NEW[b.dataset.c]?startDrill(b.dataset.c):askHands(b.dataset.c));
 }
 // Etter valg av drill: hvor mange hender. Sist valgte er uthevet, og et trykk starter
@@ -1591,7 +1594,7 @@ function testSum(x){
 function goTest(){if((active==='drill'?G:stash.drill)?.cat==='test')resume('drill');else if(T10){switchTo('drill');G=null;drill('test')}else startDrill('test')}
 function result(c,x){if(c==='test')return testSum(x);if(c==='talk')return talkEnd(x);if(c==='blank')NEW.blank.end();
   const all=x.ok===x.dec;
-  drillSum(c,x,`${x.ok} of ${x.dec} plays correct`,`${c==='blank'?'Your book':c?CATS[c][0]:'Your mistakes'}. ${all?'No mistakes.':c?'The ones you missed are saved in Your mistakes.':''}${c?'':left()?` ${cnt(left(),'spot','spots')} left to practice.`:' That was all for now.'}`.replace(/  +/g,' '));
+  drillSum(c,x,`${x.ok} of ${x.dec} plays correct`,`${c==='blank'?'Your book':c?CATS[c][0]:'Your mistakes'}. ${all?'No mistakes.':c?'The ones you missed are saved in Your mistakes.':''}${c?'':left()?` ${cnt(left(),'spot','spots')} left to practice.`:' That was all for now.'+wit(' The book misses them already.')}`.replace(/  +/g,' '));
 }
 function drill(cat=''){
   if(active!=='drill'||!G||(G.cat||'')!==cat){switchTo('drill');G=null;prev=''}
@@ -1706,7 +1709,7 @@ function watch(r,max,skip=0){
   if(!all.length){
     if(r.camp||!r.log.length)return '<p>You made no mistakes.</p>';
     const seen={},t=r.log.filter(l=>!l.q&&!l.lim).sort((x,y)=>x.m-y.m).filter(l=>{const n=spot(l).n;return !seen[n]&&(seen[n]=1)}).slice(0,3);
-    return `<p>You made no mistakes. These were the closest calls, the easiest ones to miss next time.</p><ul>${t.map(l=>`<li><h3>${spot(l).n}</h3><p>${rule(l)}</p>${l.f?box(bothWhy({...l,o:evs(l)}),'',1):l.m<.02?box(differs(l)+near(l),differs(l)):''}</li>`).join('')}</ul>`}
+    return `<p>You made no mistakes. ${wit('The book has nothing to add, except the closest calls:','These were the closest calls,')} the easiest ones to miss next time.</p><ul>${t.map(l=>`<li><h3>${spot(l).n}</h3><p>${rule(l)}</p>${l.f?box(bothWhy({...l,o:evs(l)}),'',1):l.m<.02?box(differs(l)+near(l),differs(l)):''}</li>`).join('')}</ul>`}
   return `<ul>${all.slice(skip,skip+max).map(x=>{const m={};for(const l of x.e){const k=`You ${l.q?INS[l.q].past:PAST[l.a]}${mix16(l.up,l.p)||mix18(l.up,l.h17,l.p)?' with '+l.p.map(F).join(','):''} vs ${F(l.up)}. The right play was to ${vb(l,l.b)}.`;m[k]=(m[k]||0)+(l.k||1)}
     return `<li><h3>${x.n}<span>EV loss ${lost(x.c)}</span></h3><p>${rule(x.l)}</p><p>${Object.keys(m).map(k=>k+(m[k]>1?` (${m[k]} times)`:'')).join(' ')}</p>${(d=>box((d||(r.camp&&!x.e[0].lim?why({...x.e[0],o:evs(x.e[0])}):''))+(e=>e?near(e):'')(x.e.find(l=>l.m<.003&&!l.lim)),d))((e=>e?differs(e):'')(x.e.find(l=>differs(l))))}</li>`}).join('')}</ul>`;
 }
@@ -1958,7 +1961,7 @@ $('speed').onchange=$('qspeed').onchange=e=>{cfg.speed=+e.target.value;controls(
 const quick=on=>{if(on){delete $('qend').dataset.sure;$('qend').textContent='End '+({camp:'Campaign',drill:tst()?'Closed Book':G?.cat?'drill':'practice'}[active]||'game');sure('qend',true,()=>endGame(active),'Tap again to end')}$('quick').hidden=!on;$('gear').setAttribute('aria-expanded',on)};
 $('gear').onclick=()=>quick($('quick').hidden);
 $('ges').onchange=$('qges').onchange=e=>{cfg.ges=e.target.checked;controls();save();bar()};
-$('tone').onchange=e=>{cfg.tone=e.target.value;save()};
+$('tone').onchange=e=>{cfg.tone=e.target.value;save();picks()};
 $('gshow').onchange=$('qgh').onchange=e=>{cfg.gh=e.target.checked;controls();save();bar()};
 { // Tolker fingrene på bordet: trykk, dobbelttrykk, sveip til siden, sveip opp, trykk med to, spre to
   const A0=new Map,now=()=>performance.now(),gap=m=>{const [a,b]=[...m.values()];return Math.hypot(a.x-b.x,a.y-b.y)};let g=null,tap=0;
@@ -2692,10 +2695,10 @@ function bokMap(){
     return `<td class="${c}" data-x="${x}" data-d="${k.a.map(y=>y[8]===y[9]?1:0).join('')}"><span aria-hidden="true">${k.n?CH[t]:''}</span>${tb(x)}</td>`});
   const bad={};for(const c in cellP)for(const u of UPS){const w=(ans[kx(c+'|'+u)]||[]).slice(-3).filter(x=>x[8]!==x[9]&&x[10]!=='c').length;if(w)(bad[c]=bad[c]||{w:0,u:+u}).w+=w}
   const top=Object.keys(bad).sort((x,y)=>bad[y].w-bad[x].w).slice(0,5),M=$('mtab');M.className='ybo';
-  $('mi').innerHTML=done+pen?`<b class="big1">${done} of 280</b> squares in ink${pen?`, ${pen} in pencil`:''}. Tap a square for the numbers.`:'The book is empty. Every hand you play right writes a square.';
+  $('mi').innerHTML=done+pen?`<b class="big1">${done} of 280</b> squares in ink${pen?`, ${pen} in pencil`:''}. Tap a square for the numbers.`:`The book is empty. ${wit('A quick read. ')}Every hand you play right writes a square.`;
   M.innerHTML=`${done+pen?'':'<button class="big" id="ybd" style="margin:0 0 12px">Write your first ten squares</button>'}${g}<div class="key"><span><span class="pn">H</span>Right once or twice in a row</span><span><span class="ik T">H</span>Three in a row</span><span><span class="ms">&nbsp;</span>Missed last time</span></div><p style="margin-top:0;font-size:14px">The letter is the right play with two cards. All games and practice count.</p>
   ${done<280&&done+pen?'<button class="alt" id="ybd">Write ten more squares</button>':''}
-  <section id="lom"><h3>Your pocket page</h3>${top.length?`<p>Only the hands you still get wrong. It changes as you improve.</p><div class="lap"><h4>Before I sit down</h4>${top.map(c=>`<p><b>${cap1(spotN(c+'|2').split(' vs ')[0])}:</b> ${rule({p:cellP[c],up:bad[c].u,h17:cfg.h17,d:0})}</p>`).join('')}</div>`:'<p>Nothing to remember right now. The hands you miss end up here.</p>'}</section>`;
+  <section id="lom"><h3>Your pocket page</h3>${top.length?`<p>Only the hands you still get wrong. It changes as you improve.</p><div class="lap"><h4>Before I sit down</h4>${top.map(c=>`<p><b>${cap1(spotN(c+'|2').split(' vs ')[0])}:</b> ${rule({p:cellP[c],up:bad[c].u,h17:cfg.h17,d:0})}</p>`).join('')}</div>`:`<p>Nothing to remember right now. ${wit('Travel light. ')}The hands you miss end up here.</p>`}</section>`;
   if($('ybd'))$('ybd').onclick=()=>startDrill('blank');
 }
 
