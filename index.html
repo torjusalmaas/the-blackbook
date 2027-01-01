@@ -459,7 +459,7 @@ dialog .t3{position:sticky;bottom:0;z-index:1}dialog .t3::before{content:"";posi
 <section class="bp" aria-label="Settings"><div class="bin"><h2 class="bh" tabindex="-1">Settings</h2><div id="sets">
  <fieldset class="look" id="look"><legend>Theme</legend></fieldset>
  <fieldset class="look" id="filt"><legend>Felt</legend></fieldset>
- <div class="set"><label for="speed">Dealing speed</label><select id="speed"><option value="2400">Very slow</option><option value="1600">Slow</option><option value="900">Medium</option><option value="600">Fast</option><option value="350">Very fast</option></select></div>
+ <div class="set"><label for="speed">Speed</label><select id="speed"><option value="2400">Very slow</option><option value="1600">Slow</option><option value="900">Medium</option><option value="600">Fast</option><option value="350">Very fast</option></select></div>
  <div class="set"><label for="tone">Feedback</label><select id="tone"><option value="normal">Normal</option><option value="strict">Strict</option><option value="supportive">Supportive</option><option value="dry">Witty</option></select></div>
  <div class="set"><label for="sum">Show total during play</label><input type="checkbox" role="switch" id="sum"></div>
  <div class="set"><label for="snd">Card sounds</label><input type="checkbox" role="switch" id="snd"></div>
@@ -1045,7 +1045,7 @@ function deep(l,short){
 {
 const $=i=>document.getElementById(i),lenOf=r=>r.camp?Infinity:r.len||50,played=r=>r.camp||r.broke||r.end?r.n:lenOf(r); // spill lagret før lengden kunne velges, var på 50
 let ep=0; // økes når et nytt spill starter, så utdelingen fra det gamle stopper
-// Dealing speed styrer tempoet i hele hånden. pace() skalerer en tid som passer på Medium, med grenser så bevegelser verken hakker eller drar ut
+// Speed styrer tempoet i hele hånden. pace() skalerer en tid som passer på Medium, med grenser så bevegelser verken hakker eller drar ut
 const beat=(a=.4,b=1.6)=>Math.max(a,Math.min(b,cfg.speed/900)),pace=(ms,a,b)=>ms*beat(a,b);
 const wait=ms=>{const e=ep;return new Promise(r=>setTimeout(()=>{if(e===ep)r()},ms))};
 const NAME={S:'Stand',T:'Hit',D:'Double',P:'Split',G:'Surrender'},VERB={S:'stand',T:'hit',D:'double',P:'split',G:'surrender'},CH={S:'S',T:'H',D:'D',P:'P',G:'R',Ds:'Ds',Ph:'Ph'},KEY={H:'T',R:'G'}; // T og G er de opprinnelige kodene for hit og surrender, og ligger i lagrede spill;
@@ -2248,7 +2248,7 @@ function choose(){
   <div class="set"><label for="ovx">Card sounds</label><input type="checkbox" role="switch" id="ovx"></div>
   <div class="set"><label for="ovps">Page sounds</label><input type="checkbox" role="switch" id="ovps"></div><div class="ovb"><button class="big" id="ovn">Next</button></div></section>
   <section id="ov2">${head('Your game',2)}
-  <div class="set sp"><span class="lb" id="ovl">Dealing speed</span><div class="ovs t5" id="ovsp" role="group" aria-labelledby="ovl">${SP.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div></div>
+  <div class="set sp"><span class="lb" id="ovl">Speed</span><div class="ovs t5" id="ovsp" role="group" aria-labelledby="ovl">${SP.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div></div>
   <div class="set"><label for="ovc">Show total</label><input type="checkbox" role="switch" id="ovc"></div>
   <div class="set tch ovgs"><label for="ovg">Hand gestures<small id="ovgt"></small></label><input type="checkbox" role="switch" id="ovg"></div>
   <div class="set sp"><span class="lb" id="ovf">Feedback</span><div class="tn4" id="ovto" role="group" aria-labelledby="ovf">${TN.map(([v,t,x])=>`<button data-v="${v}">${t}<small>“${x}”</small></button>`).join('')}</div></div>
